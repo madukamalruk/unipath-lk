@@ -1,0 +1,5 @@
+# Everything: LF in the repository.
+* text=auto eol=lf
+# Raw source files must stay byte-identical: their SHA-256 is in data/sources.json.
+# (Later lines win, so this must come after the line above.)
+data/raw/** -text

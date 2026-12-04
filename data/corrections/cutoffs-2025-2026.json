@@ -1,0 +1,36 @@
+{
+  "corrections": [
+    {
+      "course": "SPORTS SCIENCE",
+      "university": "University of Kelaniya",
+      "field": "aptitude_test",
+      "from": false,
+      "to": true,
+      "evidence": "UGC PDF (published 2026-07-31) page 8: column label 'SPORTS SCIENCE #'"
+    },
+    {
+      "course": "MUSIC",
+      "university": "University of Sri Jayewardenepura",
+      "field": "aptitude_test",
+      "from": false,
+      "to": true,
+      "evidence": "UGC PDF (published 2026-07-31) page 10: column label 'MUSIC #'"
+    },
+    {
+      "course": "MUSIC",
+      "university": "University of the Visual & Performing Arts",
+      "field": "aptitude_test",
+      "from": false,
+      "to": true,
+      "evidence": "UGC PDF (published 2026-07-31) page 10: column label 'MUSIC #'"
+    },
+    {
+      "course": "MUSIC",
+      "university": "Swami Vipulananda Institute of Aesthetic Studies",
+      "field": "aptitude_test",
+      "from": false,
+      "to": true,
+      "evidence": "UGC PDF (published 2026-07-31) page 10: column label 'MUSIC #'"
+    }
+  ]
+}

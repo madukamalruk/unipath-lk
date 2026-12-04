@@ -16,3 +16,6 @@
 | 2026-12-05 | Code licence Apache-2.0 | Owner's choice; includes a patent grant | MIT |
 | 2026-12-05 | `unipathlk-v1` will be archived by the owner later; leave it untouched | Owner's choice | Make private |
 | 2026-12-05 | Repository `unipath-lk`, public at first release; `*.workers.dev`, no custom domain | Owner's answer | unipath.lk (not owned) |
+| 2026-12-05 | The UGC PDF stays out of git (`data/raw/*.pdf` ignored); its URL, size and SHA-256 are in `data/sources.json` | Official document with no stated licence to redistribute | Commit the PDF |
+| 2026-12-05 | Dataset errors are fixed through `data/corrections/cutoffs-2025-2026.json` with PDF evidence; `data/raw/` stays byte-identical to the download | The PDF cross-check found 4 courses (Sports Science, Kelaniya; Music at USJ, UVPA and SVIAS) whose `#` aptitude-test mark is missing in the dataset; corrections stay reviewable and fail loudly if the upstream fixes them | Edit the raw file; hand-edit the curated file |
+| 2026-12-05 | Process note: the `crates/tools` tests for G1–G6 were written after the code, against the plan's test-first rule. G8 was done red then green. | Honest record | — |

@@ -1,6 +1,6 @@
 # UniPath LK — Plan
 
-_Status: **approved 2026-12-05** · Last updated: 2026-12-05_
+_Status: **approved 2026-12-05** · Last updated: 2026-12-05 (step 2 done)_
 
 Each step is a vertical slice that can be run and checked. Sizes: S (an hour or two), M (about a session), L (several sessions, mostly data work). Steps 1–4 are the first release.
 
@@ -18,10 +18,10 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Files: `Cargo.toml` (workspace, size-optimised `[profile.release]`: `opt-level = "z"`, `lto = true`, `codegen-units = 1`, `strip = true`), `rust-toolchain.toml`, `crates/{core,app,tools}`, `crates/app/{index.html,Trunk.toml}`, `.gitignore`, `.env.example`, `README.md`.
   - Verify: `cargo fmt --all --check`, clippy with `-D warnings`, `cargo test --workspace` (one smoke test), `trunk build --release`; `git check-ignore -v .env .claude/settings.local.json` before the first commit; `.env.example` is not ignored; `C:` free space unchanged apart from the project files.
 
-- [ ] **2. Verified cut-offs and the eligibility core** (M)
+- [x] **2. Verified cut-offs and the eligibility core** (M) — done 2026-12-05. Core: 36 tests red then green. Tools: 13 tests (G1–G6 written after the code; G8 red then green). `validate`: 260 courses, 6,500 cells, 1,026 NQC, 23 all-island merit, 24 aptitude test. PDF cross-check (`scripts/crosscheck_pdf.py`, report in `data/reports/`): all 6,500 cells equal; 0 unexplained differences; 4 aptitude flags corrected via `data/corrections/`; 1 explained label typo in the PDF (Social Work, "University of Jayewardenepura"). fmt, clippy `-D warnings` green.
   - Goal: trusted data and the answer to "do I pass this cut-off?".
   - Needs your yes: downloading the UGC cut-off PDF and the community dataset into `data/raw/`.
-  - Files: `data/raw/`, `data/curated/cutoffs-2025-26.json`, `data/sources.json` (URL, date, SHA-256, licence), `crates/tools` (import, validate), `crates/core/src/eligibility.rs`, behaviour cases.
+  - Files: `data/raw/`, `data/curated/cutoffs-2025-2026.json`, `data/corrections/`, `scripts/crosscheck_pdf.py`, `data/sources.json` (URL, date, SHA-256, licence), `crates/tools` (import, validate), `crates/core/src/eligibility.rs`, behaviour cases.
   - Verify: you approve the behaviour cases first (PRD F2); tests go red then green; all cells compared against the official PDF with zero unexplained differences.
 
 - [ ] **3. Design system with Claude design** (S–M, no app code)
@@ -93,4 +93,4 @@ Preference order helper, retake decision aid, several years of cut-offs, IFSLS l
 - **Open:** none at the moment.
 
 ## Next up
-Step 2: you approve the cut-off behaviour cases; then download the UGC PDF and dataset into `data/raw/` (ask first).
+Step 3: design system with Claude design (`crates/app/style/tokens.css` and mockups, no app code). UI text notes from the PDF to carry into step 4: NQC has three possible reasons (district quota filled; places taken by higher Z-scores from other districts; no candidate met the minimum requirements), and some courses are not taught in all three languages.

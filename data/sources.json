@@ -1,0 +1,34 @@
+{
+  "sources": [
+    {
+      "id": "ugc-cutoffs-2025-2026",
+      "title": "University Admission - Academic Year 2025/2026: Minimum \"Z\" Scores for selection to various Courses of Study of Universities, in respect of each district (G.C.E. (A/L) 2025, after re-scrutiny)",
+      "publisher": "University Grants Commission, Sri Lanka",
+      "published_on": "2026-07-31",
+      "source_url": "https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf",
+      "file": "data/raw/ugc-cutoffs-2025-2026-english.pdf",
+      "committed": false,
+      "bytes": 1017048,
+      "sha256": "e1914bfbd287774c7879b7758eff9349c7a4ea40df4ca2ae9db92ac605e88ba0",
+      "checked_on": "2026-12-05",
+      "licence": "Official publication of the University Grants Commission. Not redistributed in this repository; download it from source_url and verify with sha256.",
+      "role": "authority"
+    },
+    {
+      "id": "hirantha-cutoff-marks-2025-2026",
+      "title": "Sri Lanka university cut-off marks, 2025/2026 (JSON)",
+      "publisher": "Hirantha Sandaruwan Lakshan",
+      "source_url": "https://raw.githubusercontent.com/HiranthaSandaruwan/sri-lanka-university-cutoff-marks/b9008cf9d3a606e1ffd47fcee74713b9c931301d/data/cutoff-marks-2025-2026.json",
+      "upstream_commit": "b9008cf9d3a606e1ffd47fcee74713b9c931301d",
+      "file": "data/raw/hirantha-cutoff-marks-2025-2026.json",
+      "committed": true,
+      "bytes": 233439,
+      "sha256": "2b65ce1fb463e038bdaaa01f8719ba1c00bea03ba0fce0385422c8917eb01048",
+      "checked_on": "2026-12-05",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sri Lanka university cut-off marks by Hirantha Sandaruwan Lakshan (https://hirantha.me/updates/university-cutoff-marks), licensed under CC BY 4.0. Changes: values converted to integer ten-thousandths, field names changed, every cell checked against the official UGC PDF, and the aptitude-test flag set on 4 courses where the PDF marks one (data/corrections/cutoffs-2025-2026.json).",
+      "role": "transcription"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 //! Pure rules for UniPath LK. No I/O, no clock, no UI types.
 
+pub mod eligibility;
+
 /// Product name shown in the UI and in generated pages.
 pub const PRODUCT_NAME: &str = "UniPath LK";
 

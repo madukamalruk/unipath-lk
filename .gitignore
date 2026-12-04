@@ -2,6 +2,9 @@
 /target/
 /crates/app/dist/
 
+# Official PDFs are not redistributed; data/sources.json has URL and sha256
+/data/raw/*.pdf
+
 # Secrets
 .env*
 !.env.example

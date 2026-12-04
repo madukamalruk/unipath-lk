@@ -1,0 +1,14 @@
+# Build output (normally redirected to D:\rust\target by CARGO_TARGET_DIR)
+/target/
+/crates/app/dist/
+
+# Secrets
+.env*
+!.env.example
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Node (Wrangler)
+node_modules/
+.wrangler/

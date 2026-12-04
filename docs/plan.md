@@ -1,0 +1,96 @@
+# UniPath LK — Plan
+
+_Status: **approved 2026-12-05** · Last updated: 2026-12-05_
+
+Each step is a vertical slice that can be run and checked. Sizes: S (an hour or two), M (about a session), L (several sessions, mostly data work). Steps 1–4 are the first release.
+
+## First release (aim: live around the A/L 2026 results)
+
+- [x] **1. Project setup** (S) — done 2026-12-05. fmt, clippy (`-D warnings`), tests (1 passed) and `trunk build --release --offline` green; release WASM 56.7 KB (22.3 KB gzip) without wasm-opt. Disk: `D:\rust\rustup` 1009 MB, `D:\rust\cargo` 198 MB, tools 49 MB, downloads 80 MB; nothing added on `C:` except the project.
+  - Goal: an empty but healthy Rust workspace under git.
+  - **Disk rule:** nothing toolchain-related goes on `C:`. User env vars `RUSTUP_HOME=D:\rust\rustup`, `CARGO_HOME=D:\rust\cargo`, `CARGO_TARGET_DIR=D:\rust\target`; extra tools in `D:\rust\tools\bin` (on PATH). See `docs/decisions.md`.
+  - **Toolchain:** Rust stable `x86_64-pc-windows-gnu` with its bundled MinGW linker. Reason: Build Tools 2026 (MSVC linker) is installed but the Windows SDK libraries are missing, and adding the SDK would install onto `C:`. Fallback C compiler: `D:\msys64\ucrt64\bin\gcc.exe`.
+  - Needs your yes, with measured download sizes (2026-12-05):
+    - `rustup-init.exe` (GNU host) 14.9 MB, plus the toolchain with `rustfmt`, `clippy` and the `wasm32-unknown-unknown` target, 181.6 MB in total (rustc 104.2, rust-std host 28.1, rust-std wasm32 23.0, cargo 12.2, rust-mingw 5.5, clippy 5.2, rustfmt 3.4). Unpacked size is several times larger; measured after install.
+    - Trunk 0.22.2 prebuilt zip, 8.9 MB (no `cargo install`).
+    - wasm-bindgen CLI 0.2.130 prebuilt, 8.0 MB (same version as the crate, so Trunk does not download its own copy).
+    - Later, not now: wasm-opt (Binaryen version_134 archive 119.8 MB; keep only `wasm-opt.exe`) in step 4; Wrangler 4.171.0 (9.3 MB unpacked plus its `workerd` binary, 114.1 MB unpacked) in step 4.
+  - Files: `Cargo.toml` (workspace, size-optimised `[profile.release]`: `opt-level = "z"`, `lto = true`, `codegen-units = 1`, `strip = true`), `rust-toolchain.toml`, `crates/{core,app,tools}`, `crates/app/{index.html,Trunk.toml}`, `.gitignore`, `.env.example`, `README.md`.
+  - Verify: `cargo fmt --all --check`, clippy with `-D warnings`, `cargo test --workspace` (one smoke test), `trunk build --release`; `git check-ignore -v .env .claude/settings.local.json` before the first commit; `.env.example` is not ignored; `C:` free space unchanged apart from the project files.
+
+- [ ] **2. Verified cut-offs and the eligibility core** (M)
+  - Goal: trusted data and the answer to "do I pass this cut-off?".
+  - Needs your yes: downloading the UGC cut-off PDF and the community dataset into `data/raw/`.
+  - Files: `data/raw/`, `data/curated/cutoffs-2025-26.json`, `data/sources.json` (URL, date, SHA-256, licence), `crates/tools` (import, validate), `crates/core/src/eligibility.rs`, behaviour cases.
+  - Verify: you approve the behaviour cases first (PRD F2); tests go red then green; all cells compared against the official PDF with zero unexplained differences.
+
+- [ ] **3. Design system with Claude design** (S–M, no app code)
+  - Goal: approved look before UI work.
+  - Output: `crates/app/style/tokens.css`, CSS custom properties for colour (light and dark through `prefers-color-scheme` plus a `data-theme` override), type scale, spacing, radius, shadow and motion (with a `prefers-reduced-motion` fallback); mockups of checker, results, course page, route compare and cash flow that use only those tokens; mobile first.
+  - Verify: every text/background token pair checked against WCAG 2.2 AA; mockups render from `tokens.css` without extra hard-coded values; you sign off.
+
+- [ ] **4. Z-score checker, live** (M)
+  - Goal: stream + admission district + Z-score → results, on a public URL.
+  - Files: `crates/app` (form, results, filters, notices, attribution; styles built on `style/tokens.css`), `data/curated/course-streams.json` (course to stream map, checked against the handbook), `wrangler.jsonc`, CI workflow.
+  - Turn on `data-wasm-opt="z"` once `wasm-opt.exe` is in `D:\rust\tools\bin`.
+  - Needs you: yes for the wasm-opt and Wrangler downloads (sizes in step 1; Wrangler goes in a folder on `D:`, not the project's `node_modules`); Cloudflare account and `wrangler login` done by you; yes for creating the public GitHub repository `unipath-lk`, the first push and the deploy to `*.workers.dev`.
+  - Verify: browser check at 375 px and desktop, light and dark; network log shows no profile values; first-load size measured against the 400 KB target; live URL opens.
+
+## After the first release
+
+- [ ] **5. Subject requirements** (L)
+  - Goal: pass / fail / unknown per course, from the UGC handbook.
+  - Files: `data/curated/requirements/`, `core/src/requirements.rs`, UI "why" panel.
+  - Verify: rule tests; a hand-checked sample per stream with page references; unencoded rules show unknown.
+
+- [ ] **6. Course pages and search** (M)
+  - Goal: a static, indexable page per course–university row.
+  - Files: `crates/tools` (page generator, sitemap), app search.
+  - First: a short spike on rendering Leptos views to HTML at build time without clashing with the CSR build features; fallback is a plain HTML template.
+  - Verify: page count equals row count; pages read with JavaScript off; live check.
+
+- [ ] **7. Alternative routes** (L)
+  - Goal: at least 25 sourced programmes and their stated progressions; route search up to 4 steps with cycle protection.
+  - Files: `data/curated/programmes/`, `core/src/routes.rs`, routes UI.
+  - Verify: validation rejects records without source and date; route behaviour cases; every progression has a source.
+
+- [ ] **8. Cost and cash flow** (M)
+  - Goal: month-by-month ledger, shortfall, student-entered figures, delay and price-rise "what if".
+  - Files: `core/src/cashflow.rs`, chart UI.
+  - Verify: PRD F6 cases plus edge cases (unknown cost, zero budget, zero duration).
+
+- [ ] **9. Shortlist, compare, gap view, action plan** (M)
+  - Files: app pages, local storage, print styles, fragment share links.
+  - Verify: browser flow; "clear my data" empties storage; share link restores state.
+
+- [ ] **10. AI explain (optional, decision gate)** (M)
+  - First decide the provider (see PRD open questions) after reading its current terms. "No AI" is a valid result.
+  - If built: `crates/worker`, input limits, rate limiting, ID-only structured output, secret entered by you.
+  - Verify: app works with the Worker off; tests for rejected IDs and over-limit requests.
+
+- [ ] **11. Flagship polish** (M)
+  - README (live link, screenshots, architecture), LICENSE, data changelog page, report-an-error link, PWA offline, accessibility and performance audit, security review.
+  - Verify: audit reports with measured numbers; CI green.
+
+## Later ideas
+Preference order helper, retake decision aid, several years of cut-offs, IFSLS loan calculator, Sinhala and Tamil UI.
+
+## Candidate project skills (create only after the pattern repeats twice)
+- `add-data-source`: download, hash, import, validate, attribute.
+- `release`: checks, build, deploy, smoke test.
+
+## Risks & open questions
+- **Timing:** no official A/L 2026 results date as of 2026-11-30; steps 1–4 must stay small.
+- **Wrong data hurts students:** official-PDF cross-check, source on every fact, historical wording, error reporting.
+- **Third-party dataset:** may lag or contain errors; the official PDF wins. Keep CC BY 4.0 credit.
+- **Handbook extraction (step 5) is the biggest effort.** Ship partial coverage with visible "unknown".
+- **Fees are often unpublished:** unknown plus student-entered figures.
+- **AI terms:** Gemini free tier looks unsuitable for an audience that can include under-18s.
+- **Disk space on `C:`:** all Rust, Trunk, build output and caches live on `D:`. Watch for tools that cache under `%LOCALAPPDATA%` by default.
+- **GNU toolchain:** a crate with C code may need the MSYS2 `gcc`; if that fails, the fallback is adding the Windows SDK (on `C:`) and switching to MSVC.
+- **WASM size:** release profile tuned in step 1; measure at step 4; trim before adding features.
+- **`strip = true` and WASM:** wasm-bindgen warns that stripping removes the `target_features` section it reads, and suggests running wasm-opt instead. Revisit in step 4 when wasm-opt is installed (for example keep `strip` for native builds only).
+- **Open:** none at the moment.
+
+## Next up
+Step 2: you approve the cut-off behaviour cases; then download the UGC PDF and dataset into `data/raw/` (ask first).

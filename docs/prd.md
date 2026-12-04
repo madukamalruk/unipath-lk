@@ -1,0 +1,91 @@
+# UniPath LK — PRD
+
+_Status: Draft · Last updated: 2026-12-05_
+
+## 1. Problem
+
+After the G.C.E. A/L, a Sri Lankan student has to answer "which routes are actually open to me, with my Z-score, my district and my money?" The facts are spread across UGC PDFs and many provider sites. Existing cut-off search tools we looked at answer only the first part: they do not show costs, cash flow or multi-step alternative routes.
+
+UniPath LK is a from-scratch Rust rebuild of a one-day hackathon prototype written in Jac. The old repositories are used for ideas and user flow only. No code or architecture is carried over.
+
+## 2. Users
+
+- Primary: a student with A/L results (or about to get them) choosing what to do next, usually on a phone.
+- Secondary: parents, teachers and counsellors helping that student.
+
+## 3. Goals (v1)
+
+- G1: From stream, admission district and Z-score, show every state university course against last intake's cut-off in under a minute.
+- G2: Show realistic alternative routes, including multi-step ones, when the first choice is out of reach.
+- G3: Show what a route costs month by month, and where the money runs short.
+- G4: Every published fact has a source link and a checked date. Unknown stays unknown.
+- G5: Free to run, works fully without AI, student data stays on the device.
+
+## 4. Non-goals
+
+- Accounts, login, server-side database, storing student profiles.
+- Predicting Z-scores or future cut-offs, or promising admission.
+- Sinhala and Tamil UI (v1 is English only).
+- Native mobile app.
+- Applying to UGC or any provider on the student's behalf.
+- Converting the old Jac code.
+
+## 5. Features & acceptance criteria
+
+| ID | Feature | Priority | Acceptance criteria (testable) |
+|----|---------|----------|--------------------------------|
+| F1 | Student profile, local only | Must | Given a filled profile, when results are computed, then no network request contains Z-score, district, grades or money values. Given invalid input (for example Z-score outside −5..5), then a field-level message is shown and nothing is computed. |
+| F2 | State university cut-off check | Must | Given district Colombo and Z = 2.2721, then Medicine, University of Colombo shows "at or above the 2025/26 cut-off". Given Z = 2.2700, then it shows "below by 0.0021". Given a district whose cell is NQC (Medicine Colombo, Mannar), then it shows "no cut-off published (NQC)", never "met" and never 0. Aptitude-test and all-island-merit courses are flagged. |
+| F3 | Stream and subject requirements | Must | First release: results are limited to courses open to the chosen stream, with a notice that subject rules are not yet checked. Full version: each course returns pass, fail or unknown with the rule text and handbook reference. An unencoded rule returns unknown. |
+| F4 | Course pages | Must | Every course–university row has a static page readable with JavaScript off, showing cut-offs by district, source link and checked date. Sitemap lists all pages. |
+| F5 | Alternative routes | Must | At least 25 non-state-university programmes across SLIATE, NVQ providers, OUSL, external degrees and private institutes, each with an official source URL and checked date. A progression step appears only when a source states it. Given a goal area, then routes of up to 4 steps are listed with pass / fail / unknown per step. |
+| F6 | Cost and cash flow | Must | Given savings 24,000, monthly budget 5,000, upfront 30,000 and monthly cost 4,000 for 6 months, then the lowest balance is −6,000 and the gap is 6,000 at the start. Given an unknown cost, then the route is marked "cost unknown" and no total is shown as complete. The student can enter their own figure, labelled as theirs. |
+| F7 | Shortlist, compare, action plan | Should | Up to 3 routes side by side; a printable plan; a share link that keeps state in the URL fragment only. |
+| F8 | Gap view | Should | For courses below cut-off, shows the difference and lists other routes open with the current profile. |
+| F9 | Retake decision aid | Could | Shows time, cost and sitting-limit facts with sources. Never predicts a grade. |
+| F10 | Preference order helper | Could | Only after the handbook's preference rules are verified. |
+| F11 | AI explain | Could | Blocked until a provider whose terms allow this audience is chosen (see Open questions). The app passes all Must criteria with AI switched off. AI output may only select from known IDs; facts and links come from our data. |
+| F12 | Offline (PWA) | Could | After one visit, the checker works with the network off. |
+
+## 6. User flows
+
+1. Main: landing → enter stream, district, Z-score → results grouped as at/above, below, unknown → open a course → "other ways to this goal" → routes → add budget → cash flow → shortlist → print or share.
+2. Search visitor: course page from a search engine → "check my Z-score" → results.
+
+## 7. Constraints
+
+- Platform: web, mobile-first (375 px wide), light and dark.
+- Deadline: no fixed date. Wanted soon: A/L 2026 results are not yet released and are targeted before the end of 2026, so the first release (F1, F2, stream filter) comes first.
+- Budget: zero. Cloudflare free plan, `*.workers.dev` address.
+- Stack: Rust end to end (Leptos in the browser).
+- Performance targets (to be measured, not assumed): checker first load at most 400 KB compressed including data; results update without a network call.
+- Accessibility: WCAG 2.2 AA.
+
+## 8. Data, auth & security
+
+- Data stored: only in the student's browser, and only if they choose to save. A "clear my data" control.
+- Auth: none.
+- Privacy: no cookies for tracking, no third-party analytics scripts in v1.
+- Accuracy: cut-offs are shown as historical (2025/26 intake, A/L 2025), with a link to the official PDF and a way to report an error.
+- Secrets: none in v1. Any later key is a Cloudflare secret entered by the owner, never in the repo.
+
+## 9. Integrations
+
+- Build time only: UGC cut-off PDF and handbook; community dataset by Hirantha Sandaruwan Lakshan (CC BY 4.0, credit, licence link and note of changes required); provider web pages.
+- Hosting: Cloudflare Workers static assets.
+- Runtime: none in v1.
+
+## 10. Success metrics
+
+- All published cut-off cells match the official UGC PDF, with any difference listed and explained.
+- All Must acceptance criteria pass as automated tests or a recorded browser check.
+- Live public URL, green CI, README with screenshots.
+- Five real students or recent school leavers complete the main flow without help.
+
+## 11. Open questions
+
+- [ ] AI: the Gemini API terms (effective 2026-03-23, read 2026-12-05) require users to be 18+ and forbid apps likely to be accessed by under-18s. Choose later: Cloudflare Workers AI (age terms not yet checked), no-LLM search, or no AI.
+- [x] unipath.lk: not owned, no domain purchase planned. Use `*.workers.dev`. (2026-12-05)
+- [x] Repository: `unipath-lk`, public at first release. (2026-12-05)
+- [x] Code licence: Apache-2.0. (2026-12-05)
+- [x] `unipathlk-v1`: the owner archives it on GitHub when ready; do not change it. (2026-12-05)

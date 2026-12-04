@@ -1,0 +1,18 @@
+# Decisions
+
+| Date | Decision | Why | Alternatives |
+|------|----------|-----|--------------|
+| 2026-12-05 | Rebuild from scratch in Rust; old Jac repos are reference for ideas only | Prototype was built in one day; owner's request | Port code with `rust-anything` (does not support Jac) |
+| 2026-12-05 | Frontend in Leptos | Owner chose full Rust | Dioxus, a JavaScript frontend |
+| 2026-12-05 | v1 = Z-score eligibility plus alternative routes with cost and cash flow | Owner's choice; the gap in tools we looked at | Cut-off search only |
+| 2026-12-05 | Engine runs in the browser (WASM), static course pages, no database; small Worker only if AI is added | Free hosting limits, privacy, speed; owner's choice | Leptos SSR on Workers with D1; Axum server |
+| 2026-12-05 | English UI | Owner's choice | Sinhala and Tamil (later) |
+| 2026-12-05 | Free Cloudflare hosting; app must be useful without AI | Owner's budget | Paid hosting |
+| 2026-12-05 | Plan approved, with three changes: toolchain on `D:`, size-optimised release profile, Step 3 delivers `tokens.css` | Owner's review | — |
+| 2026-12-05 | Toolchain, caches and build output on `D:\rust\…` | `C:` has little free space | Default locations under the user profile on `C:` |
+| 2026-12-05 | Rust host toolchain `x86_64-pc-windows-gnu` | Build Tools 2026 has the MSVC linker but no Windows SDK libraries; the SDK would install on `C:` | MSVC host plus Windows SDK |
+| 2026-12-05 | Force self-contained MinGW linking and use 64-bit `dlltool`/`as` (copied from `D:\msys64\ucrt64`) in `D:\rust\tools\binutils` | `windows-sys` needs `dlltool`; the 32-bit one in `C:\MinGW\bin` on PATH fails, and the toolchain does not bundle `as` | Remove `C:\MinGW\bin` from PATH (may break the owner's other tools); MSVC + Windows SDK on `C:` |
+| 2026-12-05 | Trunk and wasm-bindgen CLI from prebuilt release binaries | Smaller and faster than compiling with `cargo install` | `cargo install` |
+| 2026-12-05 | Code licence Apache-2.0 | Owner's choice; includes a patent grant | MIT |
+| 2026-12-05 | `unipathlk-v1` will be archived by the owner later; leave it untouched | Owner's choice | Make private |
+| 2026-12-05 | Repository `unipath-lk`, public at first release; `*.workers.dev`, no custom domain | Owner's answer | unipath.lk (not owned) |

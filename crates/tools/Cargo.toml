@@ -1,0 +1,11 @@
+[package]
+name = "unipath-tools"
+description = "Build-time data import, validation and static page generation for UniPath LK."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+unipath-core.workspace = true

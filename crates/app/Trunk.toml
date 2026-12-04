@@ -1,0 +1,8 @@
+[build]
+target = "index.html"
+dist = "dist"
+
+# Must match the wasm-bindgen crate version in Cargo.lock, so Trunk uses the
+# copy in D:\rust\tools\bin instead of downloading one to C:.
+[tools]
+wasm_bindgen = "0.2.130"

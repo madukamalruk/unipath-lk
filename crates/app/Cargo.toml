@@ -1,0 +1,12 @@
+[package]
+name = "unipath-app"
+description = "Leptos browser UI for UniPath LK."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+unipath-core.workspace = true
+leptos.workspace = true

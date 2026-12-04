@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your Z-score · UniPath LK (mockup)</title>
+<link rel="stylesheet" href="../../../crates/app/style/tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-test" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5h6v3H9zM9 12h6M9 16h4"/></symbol>
+  <symbol id="i-nqc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3.2 3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+</svg>
+
+<p class="mock-note">Mockup. Cut-off values are real (UGC 2025/26, curated data). The course list for this sample profile was picked by hand: stream filtering arrives in step 4.</p>
+
+<header class="shell">
+  <div class="shell__inner">
+    <a class="wordmark" href="checker.html">UniPath <span>LK</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="checker.html" aria-current="page">Z-score checker</a>
+      <a href="routes.html">Other routes</a>
+      <a href="cashflow.html">Cost &amp; cash flow</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Colour theme"><svg class="icon"><use href="#i-theme"/></svg><span data-theme-label>System</span></button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="layout-split">
+    <div class="sticky">
+      <h1 class="page-title">Check your Z-score</h1>
+      <form class="leaf form" aria-label="Your details">
+        <div class="field">
+          <label for="stream">Stream</label>
+          <select class="select" id="stream"><option>Physical Science</option><option>Biological Science</option><option>Commerce</option><option>Arts</option><option>Technology</option></select>
+        </div>
+        <div class="field">
+          <label for="district">Admission district</label>
+          <select class="select" id="district"><option>Kurunegala</option><option>Colombo</option><option>Mannar</option></select>
+        </div>
+        <div class="field">
+          <label for="z">Z-score</label>
+          <input class="input figure" id="z" inputmode="decimal" value="1.6500" aria-describedby="z-hint">
+          <span class="hint" id="z-hint">As printed on your result sheet: between −5 and 5, up to 4 decimals.</span>
+        </div>
+        <button class="button" type="submit">Check against 2025/26 cut-offs</button>
+        <p class="hint">Your details stay on this device. Nothing is sent anywhere.</p>
+      </form>
+      <div class="notice" role="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <p><strong>Last year's facts, not a prediction.</strong> These are the minimum Z-scores for the 2025/26 intake (A/L 2025), published by the UGC on 31 July 2026. This year's minimums will be different.</p>
+      </div>
+    </div>
+
+    <section aria-labelledby="results-title">
+      <h2 class="visually-hidden" id="results-title">Results</h2>
+      <div class="summary">
+        <p><strong>15 courses</strong> for Physical Science in Kurunegala at Z 1.6500</p>
+        <a class="stamp" href="https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>UGC PDF 31 Jul 2026 · checked 05 Dec 2026</a>
+      </div>
+
+      <div class="notice" role="note" style="margin-top: var(--space-4)">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <p><strong>Subject requirements are not checked yet.</strong> Confirm the required A/L subjects for each course in the UGC handbook before you apply.</p>
+      </div>
+
+      <div class="group">
+        <div class="group__head"><h2>Meets last intake's minimum</h2><span class="count">6</span></div>
+        <div class="leaf">
+          <table class="ledger">
+            <thead><tr><th scope="col">Course</th><th scope="col" class="num">Last minimum</th><th scope="col" class="num">Your difference</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="course"><a href="course.html">Engineering (TM)</a><span class="uni">University of Moratuwa</span></td><td class="cutoff figure">1.6473</td><td class="diff figure diff--meets">+0.0027</td><td class="status"><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Meets last minimum</span></td></tr>
+              <tr><td class="course"><a href="course.html">Engineering (EM)</a><span class="uni">University of Moratuwa</span></td><td class="cutoff figure">1.6448</td><td class="diff figure diff--meets">+0.0052</td><td class="status"><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Meets last minimum</span></td></tr>
+              <tr><td class="course"><a href="course.html">Information Technology (IT)</a><span class="uni">University of Moratuwa</span></td><td class="cutoff figure">1.6067</td><td class="diff figure diff--meets">+0.0433</td><td class="status"><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Meets last minimum</span></td></tr>
+              <tr><td class="course"><a href="course.html">Computer Science</a><span class="uni">University of Sri Jayewardenepura</span></td><td class="cutoff figure">1.5779</td><td class="diff figure diff--meets">+0.0721</td><td class="status"><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Meets last minimum</span></td></tr>
+              <tr><td class="course"><a href="course.html">Quantity Surveying</a><span class="uni">University of Moratuwa</span></td><td class="cutoff figure">1.5439</td><td class="diff figure diff--meets">+0.1061</td><td class="status"><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Meets last minimum</span></td></tr>
+              <tr><td class="course"><a href="course.html">Software Engineering</a><span class="uni">University of Kelaniya</span></td><td class="cutoff figure">1.4740</td><td class="diff figure diff--meets">+0.1760</td><td class="status"><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Meets last minimum</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group__head"><h2>Conditional on an aptitude test</h2><span class="count">2</span></div>
+        <p class="group__note">Your Z-score meets last intake's minimum, but these courses also select through a practical or aptitude test. Passing the test is required.</p>
+        <div class="leaf">
+          <table class="ledger">
+            <thead><tr><th scope="col">Course</th><th scope="col" class="num">Last minimum</th><th scope="col" class="num">Your difference</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="course"><a href="course.html">Architecture</a><span class="uni">University of Moratuwa</span></td><td class="cutoff figure">0.8873</td><td class="diff figure diff--meets">+0.7627</td><td class="status"><span class="badge badge--conditional"><svg class="icon" aria-hidden="true"><use href="#i-test"/></svg>Conditional on aptitude test</span></td></tr>
+              <tr><td class="course"><a href="course.html">Landscape Architecture</a><span class="uni">University of Moratuwa</span></td><td class="cutoff figure">−0.0129</td><td class="diff figure diff--meets">+1.6629</td><td class="status"><span class="badge badge--conditional"><svg class="icon" aria-hidden="true"><use href="#i-test"/></svg>Conditional on aptitude test</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group__head"><h2>Below last intake's minimum</h2><span class="count">4</span></div>
+        <div class="leaf">
+          <table class="ledger">
+            <thead><tr><th scope="col">Course</th><th scope="col" class="num">Last minimum</th><th scope="col" class="num">Your difference</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="course"><a href="course.html">Computer Science</a><span class="uni">University of Colombo School of Computing</span></td><td class="cutoff figure">1.6652</td><td class="diff figure diff--below">−0.0152</td><td class="status"><span class="badge badge--below"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Below by 0.0152</span></td></tr>
+              <tr><td class="course"><a href="course.html">Engineering</a><span class="uni">University of Ruhuna</span></td><td class="cutoff figure">1.6926</td><td class="diff figure diff--below">−0.0426</td><td class="status"><span class="badge badge--below"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Below by 0.0426</span></td></tr>
+              <tr><td class="course"><a href="course.html">Engineering</a><span class="uni">University of Peradeniya</span></td><td class="cutoff figure">1.8721</td><td class="diff figure diff--below">−0.2221</td><td class="status"><span class="badge badge--below"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Below by 0.2221</span></td></tr>
+              <tr><td class="course"><a href="course.html">Engineering</a><span class="uni">University of Moratuwa</span></td><td class="cutoff figure">2.0573</td><td class="diff figure diff--below">−0.4073</td><td class="status"><span class="badge badge--below"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Below by 0.4073</span></td></tr>
+            </tbody>
+          </table>
+          <details class="explain"><summary>See other routes to engineering</summary><p class="group__note">Diplomas, external degrees and other paths, each with its source. <a href="routes.html">Open other routes</a></p></details>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group__head"><h2>No cut-off published (NQC)</h2><span class="count">3</span></div>
+        <p class="group__note">No student from Kurunegala was selected for these courses in 2025/26, so there is no minimum to compare with. This is not a pass and not a fail.</p>
+        <div class="leaf">
+          <table class="ledger">
+            <thead><tr><th scope="col">Course</th><th scope="col" class="num">Last minimum</th><th scope="col" class="num">Your difference</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="course"><a href="course.html">Engineering</a><span class="uni">University of Jaffna</span></td><td class="cutoff figure">NQC</td><td class="diff figure diff--nqc">—</td><td class="status"><span class="badge badge--nqc"><svg class="icon" aria-hidden="true"><use href="#i-nqc"/></svg>No cut-off published</span></td></tr>
+              <tr><td class="course"><a href="course.html">Engineering</a><span class="uni">South Eastern University of Sri Lanka</span></td><td class="cutoff figure">NQC</td><td class="diff figure diff--nqc">—</td><td class="status"><span class="badge badge--nqc"><svg class="icon" aria-hidden="true"><use href="#i-nqc"/></svg>No cut-off published</span></td></tr>
+              <tr><td class="course"><a href="course.html">Computer Science</a><span class="uni">Trincomalee Campus, Eastern University</span></td><td class="cutoff figure">NQC</td><td class="diff figure diff--nqc">—</td><td class="status"><span class="badge badge--nqc"><svg class="icon" aria-hidden="true"><use href="#i-nqc"/></svg>No cut-off published</span></td></tr>
+            </tbody>
+          </table>
+          <details class="explain" open>
+            <summary>Why "No Qualified Candidates"?</summary>
+            <p class="group__note">The UGC gives three possible reasons:</p>
+            <ol>
+              <li>The district quota for this course was already filled by students from that district.</li>
+              <li>The university's places for this course were already filled by students with higher Z-scores from other districts.</li>
+              <li>No student from that district met the minimum requirements for this course.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+
+      <div class="notice" role="note" style="margin-top: var(--space-5)">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <p><strong>Language of teaching.</strong> Some courses are not taught in all three languages. You may not be selected for such a course at some universities even if you reach the minimum Z-score.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Cut-off data: <a href="https://hirantha.me/updates/university-cutoff-marks">Sri Lanka university cut-off marks</a> by Hirantha Sandaruwan Lakshan, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: converted to exact figures, checked cell by cell against the <a href="https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf">official UGC PDF</a>, aptitude-test marks corrected on 4 courses.</p>
+  <p>UniPath LK shows historical cut-offs. It does not predict or guarantee selection. <a href="#">Report an error</a></p>
+</footer>
+</body>
+</html>

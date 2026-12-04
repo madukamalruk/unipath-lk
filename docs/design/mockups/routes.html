@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other routes to engineering · UniPath LK (mockup)</title>
+<link rel="stylesheet" href="../../../crates/app/style/tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/></symbol>
+  <symbol id="i-sample" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l3 3M20 15l-3 3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+</svg>
+
+<p class="mock-note">Mockup. Route A uses real cut-off data. Routes B and C are sample data: programmes, fees and dates are not collected yet, so every such figure carries a "Sample data" mark.</p>
+
+<header class="shell">
+  <div class="shell__inner">
+    <a class="wordmark" href="checker.html">UniPath <span>LK</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="checker.html">Z-score checker</a>
+      <a href="routes.html" aria-current="page">Other routes</a>
+      <a href="cashflow.html">Cost &amp; cash flow</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Colour theme"><svg class="icon"><use href="#i-theme"/></svg><span data-theme-label>System</span></button>
+  </div>
+</header>
+
+<main class="page">
+  <div>
+    <h1 class="page-title">Routes to engineering</h1>
+    <p class="lede">For Physical Science, Kurunegala, Z 1.6500. Each step shows what is known, what is not, and where it comes from.</p>
+  </div>
+
+  <div class="routes-grid">
+    <article class="leaf route" aria-labelledby="route-a">
+      <div class="route__head"><h3 id="route-a">A. State university</h3></div>
+      <ol class="steps">
+        <li><span class="step-dot">1</span><div><p class="step__title">Engineering (EM), University of Moratuwa</p><p class="step__meta"><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Meets last minimum</span><span class="figure">+0.0052</span> on 2025/26</p></div></li>
+        <li><span class="step-dot">2</span><div><p class="step__title">Apply through the UGC</p><p class="step__meta"><span class="badge badge--nqc"><svg class="icon" aria-hidden="true"><use href="#i-unknown"/></svg>Dates not collected yet</span></p></div></li>
+      </ol>
+      <p class="step__meta">Cost: <span class="badge badge--nqc"><svg class="icon" aria-hidden="true"><use href="#i-unknown"/></svg>Not collected yet</span></p>
+    </article>
+
+    <article class="leaf route" aria-labelledby="route-b">
+      <div class="route__head"><h3 id="route-b">B. Diploma, then degree</h3><span class="badge badge--sample"><svg class="icon" aria-hidden="true"><use href="#i-sample"/></svg>Sample data</span></div>
+      <ol class="steps">
+        <li><span class="step-dot">1</span><div><p class="step__title">National diploma in engineering</p><p class="step__meta"><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Entry rule met</span> sample rule: A/L pass in Physical Science</p></div></li>
+        <li><span class="step-dot">2</span><div><p class="step__title">Degree top-up</p><p class="step__meta"><span class="badge badge--nqc"><svg class="icon" aria-hidden="true"><use href="#i-unknown"/></svg>Entry rule unknown</span></p></div></li>
+      </ol>
+      <p class="step__meta">Sample cost: <span class="figure">LKR 30,000</span> to start, <span class="figure">LKR 4,000</span> a month</p>
+    </article>
+
+    <article class="leaf route" aria-labelledby="route-c">
+      <div class="route__head"><h3 id="route-c">C. Foundation, then private degree</h3><span class="badge badge--sample"><svg class="icon" aria-hidden="true"><use href="#i-sample"/></svg>Sample data</span></div>
+      <ol class="steps">
+        <li><span class="step-dot">1</span><div><p class="step__title">Foundation year</p><p class="step__meta"><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Entry rule met</span> sample rule: 3 A/L passes</p></div></li>
+        <li><span class="step-dot">2</span><div><p class="step__title">Private engineering degree</p><p class="step__meta"><span class="badge badge--nqc"><svg class="icon" aria-hidden="true"><use href="#i-unknown"/></svg>Recognition not checked</span></p></div></li>
+      </ol>
+      <p class="step__meta">Sample cost: <span class="figure">LKR 150,000</span> to start, <span class="figure">LKR 25,000</span> a month</p>
+    </article>
+  </div>
+
+  <section aria-labelledby="compare-title">
+    <h2 class="section-title" id="compare-title">Compare routes</h2>
+    <div class="leaf compare-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="visually-hidden">Measure</span></th><th scope="col">A. State university</th><th scope="col">B. Diploma, then degree <span class="visually-hidden">(sample data)</span></th><th scope="col">C. Foundation, then private <span class="visually-hidden">(sample data)</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Entry</th><td><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Meets last minimum</span></td><td><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Entry rule met</span></td><td><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Entry rule met</span></td></tr>
+          <tr><th scope="row">To start</th><td><span class="badge badge--nqc"><svg class="icon" aria-hidden="true"><use href="#i-unknown"/></svg>Unknown</span></td><td class="figure">LKR 30,000</td><td class="figure">LKR 150,000</td></tr>
+          <tr><th scope="row">Each month</th><td><span class="badge badge--nqc"><svg class="icon" aria-hidden="true"><use href="#i-unknown"/></svg>Unknown</span></td><td class="figure">LKR 4,000</td><td class="figure">LKR 25,000</td></tr>
+          <tr><th scope="row">Source</th><td><a href="https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf">UGC PDF, 31 Jul 2026</a></td><td><span class="badge badge--sample"><svg class="icon" aria-hidden="true"><use href="#i-sample"/></svg>Sample data</span></td><td><span class="badge badge--sample"><svg class="icon" aria-hidden="true"><use href="#i-sample"/></svg>Sample data</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="notice" role="note">
+    <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+    <p><strong>Unknown is not zero.</strong> Where a cost, date or rule is not collected yet, it shows as unknown. <a href="cashflow.html">Plan the cash flow for a route</a></p>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Cut-off data: <a href="https://hirantha.me/updates/university-cutoff-marks">Sri Lanka university cut-off marks</a> by Hirantha Sandaruwan Lakshan, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: converted to exact figures, checked cell by cell against the <a href="https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf">official UGC PDF</a>, aptitude-test marks corrected on 4 courses.</p>
+  <p>UniPath LK shows historical cut-offs. It does not predict or guarantee selection. <a href="#">Report an error</a></p>
+</footer>
+</body>
+</html>

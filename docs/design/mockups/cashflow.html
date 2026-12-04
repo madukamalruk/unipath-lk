@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost and cash flow · UniPath LK (mockup)</title>
+<link rel="stylesheet" href="../../../crates/app/style/tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-gap" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-sample" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l3 3M20 15l-3 3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+</svg>
+
+<p class="mock-note">Mockup. Your figures are the PRD example; the route costs are sample data (route B). The arithmetic is exact.</p>
+
+<header class="shell">
+  <div class="shell__inner">
+    <a class="wordmark" href="checker.html">UniPath <span>LK</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="checker.html">Z-score checker</a>
+      <a href="routes.html">Other routes</a>
+      <a href="cashflow.html" aria-current="page">Cost &amp; cash flow</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Colour theme"><svg class="icon"><use href="#i-theme"/></svg><span data-theme-label>System</span></button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="layout-split">
+    <div class="sticky">
+      <h1 class="page-title">Can you cover it?</h1>
+      <form class="leaf form" aria-label="Your money">
+        <div class="field">
+          <label for="savings">Savings now (LKR)</label>
+          <input class="input figure" id="savings" inputmode="numeric" value="24,000">
+        </div>
+        <div class="field">
+          <label for="budget">You can add each month (LKR)</label>
+          <input class="input figure" id="budget" inputmode="numeric" value="5,000">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="upfront">To start</label>
+            <input class="input figure" id="upfront" inputmode="numeric" value="30,000" aria-describedby="cost-hint">
+          </div>
+          <div class="field">
+            <label for="monthly">Each month</label>
+            <input class="input figure" id="monthly" inputmode="numeric" value="4,000" aria-describedby="cost-hint">
+          </div>
+        </div>
+        <p class="hint" id="cost-hint"><span class="badge badge--sample"><svg class="icon" aria-hidden="true"><use href="#i-sample"/></svg>Sample data</span> Route B costs, 6 months shown.</p>
+        <p class="hint"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Your figures stay on this device.</p>
+      </form>
+    </div>
+
+    <section aria-label="Cash flow">
+      <div class="leaf headline">
+        <p class="label-sm">Lowest balance</p>
+        <p class="big figure"><span class="diff--below">−6,000</span></p>
+        <p><span class="badge badge--below"><svg class="icon" aria-hidden="true"><use href="#i-gap"/></svg>Short by LKR 6,000 at the start</span></p>
+        <p class="group__note">You would need LKR 6,000 more before you pay the starting cost. After that, you add LKR 1,000 more than you spend each month.</p>
+      </div>
+
+      <h2 class="section-title" id="what-if-title">What if</h2>
+      <div class="segmented" role="group" aria-labelledby="what-if-title">
+        <button class="button button--quiet" type="button" aria-pressed="true">As planned</button>
+        <button class="button button--quiet" type="button" aria-pressed="false">Start 2 months later</button>
+        <button class="button button--quiet" type="button" aria-pressed="false">Prices up 10%</button>
+      </div>
+
+      <div class="leaf" style="margin-top: var(--space-4)">
+        <table class="passbook">
+          <caption><strong>Passbook, as planned</strong></caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Balance</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Start<span class="entry-note">Savings in, starting cost out</span></th><td class="figure in">+24,000</td><td class="figure out">−30,000</td><td class="figure low">−6,000</td></tr>
+            <tr><th scope="row">Month 1</th><td class="figure in">+5,000</td><td class="figure out">−4,000</td><td class="figure">−5,000</td></tr>
+            <tr><th scope="row">Month 2</th><td class="figure in">+5,000</td><td class="figure out">−4,000</td><td class="figure">−4,000</td></tr>
+            <tr><th scope="row">Month 3</th><td class="figure in">+5,000</td><td class="figure out">−4,000</td><td class="figure">−3,000</td></tr>
+            <tr><th scope="row">Month 4</th><td class="figure in">+5,000</td><td class="figure out">−4,000</td><td class="figure">−2,000</td></tr>
+            <tr><th scope="row">Month 5</th><td class="figure in">+5,000</td><td class="figure out">−4,000</td><td class="figure">−1,000</td></tr>
+            <tr><th scope="row">Month 6</th><td class="figure in">+5,000</td><td class="figure out">−4,000</td><td class="figure">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">The other cases</h2>
+      <div class="leaf compare-wrap" tabindex="0" role="region" aria-label="What-if results">
+        <table class="compare">
+          <thead><tr><th scope="col">Case</th><th scope="col">Lowest balance</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Start 2 months later<span class="entry-note">Save 2 × 5,000 first</span></th><td class="figure">4,000</td><td><span class="badge badge--meets"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No shortfall</span></td></tr>
+            <tr><th scope="row">Prices up 10%<span class="entry-note">33,000 to start, 4,400 a month</span></th><td class="figure diff--below">−9,000</td><td><span class="badge badge--below"><svg class="icon" aria-hidden="true"><use href="#i-gap"/></svg>Short by LKR 9,000</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notice" role="note" style="margin-top: var(--space-5)">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <p><strong>A plan, not advice.</strong> This adds up the figures you enter. It does not know about scholarships, loans or fee changes.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Cut-off data: <a href="https://hirantha.me/updates/university-cutoff-marks">Sri Lanka university cut-off marks</a> by Hirantha Sandaruwan Lakshan, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: converted to exact figures, checked cell by cell against the <a href="https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf">official UGC PDF</a>, aptitude-test marks corrected on 4 courses.</p>
+  <p>UniPath LK shows historical cut-offs. It does not predict or guarantee selection. <a href="#">Report an error</a></p>
+</footer>
+</body>
+</html>

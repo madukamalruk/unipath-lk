@@ -1,6 +1,6 @@
 # UniPath LK — Plan
 
-_Status: **approved 2026-12-05** · Last updated: 2026-12-05 (step 2 done)_
+_Status: **approved 2026-12-05** · Last updated: 2026-12-05 (step 3 built, awaiting sign-off)_
 
 Each step is a vertical slice that can be run and checked. Sizes: S (an hour or two), M (about a session), L (several sessions, mostly data work). Steps 1–4 are the first release.
 
@@ -28,6 +28,7 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Goal: approved look before UI work.
   - Output: `crates/app/style/tokens.css`, CSS custom properties for colour (light and dark through `prefers-color-scheme` plus a `data-theme` override), type scale, spacing, radius, shadow and motion (with a `prefers-reduced-motion` fallback); mockups of checker, results, course page, route compare and cash flow that use only those tokens; mobile first.
   - Verify: every text/background token pair checked against WCAG 2.2 AA; mockups render from `tokens.css` without extra hard-coded values; you sign off.
+  - Result 2026-12-05 (waiting for sign-off): "Passbook" direction chosen. `tokens.css` written; `scripts/contrast_check.py` checks 33 pairs × light and dark, 0 failures (lowest: `ink-faint` on ground 5.06:1, `border-control` on ground 3.76:1), report in `docs/design/contrast.md`. Mockups in `docs/design/mockups/` (checker, course, routes, cashflow); `scripts/token_lint.py` finds 0 raw values. Checked in the browser at 375 px and 1280 px, light and dark; no horizontal overflow at 375 px. Open with `python -m http.server 8137 --bind 127.0.0.1` from the repo root, then `http://127.0.0.1:8137/docs/design/mockups/checker.html`.
 
 - [ ] **4. Z-score checker, live** (M)
   - Goal: stream + admission district + Z-score → results, on a public URL.
@@ -93,4 +94,4 @@ Preference order helper, retake decision aid, several years of cut-offs, IFSLS l
 - **Open:** none at the moment.
 
 ## Next up
-Step 3: design system with Claude design (`crates/app/style/tokens.css` and mockups, no app code). UI text notes from the PDF to carry into step 4: NQC has three possible reasons (district quota filled; places taken by higher Z-scores from other districts; no candidate met the minimum requirements), and some courses are not taught in all three languages.
+Step 3 is built and waits for the owner's sign-off (see its result line). After sign-off: tick it, then step 4. UI text notes from the PDF to carry into step 4: NQC has three possible reasons (district quota filled; places taken by higher Z-scores from other districts; no candidate met the minimum requirements), and some courses are not taught in all three languages.

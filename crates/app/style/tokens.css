@@ -1,0 +1,216 @@
+/*
+ * UniPath LK design tokens: the "Passbook" world.
+ *
+ * Every colour, size, duration and easing used by the app lives here.
+ * Component styles reference these custom properties only.
+ *
+ * Themes: light is the default. Dark follows the system preference unless
+ * the page sets <html data-theme="light|dark"> (manual toggle). The dark
+ * values appear twice on purpose: once for the system preference and once
+ * for the manual override, so it works without `light-dark()` on older
+ * phone browsers.
+ *
+ * Contrast for every text and status pair is checked by
+ * scripts/contrast_check.py (report: docs/design/contrast.md).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Colour: ground and surfaces (pale security-tint pages) */
+  --color-ground: #eef3ef;
+  --color-surface: #f8fbf9;
+  --color-surface-sunken: #e4ebe6;
+
+  /* Colour: ink (never pure black) */
+  --color-ink: #17201c;
+  --color-ink-muted: #46534c;
+  --color-ink-faint: #5c6a63;
+
+  /* Colour: structure */
+  --color-rule: #c5cfc9; /* decorative hairlines only, never the only boundary of a control */
+  --color-border-control: #6f7f76; /* input and button outlines, >= 3:1 */
+
+  /* Colour: cover band (the passbook cover) */
+  --color-shell: #0f4d3a;
+  --color-on-shell: #eef3ef;
+  --color-on-shell-muted: #bcd3c7;
+
+  /* Colour: actions */
+  --color-action: #0f4d3a;
+  --color-on-action: #ffffff;
+  --color-action-hover: #0b3d2e;
+  --color-link: #0d5a42;
+  --color-focus: #5b3fa0;
+
+  /* Colour: the stamp (source and checked-date marks only) */
+  --color-stamp: #5b3fa0;
+  --color-stamp-bg: #efeaf9;
+
+  /* Colour: status. Always paired with an icon and words. */
+  --color-meets: #1c6a42;
+  --color-meets-bg: #e1f0e6;
+  --color-below: #8a3a12;
+  --color-below-bg: #f7e8df;
+  --color-conditional: #6e4c00;
+  --color-conditional-bg: #f5ecd3;
+  --color-nqc: #46534c;
+  --color-nqc-bg: #e4ebe6;
+  --color-sample: #6e4c00;
+  --color-sample-bg: #f5ecd3;
+
+  /* Colour: cash-flow ledger */
+  --color-credit: #1c6a42;
+  --color-debit: #8a3a12;
+  --color-balance-negative: #8a3a12;
+  --color-balance-negative-bg: #f7e8df;
+
+  /* Type: system faces keep the first load small; figures are tabular */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-figures: ui-monospace, "Cascadia Mono", "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  /* Few sizes on purpose: rank comes from weight, case and rules */
+  --text-sm: 0.8125rem;   /* 13px: labels, meta */
+  --text-base: 1rem;      /* 16px: body, inputs (no iOS zoom) */
+  --text-lg: 1.25rem;     /* 20px: section headings, key figures */
+  --text-xl: 1.75rem;     /* 28px: page title */
+  --leading-tight: 1.2;
+  --leading-body: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 650;
+  --tracking-caps: 0.06em;
+  --tracking-stamp: 0.08em;
+  --measure: 68ch;
+
+  /* Space: 4px steps */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Layout */
+  --content-max: 72rem;
+  --sidebar-width: 22rem;
+  --tap-min: 2.75rem; /* 44px */
+  /* Layout switches at 48rem (768px). Media queries cannot read custom
+     properties, so that one value is written in the component CSS. */
+
+  /* Shape */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
+  --radius-pill: 999px;
+  --border-hairline: 1px;
+  --border-strong: 2px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --icon-size: 1.25em;
+  --underline-offset: 0.2em;
+
+  /* Depth: used sparingly; offset plus soft blur */
+  --shadow-raised: 0 1px 2px rgb(23 32 28 / 0.08), 0 4px 14px rgb(23 32 28 / 0.08);
+  --shadow-sticky: 0 2px 10px rgb(23 32 28 / 0.12);
+
+  /* The stamp */
+  --stamp-tilt: -2deg;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --stamp-press-scale: 1.08;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-ground: #0e1412;
+    --color-surface: #151d1a;
+    --color-surface-sunken: #0a0f0d;
+    --color-ink: #e3ece7;
+    --color-ink-muted: #a9b7af;
+    --color-ink-faint: #93a299;
+    --color-rule: #2b3732;
+    --color-border-control: #73847b;
+    --color-shell: #0b3328;
+    --color-on-shell: #dcebe3;
+    --color-on-shell-muted: #9fbdae;
+    --color-action: #8fd1b0;
+    --color-on-action: #0b2219;
+    --color-action-hover: #a9dfc3;
+    --color-link: #8fd1b0;
+    --color-focus: #c0aef3;
+    --color-stamp: #c0aef3;
+    --color-stamp-bg: #241d38;
+    --color-meets: #7fd3a1;
+    --color-meets-bg: #15322a;
+    --color-below: #f2a888;
+    --color-below-bg: #3a2219;
+    --color-conditional: #e8c464;
+    --color-conditional-bg: #34280c;
+    --color-nqc: #b0bdb5;
+    --color-nqc-bg: #222b27;
+    --color-sample: #e8c464;
+    --color-sample-bg: #34280c;
+    --color-credit: #7fd3a1;
+    --color-debit: #f2a888;
+    --color-balance-negative: #f2a888;
+    --color-balance-negative-bg: #3a2219;
+    --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.35);
+    --shadow-sticky: 0 2px 10px rgb(0 0 0 / 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ground: #0e1412;
+  --color-surface: #151d1a;
+  --color-surface-sunken: #0a0f0d;
+  --color-ink: #e3ece7;
+  --color-ink-muted: #a9b7af;
+  --color-ink-faint: #93a299;
+  --color-rule: #2b3732;
+  --color-border-control: #73847b;
+  --color-shell: #0b3328;
+  --color-on-shell: #dcebe3;
+  --color-on-shell-muted: #9fbdae;
+  --color-action: #8fd1b0;
+  --color-on-action: #0b2219;
+  --color-action-hover: #a9dfc3;
+  --color-link: #8fd1b0;
+  --color-focus: #c0aef3;
+  --color-stamp: #c0aef3;
+  --color-stamp-bg: #241d38;
+  --color-meets: #7fd3a1;
+  --color-meets-bg: #15322a;
+  --color-below: #f2a888;
+  --color-below-bg: #3a2219;
+  --color-conditional: #e8c464;
+  --color-conditional-bg: #34280c;
+  --color-nqc: #b0bdb5;
+  --color-nqc-bg: #222b27;
+  --color-sample: #e8c464;
+  --color-sample-bg: #34280c;
+  --color-credit: #7fd3a1;
+  --color-debit: #f2a888;
+  --color-balance-negative: #f2a888;
+  --color-balance-negative-bg: #3a2219;
+  --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.35);
+  --shadow-sticky: 0 2px 10px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --stamp-press-scale: 1;
+  }
+}

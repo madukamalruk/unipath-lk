@@ -90,7 +90,7 @@ UI text: "You also need to pass the course's aptitude or practical test. The Z-s
 |----|------|----------|
 | F1 | Profile against the full 2025/26 table (260 rows) | exactly 260 results, one per course and university, in data order; meets + below + no-cutoff = 260 |
 | F2 | Same input twice | identical output (no clock, no randomness) |
-| F3 | Stream is not checked yet | each result carries `subject_rules_checked: false` until step 5 |
+| F3 | Subject rules | moved out of `check` in step 5: `requirements::evaluate` (core tests q1–q9) and case G10 |
 
 ## G. Data validation (`unipath-tools validate`)
 
@@ -105,3 +105,4 @@ UI text: "You also need to pass the course's aptitude or practical test. The Z-s
 | G7 | Cross-check against the PDF | every cell equal; any difference listed by course, university and district, and the step is not done until the list is empty or each difference is explained |
 | G8 | Dataset differs from the PDF | fixed in `data/corrections/` (course, university, field, `from`, `to`, PDF evidence), never in `data/raw/`; a correction whose `from` no longer matches, that changes nothing, lacks evidence or names an unknown course fails the import and nothing is applied; `validate` fails if the curated file is not exactly raw + corrections |
 | G9 | `data/curated/course-streams.json` (which A/L streams may apply, from handbook sections 2.1 and 2.2) | every course name in the cut-offs has one entry with at least one known stream id and a handbook page, and no entry names a course outside the cut-offs; `source_url` set, `checked_on` is YYYY-MM-DD, each `source_ids` entry is in `sources.json` with the same URL; 125 courses today. Spot checks: Engineering → Physical Science; ICT → Engineering Technology, Biosystems Technology; Management Studies (TV) - B → all six; Physiotherapy → Biological and Physical Science |
+| G10 | `data/curated/requirements/requirements-2025-2026.json` (A/L subject rules, handbook section 2.2) | one record per stream-map course, no record for a course outside it; every record has a section and at least one printed page; a rule is either combinations of three slots (grade + subject or list, or "any") or `unencoded` with a summary, never both; unknown subjects, lists, templates and grades fail. 125 courses: 99 encoded, 26 unknown. Hand-checked sample: Medicine 2C+1S in Bio/Chem/Phys (p. 50); Pharmacy fails with Chemistry at S (p. 58); Engineering needs Physics and Combined Maths; Commerce: the three core subjects or two plus a listed third (p. 43); ET and ICT (pp. 77, 81); Arts unknown; Peace & Conflict any three; TESL needs English |

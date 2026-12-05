@@ -14,6 +14,9 @@ pub const RAW_CUTOFFS: &str = "data/raw/hirantha-cutoff-marks-2025-2026.json";
 pub const CURATED_CUTOFFS: &str = "data/curated/cutoffs-2025-2026.json";
 pub const SOURCES: &str = "data/sources.json";
 pub const COURSE_STREAMS: &str = "data/curated/course-streams.json";
+pub const REQUIREMENTS: &str = "data/curated/requirements/requirements-2025-2026.json";
+
+pub mod requirements_data;
 /// Fixes to the community dataset, each backed by the official PDF.
 pub const CORRECTIONS: &str = "data/corrections/cutoffs-2025-2026.json";
 
@@ -480,33 +483,14 @@ pub fn validate_course_streams(
 ) -> Result<usize, Vec<String>> {
     let mut problems = Vec::new();
     let f = COURSE_STREAMS;
-    if cs.source_url.trim().is_empty() {
-        problems.push(format!("{f}: missing source_url"));
-    }
-    if !is_iso_date(&cs.checked_on) {
-        problems.push(format!(
-            "{f}: checked_on {:?} is not YYYY-MM-DD",
-            cs.checked_on
-        ));
-    }
-    match serde_json::from_str::<SourcesFile>(sources_json) {
-        Ok(file) => {
-            if cs.source_ids.is_empty() {
-                problems.push(format!("{f}: no source_ids"));
-            }
-            for id in &cs.source_ids {
-                match file.sources.iter().find(|s| s.id.as_deref() == Some(id)) {
-                    None => problems.push(format!("{f}: source {id:?} not in sources.json")),
-                    Some(s) if s.source_url.as_deref() != Some(cs.source_url.as_str()) => problems
-                        .push(format!(
-                            "{f}: source_url differs from sources.json entry {id:?}"
-                        )),
-                    Some(_) => {}
-                }
-            }
-        }
-        Err(e) => problems.push(format!("sources.json: {e}")),
-    }
+    check_provenance(
+        f,
+        &cs.source_url,
+        &cs.checked_on,
+        &cs.source_ids,
+        sources_json,
+        &mut problems,
+    );
     for s in &cs.streams {
         if Stream::from_id(&s.id).is_none_or(|k| k.name() != s.name) {
             problems.push(format!("{f}: unknown stream {:?} ({:?})", s.id, s.name));
@@ -556,4 +540,103 @@ pub fn ugc_source_url(sources_json: &str) -> Result<String, String> {
         .find(|s| s.id.as_deref() == Some(UGC_SOURCE_ID))
         .and_then(|s| s.source_url)
         .ok_or_else(|| format!("{UGC_SOURCE_ID} not found in sources.json"))
+}
+
+/// Every curated file names its source, the date it was checked, and source
+/// ids that `sources.json` lists with the same URL.
+fn check_provenance(
+    f: &str,
+    source_url: &str,
+    checked_on: &str,
+    source_ids: &[String],
+    sources_json: &str,
+    problems: &mut Vec<String>,
+) {
+    if source_url.trim().is_empty() {
+        problems.push(format!("{f}: missing source_url"));
+    }
+    if !is_iso_date(checked_on) {
+        problems.push(format!("{f}: checked_on {checked_on:?} is not YYYY-MM-DD"));
+    }
+    match serde_json::from_str::<SourcesFile>(sources_json) {
+        Ok(file) => {
+            if source_ids.is_empty() {
+                problems.push(format!("{f}: no source_ids"));
+            }
+            for id in source_ids {
+                match file.sources.iter().find(|s| s.id.as_deref() == Some(id)) {
+                    None => problems.push(format!("{f}: source {id:?} not in sources.json")),
+                    Some(s) if s.source_url.as_deref() != Some(source_url) => problems.push(
+                        format!("{f}: source_url differs from sources.json entry {id:?}"),
+                    ),
+                    Some(_) => {}
+                }
+            }
+        }
+        Err(e) => problems.push(format!("sources.json: {e}")),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct RequirementsSummary {
+    pub courses: usize,
+    pub encoded: usize,
+    pub unencoded: usize,
+}
+
+/// Checks the requirements file: it parses, names its source, and has exactly
+/// one record for every course in the stream map.
+pub fn validate_requirements(
+    json: &str,
+    streams: &CourseStreams,
+    sources_json: &str,
+) -> Result<RequirementsSummary, Vec<String>> {
+    let f = REQUIREMENTS;
+    let cat = requirements_data::parse(json).map_err(|p| {
+        p.into_iter()
+            .map(|e| format!("{f}: {e}"))
+            .collect::<Vec<_>>()
+    })?;
+    let mut problems = Vec::new();
+    check_provenance(
+        f,
+        &cat.source_url,
+        &cat.checked_on,
+        &cat.source_ids,
+        sources_json,
+        &mut problems,
+    );
+    let wanted: HashSet<&str> = streams.courses.iter().map(|c| c.course.as_str()).collect();
+    let mut stray: Vec<&String> = cat
+        .courses
+        .keys()
+        .filter(|k| !wanted.contains(k.as_str()))
+        .collect();
+    stray.sort();
+    for k in stray {
+        problems.push(format!("{f}: {k:?} is not in {COURSE_STREAMS}"));
+    }
+    for c in &streams.courses {
+        if !cat.courses.contains_key(&c.course) {
+            problems.push(format!("{f}: {:?} has no requirement record", c.course));
+        }
+    }
+    if !problems.is_empty() {
+        return Err(problems);
+    }
+    let unencoded = cat
+        .courses
+        .values()
+        .filter(|c| {
+            matches!(
+                c.requirement.rule(),
+                unipath_core::requirements::Rule::Unencoded { .. }
+            )
+        })
+        .count();
+    Ok(RequirementsSummary {
+        courses: cat.courses.len(),
+        encoded: cat.courses.len() - unencoded,
+        unencoded,
+    })
 }

@@ -1,12 +1,20 @@
+// Shared with unipath-tools so both read the requirements file the same way.
+// The app does not use every field the validator reads.
+#[allow(dead_code)]
+#[path = "../../tools/src/requirements_data.rs"]
+mod requirements_data;
 mod results;
 mod text;
 
 use leptos::ev::SubmitEvent;
 use leptos::prelude::*;
 use unipath_core::eligibility::{Cutoff, District, Outcome, ZScore, ZScoreError};
+use unipath_core::requirements::{
+    AlResults, Grade, OTHER_SUBJECT, Rule, SubjectOutcome, UnknownReason, describe,
+};
 use unipath_core::streams::Stream;
 
-use results::{Catalog, Groups, Row, grouped};
+use results::{Catalog, Groups, Row, grouped_with};
 use text::{course_title, long_date};
 
 /// Publication date of the UGC cut-off PDF (see data/sources.json).
@@ -96,11 +104,33 @@ fn Shell() -> impl IntoView {
     }
 }
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, PartialEq)]
 struct Profile {
     stream: Stream,
     district: District,
     z: ZScore,
+    /// `None` when the student left the optional subjects blank.
+    subjects: Option<AlResults>,
+}
+
+const SUBJECTS_PARTIAL: &str =
+    "Choose all three subjects with their grades, or leave all of them blank.";
+const SUBJECTS_TWICE: &str = "Choose each subject once. Only \"Other subject\" can repeat.";
+
+/// Reads the three optional subject rows. Blank everywhere is `Ok(None)`.
+fn read_subjects(rows: &[(String, String); 3]) -> Result<Option<AlResults>, &'static str> {
+    if rows.iter().all(|(s, g)| s.is_empty() && g.is_empty()) {
+        return Ok(None);
+    }
+    let mut picked = Vec::with_capacity(3);
+    for (s, g) in rows {
+        match (s.is_empty(), Grade::from_letter(g)) {
+            (false, Some(grade)) => picked.push((s.clone(), grade)),
+            _ => return Err(SUBJECTS_PARTIAL),
+        }
+    }
+    let three: [(String, Grade); 3] = picked.try_into().map_err(|_| SUBJECTS_PARTIAL)?;
+    AlResults::new(three).map(Some).map_err(|_| SUBJECTS_TWICE)
 }
 
 fn z_error_text(e: ZScoreError) -> &'static str {
@@ -119,7 +149,13 @@ fn Checker(catalog: &'static Catalog) -> impl IntoView {
     let stream_err = RwSignal::new(None::<&'static str>);
     let district_err = RwSignal::new(None::<&'static str>);
     let z_err = RwSignal::new(None::<&'static str>);
+    let subj_in: [RwSignal<String>; 3] = std::array::from_fn(|_| RwSignal::new(String::new()));
+    let grade_in: [RwSignal<String>; 3] = std::array::from_fn(|_| RwSignal::new(String::new()));
+    let subj_err = RwSignal::new(None::<&'static str>);
     let profile = RwSignal::new(None::<Profile>);
+    let mut subject_options: Vec<(String, String)> = catalog.subjects.clone();
+    subject_options.sort_by(|a, b| a.1.cmp(&b.1));
+    subject_options.push((OTHER_SUBJECT.to_string(), "Other subject".to_string()));
     let show_all = RwSignal::new(false);
 
     let on_submit = move |ev: SubmitEvent| {
@@ -141,13 +177,18 @@ fn Checker(catalog: &'static Catalog) -> impl IntoView {
                 .then_some("Choose your admission district."),
         );
         z_err.set(z.err());
+        let rows: [(String, String); 3] =
+            std::array::from_fn(|i| (subj_in[i].get(), grade_in[i].get()));
+        let subjects = read_subjects(&rows);
+        subj_err.set(subjects.as_ref().err().copied());
         // Clear old results on an error so they are never shown beside
         // inputs they do not belong to.
-        profile.set(match (stream, district, z) {
-            (Some(stream), Some(district), Ok(z)) => Some(Profile {
+        profile.set(match (stream, district, z, subjects) {
+            (Some(stream), Some(district), Ok(z), Ok(subjects)) => Some(Profile {
                 stream,
                 district,
                 z,
+                subjects,
             }),
             _ => None,
         });
@@ -212,6 +253,56 @@ fn Checker(catalog: &'static Catalog) -> impl IntoView {
                             </span>
                             <FieldError id="z-error" error=z_err />
                         </div>
+                        <fieldset
+                            class="field subjects"
+                            aria-describedby="subjects-hint subjects-error"
+                        >
+                            <legend>"A/L subjects and grades "<span class="optional">"(optional)"</span></legend>
+                            <span class="hint" id="subjects-hint">
+                                "Add them to check each course's subject rule from the 2025/26 handbook."
+                            </span>
+                            {(0..3)
+                                .map(|i| {
+                                    let n = i + 1;
+                                    let options = subject_options.clone();
+                                    view! {
+                                        <div class="subject-row">
+                                            <label class="visually-hidden" for=format!("subject-{n}")>
+                                                {format!("Subject {n}")}
+                                            </label>
+                                            <select
+                                                class="select"
+                                                id=format!("subject-{n}")
+                                                aria-invalid=move || subj_err.get().is_some().to_string()
+                                                on:change:target=move |ev| subj_in[i].set(ev.target().value())
+                                            >
+                                                <option value="" selected>{format!("Subject {n}")}</option>
+                                                {options
+                                                    .into_iter()
+                                                    .map(|(id, name)| view! { <option value=id>{name}</option> })
+                                                    .collect_view()}
+                                            </select>
+                                            <label class="visually-hidden" for=format!("grade-{n}")>
+                                                {format!("Grade for subject {n}")}
+                                            </label>
+                                            <select
+                                                class="select grade"
+                                                id=format!("grade-{n}")
+                                                aria-invalid=move || subj_err.get().is_some().to_string()
+                                                on:change:target=move |ev| grade_in[i].set(ev.target().value())
+                                            >
+                                                <option value="" selected>"Grade"</option>
+                                                {Grade::ALL
+                                                    .iter()
+                                                    .map(|g| view! { <option value=g.letter()>{g.letter()}</option> })
+                                                    .collect_view()}
+                                            </select>
+                                        </div>
+                                    }
+                                })
+                                .collect_view()}
+                            <FieldError id="subjects-error" error=subj_err />
+                        </fieldset>
                         <button class="button" type="submit">"Check against 2025/26 cut-offs"</button>
                         <p class="hint">"Your details stay on this device. Nothing is sent anywhere."</p>
                     </form>
@@ -266,8 +357,11 @@ fn Icon(name: &'static str) -> impl IntoView {
 
 #[component]
 fn Results(catalog: &'static Catalog, p: Profile, show_all: RwSignal<bool>) -> impl IntoView {
-    let mine = grouped(catalog, Some(p.stream), p.district, p.z);
-    let all = grouped(catalog, None, p.district, p.z);
+    let subjects = p.subjects.as_ref();
+    let mine = grouped_with(catalog, Some(p.stream), p.district, p.z, subjects);
+    let all = grouped_with(catalog, None, p.district, p.z, subjects);
+    let entered = subjects.is_some();
+    let (stream, district, z) = (p.stream, p.district, p.z);
     let (mine_n, all_n) = (mine.total(), all.total());
     let stamp = format!(
         "UGC PDF {UGC_PUBLISHED} · checked {}",
@@ -284,11 +378,11 @@ fn Results(catalog: &'static Catalog, p: Profile, show_all: RwSignal<bool>) -> i
         let (n, scope) = if show_all.get() {
             (all_n, "in all streams".to_string())
         } else {
-            (mine_n, format!("open to {}", p.stream.name()))
+            (mine_n, format!("open to {}", stream.name()))
         };
         view! {
             <strong>{n}" courses"</strong>
-            {format!(" {scope}, for {} district at Z {}", p.district.name(), minus(&p.z.to_string()))}
+            {format!(" {scope}, for {} district at Z {}", district.name(), minus(&z.to_string()))}
         }
     };
 
@@ -307,7 +401,7 @@ fn Results(catalog: &'static Catalog, p: Profile, show_all: RwSignal<bool>) -> i
                 aria-pressed=move || (!show_all.get()).to_string()
                 on:click=move |_| show_all.set(false)
             >
-                {format!("Open to {} ({mine_n})", p.stream.name())}
+                {format!("Open to {} ({mine_n})", stream.name())}
             </button>
             <button
                 class="button button--quiet"
@@ -321,33 +415,57 @@ fn Results(catalog: &'static Catalog, p: Profile, show_all: RwSignal<bool>) -> i
         <div class="notice notice--spaced" role="note">
             <Icon name="i-info" />
             <p>
-                <strong>"Subject requirements are not checked yet."</strong>
-                " Which streams may apply comes from the UGC handbook. Confirm the required A/L subjects for each course in the handbook before you apply."
+                {if entered {
+                    view! {
+                        <strong>"Subject rules from the 2025/26 handbook."</strong>
+                        " Some rules are not checked here yet, and O/L or test conditions are never checked. Open \"Subjects\" under a course to see its rule and handbook page."
+                    }
+                    .into_any()
+                } else {
+                    view! {
+                        <strong>"Subject rules not checked."</strong>
+                        " Add your A/L subjects and grades to check each course's rule, or open \"Subjects\" under a course to read it."
+                    }
+                    .into_any()
+                }}
             </p>
         </div>
-        {move || group_views(groups(), p.district)}
+        {move || group_views(catalog, groups(), district)}
     }
 }
 
-fn group_views(g: Groups, district: District) -> impl IntoView {
+fn group_views(catalog: &'static Catalog, g: Groups, district: District) -> impl IntoView {
     view! {
         <Group
+            catalog
             title="Meets last intake's minimum"
             note=None
             rows=g.meets
         />
         <Group
+            catalog
             title="Conditional on an aptitude test"
             note=Some("Your Z-score meets last intake's minimum, but these courses also select through a practical or aptitude test. Passing the test is required.".to_string())
             rows=g.conditional
         />
-        <Group title="Below last intake's minimum" note=None rows=g.below />
-        <NqcGroup rows=g.nqc district />
+        <Group catalog title="Below last intake's minimum" note=None rows=g.below />
+        <NqcGroup catalog rows=g.nqc district />
+        <Group
+            catalog
+            title="Your subjects do not meet the course's rule"
+            note=Some("Whatever your Z-score, these courses need different A/L subjects or grades. Open \"Subjects\" to see the rule.".to_string())
+            rows=g.subjects_fail
+        />
     }
 }
 
 #[component]
-fn Group(title: &'static str, note: Option<String>, rows: Vec<Row>) -> impl IntoView {
+fn Group(
+    catalog: &'static Catalog,
+    title: &'static str,
+    note: Option<String>,
+    rows: Vec<Row>,
+) -> impl IntoView {
     (!rows.is_empty()).then(|| {
         view! {
             <div class="group">
@@ -357,7 +475,7 @@ fn Group(title: &'static str, note: Option<String>, rows: Vec<Row>) -> impl Into
                 </div>
                 {note.map(|n| view! { <p class="group__note">{n}</p> })}
                 <div class="leaf">
-                    <Ledger rows />
+                    <Ledger catalog rows />
                 </div>
             </div>
         }
@@ -365,7 +483,7 @@ fn Group(title: &'static str, note: Option<String>, rows: Vec<Row>) -> impl Into
 }
 
 #[component]
-fn NqcGroup(rows: Vec<Row>, district: District) -> impl IntoView {
+fn NqcGroup(catalog: &'static Catalog, rows: Vec<Row>, district: District) -> impl IntoView {
     (!rows.is_empty()).then(|| {
         view! {
             <div class="group">
@@ -380,7 +498,7 @@ fn NqcGroup(rows: Vec<Row>, district: District) -> impl IntoView {
                     )}
                 </p>
                 <div class="leaf">
-                    <Ledger rows />
+                    <Ledger catalog rows />
                     <details class="explain">
                         <summary>"Why \"No Qualified Candidates\"?"</summary>
                         <p class="group__note">"The UGC gives three possible reasons:"</p>
@@ -402,7 +520,7 @@ fn minus(s: &str) -> String {
 }
 
 #[component]
-fn Ledger(rows: Vec<Row>) -> impl IntoView {
+fn Ledger(catalog: &'static Catalog, rows: Vec<Row>) -> impl IntoView {
     view! {
         <table class="ledger">
             <thead>
@@ -414,13 +532,13 @@ fn Ledger(rows: Vec<Row>) -> impl IntoView {
                 </tr>
             </thead>
             <tbody>
-                {rows.into_iter().map(ledger_row).collect_view()}
+                {rows.into_iter().map(|r| ledger_row(catalog, r)).collect_view()}
             </tbody>
         </table>
     }
 }
 
-fn ledger_row(r: Row) -> impl IntoView {
+fn ledger_row(catalog: &'static Catalog, r: Row) -> impl IntoView {
     let cutoff = match r.cutoff {
         Cutoff::Minimum(z) => minus(&z.to_string()),
         Cutoff::Nqc => "NQC".to_string(),
@@ -468,11 +586,17 @@ fn ledger_row(r: Row) -> impl IntoView {
         (badge_class, icon, badge)
     };
     let merit = r.all_island_merit.then_some(" · All-island merit");
+    let why = SubjectsWhy(SubjectsWhyProps {
+        catalog,
+        course: r.course.clone(),
+        outcome: r.subject,
+    });
     view! {
         <tr>
             <td class="course">
                 <span class="course__name">{course_title(&r.course)}</span>
                 <span class="uni">{r.university}{merit}</span>
+                {why}
             </td>
             <td class="cutoff figure">{cutoff}</td>
             <td class=diff_class>{diff}</td>
@@ -483,6 +607,108 @@ fn ledger_row(r: Row) -> impl IntoView {
                 </span>
             </td>
         </tr>
+    }
+}
+
+/// Printed handbook pages start 7 PDF pages in.
+const HANDBOOK_PAGE_OFFSET: u16 = 7;
+
+/// The expandable "why" panel for one course's subject rule.
+#[component]
+fn SubjectsWhy(
+    catalog: &'static Catalog,
+    course: String,
+    outcome: SubjectOutcome,
+) -> impl IntoView {
+    let (icon, status) = match outcome {
+        SubjectOutcome::Meets => ("i-check", "Subjects: meet the rule"),
+        SubjectOutcome::DoesNotMeet => ("i-down", "Subjects: do not meet the rule"),
+        SubjectOutcome::Unknown(UnknownReason::SubjectsNotGiven) => {
+            ("i-info", "Subjects: not entered")
+        }
+        SubjectOutcome::Unknown(UnknownReason::RuleNotEncoded) => {
+            ("i-nqc", "Subjects: not checked here")
+        }
+    };
+    let body = match catalog.requirements.get(&course) {
+        None => view! {
+            <p>"This course's subject rule is not in our data. Read it in the UGC handbook."</p>
+        }
+        .into_any(),
+        Some(cr) => {
+            let req = &cr.requirement;
+            let lines = match (&cr.text, req.rule()) {
+                (_, Rule::Unencoded { summary }) => vec![summary.clone()],
+                (Some(text), _) => vec![text.clone()],
+                (None, rule) => describe(rule, &|id| catalog.subject_name(id)),
+            };
+            let lead = match req.rule() {
+                Rule::Unencoded { .. } => "Not checked here. The handbook rule, in short:",
+                Rule::AnyOf(_) if lines.len() > 1 => "One of these:",
+                Rule::AnyOf(_) => "Required:",
+            };
+            let from_text = cr.text.is_some() || matches!(req.rule(), Rule::Unencoded { .. });
+            let also = req.also().to_vec();
+            let pages = req.pages();
+            let first = pages.first().copied().unwrap_or(0);
+            let page_text = match pages {
+                [one] => format!("page {one}"),
+                many => format!(
+                    "pages {}",
+                    many.iter()
+                        .map(u16::to_string)
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+            };
+            let href = format!(
+                "{}#page={}",
+                catalog.handbook_url,
+                first + HANDBOOK_PAGE_OFFSET
+            );
+            let cite = format!(
+                "UGC Student Handbook 2025/26, section {}, {page_text}",
+                req.section()
+            );
+            view! {
+                <p>{lead}</p>
+                <ul>
+                    {lines
+                        .into_iter()
+                        .map(|l| {
+                            // `describe` joins the three slots with "; ".
+                            let parts: Vec<String> = l.split("; ").map(str::to_string).collect();
+                            if from_text || parts.len() < 2 {
+                                view! { <li>{l}</li> }.into_any()
+                            } else {
+                                view! {
+                                    <li>
+                                        "All three:"
+                                        <ul>{parts.into_iter().map(|s| view! { <li>{s}</li> }).collect_view()}</ul>
+                                    </li>
+                                }
+                                .into_any()
+                            }
+                        })
+                        .collect_view()}
+                </ul>
+                {(!also.is_empty()).then(|| view! {
+                    <p>"Also required (not checked here):"</p>
+                    <ul>{also.into_iter().map(|l| view! { <li>{l}</li> }).collect_view()}</ul>
+                })}
+                <p><a href=href rel="noopener">{cite}</a></p>
+            }
+            .into_any()
+        }
+    };
+    view! {
+        <details class=if outcome == SubjectOutcome::DoesNotMeet { "why why--fail" } else { "why" }>
+            <summary>
+                <Icon name=icon />
+                {status}
+            </summary>
+            <div class="why__body">{body}</div>
+        </details>
     }
 }
 
@@ -499,7 +725,7 @@ fn Footer() -> impl IntoView {
                 <a href="https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf" rel="noopener">
                     "official UGC PDF"
                 </a>
-                ", aptitude-test marks corrected on 4 courses. Which streams may apply to each course: "
+                ", aptitude-test marks corrected on 4 courses. Which streams may apply and A/L subject rules: "
                 <a href="https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf" rel="noopener">
                     "UGC Student Handbook 2025/26"
                 </a>
@@ -507,5 +733,34 @@ fn Footer() -> impl IntoView {
             </p>
             <p>"UniPath LK shows historical cut-offs. It does not predict or guarantee selection."</p>
         </footer>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn rows(r: [(&str, &str); 3]) -> [(String, String); 3] {
+        r.map(|(s, g)| (s.to_string(), g.to_string()))
+    }
+
+    #[test]
+    fn subjects_are_optional_but_all_or_nothing() {
+        assert_eq!(
+            read_subjects(&rows([("", ""), ("", ""), ("", "")])),
+            Ok(None)
+        );
+        let ok = read_subjects(&rows([
+            ("biology", "A"),
+            ("chemistry", "B"),
+            ("other", "S"),
+        ]));
+        assert!(matches!(ok, Ok(Some(_))));
+        let partial = read_subjects(&rows([("biology", "A"), ("chemistry", ""), ("", "")]));
+        assert_eq!(partial, Err(SUBJECTS_PARTIAL));
+        let twice = read_subjects(&rows([("biology", "A"), ("biology", "B"), ("other", "S")]));
+        assert_eq!(twice, Err(SUBJECTS_TWICE));
+        let others = read_subjects(&rows([("biology", "A"), ("other", "B"), ("other", "S")]));
+        assert!(matches!(others, Ok(Some(_))));
     }
 }

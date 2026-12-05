@@ -244,8 +244,6 @@ pub struct CheckResult {
     pub outcome: Outcome,
     pub basis: SelectionBasis,
     pub aptitude_test_required: bool,
-    /// Subject rules arrive in plan step 5; until then always `false`.
-    pub subject_rules_checked: bool,
 }
 
 impl CheckResult {
@@ -288,7 +286,6 @@ pub fn check(course: &CourseCutoffs, district: District, z: ZScore) -> CheckResu
             SelectionBasis::DistrictMinimum
         },
         aptitude_test_required: course.aptitude_test,
-        subject_rules_checked: false,
     }
 }
 

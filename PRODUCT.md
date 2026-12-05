@@ -22,7 +22,7 @@ Used on a phone on mobile data, often right after results day, sometimes togethe
 - Runs fully in the browser (Rust/WASM, Leptos); no accounts; profile data never leaves the device; share links use the URL fragment.
 - English UI in v1. First-load budget 400 KB compressed including data.
 - Status labels: meets last intake's minimum, below by an exact gap, conditional on an aptitude test, no cut-off published (NQC). NQC can mean: district quota filled; places taken by higher Z-scores from other districts; no candidate met the minimum requirements. Some courses are not taught in all three languages.
-- Subject requirements are not checked yet in the first release; the UI must say so.
+- A/L subject rules come from the UGC handbook 2025/26: meets, does not meet, or unknown (rule not encoded, or subjects not entered). Unknown never hides a course. O/L, language and test conditions are shown, never checked.
 
 ## Brand Commitments
 Name: UniPath LK. No logo or colours carried over from the hackathon prototype.

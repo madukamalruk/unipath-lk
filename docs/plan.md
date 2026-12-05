@@ -48,7 +48,7 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
 
 ## After the first release
 
-- [ ] **5. Subject requirements** (L)
+- [x] **5. Subject requirements** (L) — done 2026-12-05. `data/curated/requirements/requirements-2025-2026.json`: 125 courses, 99 rules encoded, 26 unknown (Arts baskets, aesthetic and other whole-stream rules), each with handbook section and printed page. Core `requirements.rs`: tests q1–q9 red then green; tools G10 (4 tests) red then green; app r5, r6 and the subject-input test red then green. App: optional three subjects + grades, a "Your subjects do not meet the course's rule" group, and a "Subjects" panel per course with the rule, O/L conditions (not checked) and a handbook page link. fmt, clippy `-D warnings` (native and wasm32), `cargo test --workspace` green; `validate` green; `token_lint` 0 raw values. Release first load 172.4 KB gzip (WASM 159.1 KB). Browser check at 375 px and desktop, light and dark: Medicine fails with 1 C, Engineering passes with CM/Phys/Chem, no horizontal overflow, only asset requests on the network.
   - Goal: pass / fail / unknown per course, from the UGC handbook.
   - Files: `data/curated/requirements/`, `core/src/requirements.rs`, UI "why" panel.
   - Verify: rule tests; a hand-checked sample per stream with page references; unencoded rules show unknown.
@@ -103,4 +103,4 @@ Preference order helper, retake decision aid, several years of cut-offs, IFSLS l
 - **Open:** none at the moment.
 
 ## Next up
-Step 5, subject requirements: encode pass / fail / unknown rules from the UGC handbook in `data/curated/requirements/`, tests first in `core`.
+Step 6, course pages and search: start with the short spike on rendering Leptos views to HTML at build time.

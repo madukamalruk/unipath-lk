@@ -5,15 +5,16 @@ use std::process::ExitCode;
 
 use unipath_tools::{
     CORRECTIONS, COURSE_STREAMS, CURATED_CUTOFFS, CourseStreams, CuratedCutoffs, FileCheck,
-    RAW_CUTOFFS, SOURCES, apply_corrections, import_dataset, to_curated_json, ugc_source_url,
-    validate_course_streams, validate_cutoffs, validate_sources,
+    RAW_CUTOFFS, REQUIREMENTS, SOURCES, apply_corrections, import_dataset, to_curated_json,
+    ugc_source_url, validate_course_streams, validate_cutoffs, validate_requirements,
+    validate_sources,
 };
 
 const USAGE: &str = "Usage: unipath-tools <command>
 
 Commands:
   import     data/raw dataset + data/corrections -> data/curated/cutoffs-2025-2026.json
-  validate   check data/sources.json, raw file hashes, curated cut-offs and stream map";
+  validate   check data/sources.json, raw file hashes, cut-offs, stream map and requirements";
 
 fn main() -> ExitCode {
     let root = Path::new(".");
@@ -110,5 +111,10 @@ fn validate(root: &Path) -> Result<(), Vec<String>> {
         .map_err(|e| vec![format!("{COURSE_STREAMS}: {e}")])?;
     let n = validate_course_streams(&streams, &curated, &read(root, SOURCES)?)?;
     println!("ok    {COURSE_STREAMS}: {n} courses, every cut-off course mapped");
+    let r = validate_requirements(&read(root, REQUIREMENTS)?, &streams, &read(root, SOURCES)?)?;
+    println!(
+        "ok    {REQUIREMENTS}: {} courses, {} rules encoded, {} unknown (not encoded)",
+        r.courses, r.encoded, r.unencoded
+    );
     Ok(())
 }

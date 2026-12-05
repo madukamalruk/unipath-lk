@@ -1,6 +1,7 @@
 //! Pure rules for UniPath LK. No I/O, no clock, no UI types.
 
 pub mod eligibility;
+pub mod requirements;
 pub mod streams;
 
 /// Product name shown in the UI and in generated pages.

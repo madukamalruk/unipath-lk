@@ -417,13 +417,6 @@ fn f2_deterministic() {
 }
 
 #[test]
-fn f3_subject_rules_not_checked_yet() {
-    for r in check_all(&[medicine_uoc(), arts_uoc()], District::Galle, z("2")) {
-        assert!(!r.subject_rules_checked);
-    }
-}
-
-#[test]
 fn course_accessors() {
     let c = medicine_uoc();
     assert_eq!(c.course(), "MEDICINE");

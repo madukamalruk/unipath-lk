@@ -25,7 +25,7 @@ The checker runs entirely in the browser. Your stream, district and Z-score are 
   [Sri Lanka university cut-off marks dataset](https://github.com/HiranthaSandaruwan/sri-lanka-university-cutoff-marks)
   by Hirantha Sandaruwan Lakshan, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   Changes: values converted to exact ten-thousandths, every cell checked against the official PDF, aptitude-test flag corrected on 4 courses.
-- Which A/L streams may apply to each course: the UGC Student Handbook 2025/26, sections 2.1 and 2.2.
+- Which A/L streams may apply to each course, and the A/L subject rules: the UGC Student Handbook 2025/26, sections 2.1 and 2.2 (page per course in the app).
 - Sources, dates and SHA-256 hashes: [`data/sources.json`](data/sources.json).
 
 Cut-offs are historical facts for one intake. They do not predict or guarantee future selection.

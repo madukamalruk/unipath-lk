@@ -64,6 +64,7 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Goal: at least 25 sourced programmes and their stated progressions; route search up to 4 steps with cycle protection.
   - Files: `data/curated/programmes/`, `core/src/routes.rs`, routes UI.
   - Verify: validation rejects records without source and date; route behaviour cases; every progression has a source.
+  - Progress 2026-12-05 (built and checked locally; not pushed or deployed yet): `data/curated/programmes/programmes-2026.json` holds 34 programmes from 5 provider kinds (15 SLIATE HNDs from the 2026 admission guideline, UCSC and UoM external BIT, 6 OUSL, 4 UoVT NVQ-based, 6 SLIIT) and 7 progressions, each only where an official source states it; 28 A/L entry rules encoded, 6 not encoded (NVQ or O/L entry, or no stated rule), no fees. 13 web pages added to `data/sources.json` as `kind: "web_page"` (link only), plus the SLIATE and SLIIT PDFs (hashes, not committed). Core `routes.rs`: r1–r10 red then green (up to 4 steps, no programme twice, pass / fail / unknown per step, worst step decides). Tools: G12 (6 tests) rejects programmes and progressions without `source_url`, `checked_on` or `source_id`, and cross-checks subjects and sources; `validate` reports the file. App: "Other routes" under the checker with an area select, route cards with numbered steps, icon + text status per step and route, entry rule, conditions not checked, and source link with page and checked date. fmt, clippy `-D warnings` (native and wasm32), `cargo test --workspace`, `validate`, `token_lint` (0 raw values) green. Checker first load 212.0 KB gzip. Checked at 375 px and desktop: arts student, IT area 13 routes (6 met, 5 partly unknown, 2 not met), engineering HNDs not met; no horizontal overflow, no console errors.
 
 - [ ] **8. Cost and cash flow** (M)
   - Goal: month-by-month ledger, shortfall, student-entered figures, delay and price-rise "what if".
@@ -104,4 +105,4 @@ Preference order helper, retake decision aid, several years of cut-offs, IFSLS l
 - **Open:** none at the moment.
 
 ## Next up
-Step 7, alternative routes: curate programmes and stated progressions, validation, route search, routes UI.
+Step 7: owner review, then push, CI, deploy and a live check; tick the box after that. Then step 8, cost and cash flow.

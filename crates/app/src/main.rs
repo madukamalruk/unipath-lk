@@ -3,7 +3,12 @@
 #[allow(dead_code)]
 #[path = "../../tools/src/requirements_data.rs"]
 mod requirements_data;
+// Same sharing as above, for the programmes and progressions file.
+#[allow(dead_code)]
+#[path = "../../tools/src/programmes_data.rs"]
+mod programmes_data;
 mod results;
+mod routes;
 mod search;
 
 use leptos::ev::SubmitEvent;
@@ -34,6 +39,7 @@ fn App() -> impl IntoView {
         // closures below a plain `&'static` to read from.
         Ok(catalog) => Checker(CheckerProps {
             catalog: Box::leak(Box::new(catalog)),
+            programmes: routes::embedded().map(|p| &*Box::leak(Box::new(p))),
         })
         .into_any(),
         Err(e) => view! {
@@ -143,7 +149,10 @@ fn z_error_text(e: ZScoreError) -> &'static str {
 }
 
 #[component]
-fn Checker(catalog: &'static Catalog) -> impl IntoView {
+fn Checker(
+    catalog: &'static Catalog,
+    programmes: Result<&'static programmes_data::ProgrammeCatalog, String>,
+) -> impl IntoView {
     let stream_in = RwSignal::new(String::new());
     let district_in = RwSignal::new(String::new());
     let z_in = RwSignal::new(String::new());
@@ -158,6 +167,21 @@ fn Checker(catalog: &'static Catalog) -> impl IntoView {
     subject_options.sort_by(|a, b| a.1.cmp(&b.1));
     subject_options.push((OTHER_SUBJECT.to_string(), "Other subject".to_string()));
     let show_all = RwSignal::new(false);
+    let student = Signal::derive(move || {
+        profile
+            .get()
+            .map(|p| (Some(p.stream), p.subjects))
+            .unwrap_or((None, None))
+    });
+    let routes_view = match programmes {
+        Ok(programmes) => view! { <routes::RoutesPanel catalog=programmes student /> }.into_any(),
+        Err(e) => view! {
+            <div class="notice notice--spaced" role="alert">
+                <p><strong>"The routes data could not be read."</strong>" "{e}</p>
+            </div>
+        }
+        .into_any(),
+    };
 
     let on_submit = move |ev: SubmitEvent| {
         // Never let the browser submit: the inputs have no `name`, and
@@ -337,6 +361,7 @@ fn Checker(catalog: &'static Catalog) -> impl IntoView {
                             " Some courses are not taught in all three languages. You may not be selected for such a course at some universities even if you reach the minimum Z-score."
                         </p>
                     </div>
+                    {routes_view}
                 </section>
             </div>
         </main>
@@ -794,6 +819,7 @@ fn Footer() -> impl IntoView {
                 </a>
                 "."
             </p>
+            <p>"Other routes: entry rules and next steps from each provider's official page or document, linked on every step with the date it was checked."</p>
             <p>"UniPath LK shows historical cut-offs. It does not predict or guarantee selection."</p>
         </footer>
     }

@@ -15,8 +15,10 @@ pub const CURATED_CUTOFFS: &str = "data/curated/cutoffs-2025-2026.json";
 pub const SOURCES: &str = "data/sources.json";
 pub const COURSE_STREAMS: &str = "data/curated/course-streams.json";
 pub const REQUIREMENTS: &str = "data/curated/requirements/requirements-2025-2026.json";
+pub const PROGRAMMES: &str = "data/curated/programmes/programmes-2026.json";
 
 pub mod pages;
+pub mod programmes_data;
 pub mod requirements_data;
 /// Fixes to the community dataset, each backed by the official PDF.
 pub const CORRECTIONS: &str = "data/corrections/cutoffs-2025-2026.json";
@@ -344,6 +346,7 @@ struct SourcesFile {
 #[derive(Deserialize)]
 struct Source {
     id: Option<String>,
+    kind: Option<String>,
     source_url: Option<String>,
     file: Option<String>,
     committed: Option<bool>,
@@ -354,12 +357,17 @@ struct Source {
     attribution: Option<String>,
 }
 
+/// kind of a source that is a web page rather than a downloaded file.
+const WEB_PAGE: &str = "web_page";
+
 /// Result of checking one source's file on disk.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FileCheck {
     Verified,
     /// Not committed and not downloaded; fine, but not verified.
     NotPresent,
+    /// A web page: kept as a link and date, with no file to hash.
+    LinkOnly,
 }
 
 /// Validates `data/sources.json` and the raw files it lists, relative to `root`.
@@ -373,14 +381,23 @@ pub fn validate_sources(
     let mut checks = Vec::new();
     for (i, s) in file.sources.iter().enumerate() {
         let id = s.id.clone().unwrap_or_else(|| format!("source #{}", i + 1));
-        let required = [
+        let web_page = match s.kind.as_deref() {
+            None => false,
+            Some(WEB_PAGE) => true,
+            Some(other) => {
+                problems.push(format!("{id}: unknown kind {other:?}"));
+                false
+            }
+        };
+        let mut required = vec![
             ("id", &s.id),
             ("source_url", &s.source_url),
-            ("file", &s.file),
-            ("sha256", &s.sha256),
             ("checked_on", &s.checked_on),
             ("licence", &s.licence),
         ];
+        if !web_page {
+            required.extend([("file", &s.file), ("sha256", &s.sha256)]);
+        }
         for (name, value) in required {
             if value.as_deref().is_none_or(|v| v.trim().is_empty()) {
                 problems.push(format!("{id}: missing {name}"));
@@ -395,6 +412,10 @@ pub fn validate_sources(
             && s.attribution.as_deref().is_none_or(|a| a.trim().is_empty())
         {
             problems.push(format!("{id}: CC BY sources need an attribution"));
+        }
+        if web_page {
+            checks.push((id, FileCheck::LinkOnly));
+            continue;
         }
         let (Some(path), Some(expected)) = (&s.file, &s.sha256) else {
             continue;
@@ -649,6 +670,80 @@ pub fn validate_requirements(
     Ok(RequirementsSummary {
         courses: cat.courses.len(),
         encoded: cat.courses.len() - unencoded,
+        unencoded,
+    })
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ProgrammesSummary {
+    pub programmes: usize,
+    pub progressions: usize,
+    pub encoded: usize,
+    pub unencoded: usize,
+}
+
+/// Checks the programmes file: it parses, every programme and progression
+/// names a source listed in `sources.json` with the same URL and a checked
+/// date, and every subject id is one the requirements file lists.
+pub fn validate_programmes(
+    json: &str,
+    subject_ids: &[String],
+    sources_json: &str,
+) -> Result<ProgrammesSummary, Vec<String>> {
+    let f = PROGRAMMES;
+    let cat = programmes_data::parse(json).map_err(|p| {
+        p.into_iter()
+            .map(|e| format!("{f}: {e}"))
+            .collect::<Vec<_>>()
+    })?;
+    let mut problems = Vec::new();
+    for (programme, subject) in cat.subject_ids() {
+        if !subject_ids.iter().any(|s| s == subject) {
+            problems.push(format!("{f}: {programme:?}: unknown subject {subject:?}"));
+        }
+    }
+    let records = cat
+        .info
+        .iter()
+        .map(|p| (format!("{:?}", p.id), &p.source_id, &p.source_url))
+        .chain(
+            cat.progressions
+                .iter()
+                .zip(&cat.progression_info)
+                .map(|(l, i)| {
+                    (
+                        format!("{} -> {}", l.from, l.to),
+                        &i.source_id,
+                        &i.source_url,
+                    )
+                }),
+        );
+    match serde_json::from_str::<SourcesFile>(sources_json) {
+        Ok(file) => {
+            for (at, id, url) in records {
+                match file.sources.iter().find(|s| s.id.as_deref() == Some(id)) {
+                    None => problems.push(format!("{f}: {at}: source {id:?} not in sources.json")),
+                    Some(s) if s.source_url.as_deref() != Some(url.as_str()) => problems.push(
+                        format!("{f}: {at}: source_url differs from sources.json entry {id:?}"),
+                    ),
+                    Some(_) => {}
+                }
+            }
+        }
+        Err(e) => problems.push(format!("sources.json: {e}")),
+    }
+    if !problems.is_empty() {
+        return Err(problems);
+    }
+    let unencoded = cat
+        .programmes
+        .iter()
+        .filter(|p| matches!(p.entry, unipath_core::routes::Entry::Unencoded { .. }))
+        .count();
+    Ok(ProgrammesSummary {
+        programmes: cat.programmes.len(),
+        progressions: cat.progressions.len(),
+        encoded: cat.programmes.len() - unencoded,
         unencoded,
     })
 }

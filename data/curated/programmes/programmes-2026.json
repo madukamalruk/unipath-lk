@@ -1,0 +1,1436 @@
+{
+  "note": "Programmes outside the UGC intake and the progressions their providers state. Entry rules are summarised from the official source of each record; O/L conditions, tests and interviews are listed as text and not checked. Fees are not recorded here. A progression is listed only where an official source states it.",
+  "areas": [
+    {
+      "id": "it",
+      "name": "Information technology and computing"
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering"
+    },
+    {
+      "id": "construction",
+      "name": "Construction and quantity surveying"
+    },
+    {
+      "id": "business",
+      "name": "Business and management"
+    },
+    {
+      "id": "accounting",
+      "name": "Accounting and finance"
+    },
+    {
+      "id": "english",
+      "name": "English language"
+    },
+    {
+      "id": "hospitality",
+      "name": "Tourism and hospitality"
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture"
+    },
+    {
+      "id": "food",
+      "name": "Food science and technology"
+    },
+    {
+      "id": "science",
+      "name": "Science"
+    },
+    {
+      "id": "law",
+      "name": "Law"
+    },
+    {
+      "id": "media",
+      "name": "Film, television and media"
+    }
+  ],
+  "programmes": [
+    {
+      "id": "sliate-hndit",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Information Technology (HNDIT)",
+      "award": "Higher National Diploma",
+      "duration": "2½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "it"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in any stream.",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 9,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hnd-english",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in English (HND in English)",
+      "award": "Higher National Diploma",
+      "duration": "2½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "english"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in any stream; General English is not one of the three subjects.",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "O/L: a credit pass for English and an ordinary pass for Mathematics, or an ordinary pass for Appreciation of English Literary Text and Mathematics (not checked here).",
+        "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 11,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hndm",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Management (HNDM)",
+      "award": "Higher National Diploma",
+      "duration": "3 years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "business"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in any stream. A DTET National Certificate for Accounting Technicians or in Business Studies is another route.",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7).",
+        "Students registered for a full-time SLIATE HND of three years or more cannot be admitted to a state university (guideline page 17)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 12,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hndpm",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Project Management (HNDPM)",
+      "award": "Higher National Diploma",
+      "duration": "2½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "business"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in any stream.",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 13,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hndthm",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Tourism & Hospitality Management (HNDTHM)",
+      "award": "Higher National Diploma",
+      "duration": "3 years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "hospitality"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in any stream.",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7).",
+        "Students registered for a full-time SLIATE HND of three years or more cannot be admitted to a state university (guideline page 17)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 13,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hndt-agriculture",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Technology (Agriculture) (HNDT-Agriculture)",
+      "award": "Higher National Diploma",
+      "duration": "3 years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "agriculture"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "biological_science"
+          ],
+          "subjects": [
+            [
+              "biology"
+            ],
+            [
+              "chemistry"
+            ],
+            [
+              "physics",
+              "agricultural_science"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        },
+        {
+          "streams": [
+            "biosystems_technology"
+          ],
+          "subjects": [
+            [
+              "biosystems_technology"
+            ],
+            [
+              "science_for_technology"
+            ],
+            [
+              "agricultural_science"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Bio Science stream (Biology and Chemistry with Physics or Agriculture), or in the Bio-System Technology stream (Bio-System Technology, Science for Technology and Agriculture).",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "Selection by A/L Z-score (guideline page 15).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7).",
+        "Students registered for a full-time SLIATE HND of three years or more cannot be admitted to a state university (guideline page 17)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 14,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hndft",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Food Technology (HNDFT)",
+      "award": "Higher National Diploma",
+      "duration": "2½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "food"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "biological_science",
+            "physical_science"
+          ],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Bio Science or Physical Science stream.",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "Selection by A/L Z-score (guideline page 15).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 15,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hnde-civil",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Engineering (Civil) (HNDE Civil)",
+      "award": "Higher National Diploma",
+      "duration": "3½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "engineering",
+        "construction"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "physical_science"
+          ],
+          "subjects": [
+            [
+              "combined_mathematics"
+            ],
+            [
+              "physics"
+            ],
+            [
+              "chemistry"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Physical Science stream (Chemistry, Physics and Combined Mathematics).",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "Selection by A/L Z-score (guideline page 15).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7).",
+        "Students registered for a full-time SLIATE HND of three years or more cannot be admitted to a state university (guideline page 17)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 15,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hnde-electrical",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Engineering (Electrical & Electronics)",
+      "award": "Higher National Diploma",
+      "duration": "3½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "engineering"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "physical_science"
+          ],
+          "subjects": [
+            [
+              "combined_mathematics"
+            ],
+            [
+              "physics"
+            ],
+            [
+              "chemistry"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Physical Science stream (Chemistry, Physics and Combined Mathematics).",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "Selection by A/L Z-score (guideline page 15).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7).",
+        "Students registered for a full-time SLIATE HND of three years or more cannot be admitted to a state university (guideline page 17)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 15,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hnde-mechanical",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Engineering (Mechanical)",
+      "award": "Higher National Diploma",
+      "duration": "3½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "engineering"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "physical_science"
+          ],
+          "subjects": [
+            [
+              "combined_mathematics"
+            ],
+            [
+              "physics"
+            ],
+            [
+              "chemistry"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Physical Science stream (Chemistry, Physics and Combined Mathematics).",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "Selection by A/L Z-score (guideline page 15).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7).",
+        "Students registered for a full-time SLIATE HND of three years or more cannot be admitted to a state university (guideline page 17)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 15,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hndqs",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Quantity Surveying (HNDQS)",
+      "award": "Higher National Diploma",
+      "duration": "2½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "construction"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "physical_science"
+          ],
+          "subjects": [
+            [
+              "combined_mathematics"
+            ],
+            [
+              "physics"
+            ],
+            [
+              "chemistry"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Physical Science stream (Chemistry, Physics and Combined Mathematics).",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "Selection by A/L Z-score (guideline page 15).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 15,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hndbse",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Building Services Engineering (HNDBSE)",
+      "award": "Higher National Diploma",
+      "duration": "3½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "engineering",
+        "construction"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "physical_science"
+          ],
+          "subjects": [
+            [
+              "combined_mathematics"
+            ],
+            [
+              "physics"
+            ],
+            [
+              "chemistry"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Physical Science stream (Chemistry, Physics and Combined Mathematics).",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "Selection by A/L Z-score (guideline page 15).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7).",
+        "Students registered for a full-time SLIATE HND of three years or more cannot be admitted to a state university (guideline page 17)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 15,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hndba",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Business Administration (HNDBA)",
+      "award": "Higher National Diploma",
+      "duration": "2½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "business"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "commerce"
+          ],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Commerce stream.",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 16,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hndbf",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Business Finance (HNDBF)",
+      "award": "Higher National Diploma",
+      "duration": "2½ years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "business",
+        "accounting"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "commerce"
+          ],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Commerce stream.",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 16,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliate-hnda",
+      "provider": "SLIATE (Advanced Technological Institutes)",
+      "provider_kind": "sliate",
+      "name": "Higher National Diploma in Accountancy (HNDA)",
+      "award": "Higher National Diploma",
+      "duration": "4 years",
+      "mode": "Full time",
+      "intake": "Academic year 2026",
+      "areas": [
+        "accounting"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "commerce"
+          ],
+          "subjects": [
+            [
+              "accounting"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passed the G.C.E. (A/L) examination in the Commerce stream in one sitting with Accounting as one of the subjects.",
+      "also": [
+        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
+        "General English does not count as one of the three A/L subjects.",
+        "Years one and two run on weekdays, years three and four at weekends (guideline page 18).",
+        "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
+        "Full-time SLIATE programmes are free of charge (guideline page 7).",
+        "Students registered for a full-time SLIATE HND of three years or more cannot be admitted to a state university (guideline page 17)."
+      ],
+      "source_id": "sliate-admission-2026",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "source_page": 16,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "ucsc-bit",
+      "provider": "University of Colombo School of Computing (UCSC)",
+      "provider_kind": "external",
+      "name": "Bachelor of Information Technology (BIT)",
+      "award": "Bachelor's degree (external)",
+      "duration": "Not stated on the admission page",
+      "mode": "External (self-study with UCSC examinations)",
+      "intake": "Requirements stated as effective for academic year 2025",
+      "areas": [
+        "it"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Three passes in the local G.C.E. (A/L) examination (new syllabus) in one sitting; or all theory components of the UCSC Foundation in Information Technology (FIT); or a TVEC-verified NVQ Level 5 or above in IT.",
+      "also": [
+        "Also needs at least six O/L passes with three credits, including Mathematics and English (not checked here)."
+      ],
+      "source_id": "ucsc-bit-admission",
+      "source_url": "https://www.bit.lk/registration/admission-requirements/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "ucsc-fit",
+      "provider": "University of Colombo School of Computing (UCSC)",
+      "provider_kind": "external",
+      "name": "Foundation in Information Technology (FIT)",
+      "award": "Pre-degree certificate",
+      "duration": "Not stated on the FIT page",
+      "mode": "External",
+      "intake": "Not stated on the FIT page",
+      "areas": [
+        "it"
+      ],
+      "entry_unencoded": "Entry rules are not stated on the FIT page; UCSC describes FIT as an alternative to A/L for entering the BIT.",
+      "entry_text": "The FIT page describes a pre-degree programme for students without A/L qualifications; it states no entry rule.",
+      "also": [
+        "Courses: ICT Applications, English for ICT, Mathematics for ICT."
+      ],
+      "source_id": "ucsc-bit-fit",
+      "source_url": "https://www.bit.lk/student-services/fit/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "uom-bit",
+      "provider": "Centre for Open & Distance Learning, University of Moratuwa",
+      "provider_kind": "external",
+      "name": "Bachelor of Information Technology (BIT)",
+      "award": "Bachelor's degree (external)",
+      "duration": "3 years",
+      "mode": "External",
+      "intake": "Not stated",
+      "areas": [
+        "it"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "At least three simple (S) passes in A/L main subjects in one sitting (sittings after 2000), any stream; NVQ Level 4 or 5 and international-syllabus routes need an aptitude test.",
+      "also": [
+        "Also needs a credit (C) pass or above for O/L Mathematics (not checked here).",
+        "The page states a diploma after the first year and a higher diploma after the second year."
+      ],
+      "source_id": "uom-bit",
+      "source_url": "https://bit.uom.lk/bituom/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "ousl-acs",
+      "provider": "The Open University of Sri Lanka",
+      "provider_kind": "ousl",
+      "name": "Advanced Certificate in Science (ACS)",
+      "award": "Advanced Certificate (SLQF Level 2)",
+      "duration": "1 year (science-stream A/L) or 2 years",
+      "mode": "Open and distance learning",
+      "intake": "Next intake 17 December 2026 (page)",
+      "areas": [
+        "science"
+      ],
+      "entry_unencoded": "Entry is by O/L results (six passes including Mathematics and Science), which this checker does not ask for.",
+      "entry_text": "At least six passes at the G.C.E. (O/L) examination including Mathematics and Science, or an equivalent qualification acceptable to the Senate; over 16 years of age.",
+      "also": [
+        "Science-stream A/L students who pass the exemption tests can finish in one year."
+      ],
+      "source_id": "ousl-acs",
+      "source_url": "https://ou.ac.lk/?p=1086",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "ousl-bsc",
+      "provider": "The Open University of Sri Lanka",
+      "provider_kind": "ousl",
+      "name": "Bachelor of Science (BSc)",
+      "award": "Bachelor's degree",
+      "duration": "Minimum 3 years",
+      "mode": "Open and distance learning",
+      "intake": "Page shows the 2025/2026 intake (closed)",
+      "areas": [
+        "science"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [
+            [
+              "biology",
+              "chemistry",
+              "combined_mathematics",
+              "physics",
+              "agricultural_science",
+              "ict"
+            ],
+            [
+              "biology",
+              "chemistry",
+              "combined_mathematics",
+              "physics",
+              "agricultural_science",
+              "ict"
+            ],
+            [
+              "biology",
+              "chemistry",
+              "combined_mathematics",
+              "physics",
+              "agricultural_science",
+              "ict"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "A minimum of three pass grades at the G.C.E. (A/L) in three of Biology, Chemistry, Combined Mathematics, Physics, Agricultural Science and ICT (older-syllabus subjects also listed); or pass grades in three science subjects of the OUSL Advanced Certificate in Science; or a mix of both.",
+      "also": [
+        "Subject choices decide which BSc streams are open (not checked here)."
+      ],
+      "source_id": "ousl-bsc",
+      "source_url": "https://ou.ac.lk/?p=1005",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "ousl-bse",
+      "provider": "The Open University of Sri Lanka",
+      "provider_kind": "ousl",
+      "name": "Bachelor of Software Engineering Honours (BSE)",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "Minimum 4 years",
+      "mode": "Open and distance learning",
+      "intake": "Applications closed 22 November 2026 (page)",
+      "areas": [
+        "it"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passes in any three subjects at the G.C.E. (A/L), excluding General English and General Information Technology; or an OUSL Advanced Certificate in Science, Apparel Technology or Entrepreneurship and Small Business Management.",
+      "also": [
+        "Also needs a pass in the BSE selection test (not checked here)."
+      ],
+      "source_id": "ousl-bse",
+      "source_url": "https://ou.ac.lk/?p=4656",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "ousl-bsc-eng-computer",
+      "provider": "The Open University of Sri Lanka",
+      "provider_kind": "ousl",
+      "name": "Bachelor of Science Honours in Engineering - Computer Engineering",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "Minimum 5 years",
+      "mode": "Open and distance learning",
+      "intake": "Not stated",
+      "areas": [
+        "engineering",
+        "it"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [
+            [
+              "combined_mathematics"
+            ],
+            [
+              "physics"
+            ],
+            [
+              "chemistry"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Passes in Combined Mathematics, Physics and Chemistry at the G.C.E. (A/L) in one sitting; or the OUSL Advanced Certificate in Science with Mathematics, Physics and Chemistry.",
+      "also": [],
+      "source_id": "ousl-bsc-eng-computer",
+      "source_url": "https://ou.ac.lk/programme/bachelor-of-science-honours-in-engineering-computer-engineering/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "ousl-bis-apparel",
+      "provider": "The Open University of Sri Lanka",
+      "provider_kind": "ousl",
+      "name": "Bachelor of Industrial Studies Honours - Apparel Production and Management",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "Minimum 4 years with A/L entry",
+      "mode": "Open and distance learning",
+      "intake": "Not stated",
+      "areas": [
+        "business"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Three passes in any stream at the G.C.E. (A/L) in one sitting; or an OUSL Certificate or Advanced Certificate in Industrial Studies in Apparel Technology; or any OUSL foundation programme.",
+      "also": [],
+      "source_id": "ousl-bis-apparel",
+      "source_url": "https://ou.ac.lk/programme/bachelor-of-industrial-studies-honours-apparel-production-and-management/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "ousl-llb",
+      "provider": "The Open University of Sri Lanka",
+      "provider_kind": "ousl",
+      "name": "Bachelor of Laws (LLB)",
+      "award": "Bachelor's degree",
+      "duration": "Minimum 4 years",
+      "mode": "Open and distance learning",
+      "intake": "Applications 20 November to 21 December 2026 (page)",
+      "areas": [
+        "law"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Three passes in any three subjects at one sitting of the G.C.E. (A/L), any stream; or 30 course credits at SLQF Level 2 or above from any OUSL programme.",
+      "also": [
+        "Also needs a pass in the admission selection test (not checked here)."
+      ],
+      "source_id": "ousl-llb",
+      "source_url": "https://ou.ac.lk/programme/bachelor-of-laws-degree-programme-llb/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "uovt-btech-software",
+      "provider": "University of Vocational Technology",
+      "provider_kind": "vocational",
+      "name": "Bachelor of Technology - Software and Intelligent Systems",
+      "award": "Bachelor of Technology",
+      "duration": "3 academic years",
+      "mode": "Weekday or weekend",
+      "intake": "2026",
+      "areas": [
+        "it"
+      ],
+      "entry_unencoded": "NVQ Level 5 ICT diploma (vocational route; A/L entry not encoded).",
+      "entry_text": "Minimum NVQ Level 5 ICT diploma on the standard route. The page says A/L students are enrolled in the weekday programme subject to vacancies.",
+      "also": [
+        "NVQ Level 5 or 6 holders may get exemptions."
+      ],
+      "source_id": "uovt-btech-software",
+      "source_url": "https://www.uovt.ac.lk/en/academics/courses/btech-software-and-intelligent-systems",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "uovt-btech-hotel",
+      "provider": "University of Vocational Technology",
+      "provider_kind": "vocational",
+      "name": "Bachelor of Technology - Hotel Management",
+      "award": "Bachelor of Technology",
+      "duration": "3 academic years",
+      "mode": "Weekday or weekend",
+      "intake": "2026",
+      "areas": [
+        "hospitality"
+      ],
+      "entry_unencoded": "NVQ Level 5 in a listed field (vocational route).",
+      "entry_text": "NVQ Level 5 in Event Management, Hospitality Management or Travel and Tour Management.",
+      "also": [],
+      "source_id": "uovt-btech-hotel",
+      "source_url": "https://uovt.ac.lk/en/academics/courses/btech-hotel-management",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "uovt-btech-film",
+      "provider": "University of Vocational Technology",
+      "provider_kind": "vocational",
+      "name": "Bachelor of Technology in Film and Television Production Technology",
+      "award": "Bachelor of Technology",
+      "duration": "3 academic years",
+      "mode": "Weekend",
+      "intake": "2026",
+      "areas": [
+        "media"
+      ],
+      "entry_unencoded": "NVQ Level 5, or a TVEC-certified equivalent diploma, in a listed field (vocational route).",
+      "entry_text": "An NVQ Level 5 qualification, or an NVQ-equivalent diploma certified by TVEC, in film or television production, multimedia, visual communication, photography, media or journalism and related fields.",
+      "also": [],
+      "source_id": "uovt-btech-film",
+      "source_url": "https://uovt.ac.lk/en/academics/courses/btech-film-and-television-production-technology",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "uovt-btech-food",
+      "provider": "University of Vocational Technology",
+      "provider_kind": "vocational",
+      "name": "Bachelor of Technology - Food Process Technology",
+      "award": "Bachelor of Technology",
+      "duration": "3 academic years",
+      "mode": "Weekday",
+      "intake": "2026",
+      "areas": [
+        "food"
+      ],
+      "entry_unencoded": "A qualification in a listed technology field; the page does not state the level.",
+      "entry_text": "Accepted qualifications in fields such as Food Technology, Food Processing Technology, Agriculture Technology, Hotel Operations, Culinary, Nutrition and food-related Laboratory or Applied Sciences Technology; the level is not stated on the page.",
+      "also": [],
+      "source_id": "uovt-btech-food",
+      "source_url": "https://www.uovt.ac.lk/academics/courses/btech-food-process-technology",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliit-bsc-it",
+      "provider": "Sri Lanka Institute of Information Technology (SLIIT)",
+      "provider_kind": "private",
+      "name": "BSc (Hons) Information Technology",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "Not stated in the entry table",
+      "mode": "Full time",
+      "intake": "2026 intake",
+      "areas": [
+        "it"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "physical_science",
+            "engineering_technology"
+          ],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        },
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Minimum three S passes in the Physical Science or Engineering Technology stream; or three S passes in any other stream with a C pass for O/L Mathematics and the SLIIT IT Bridging Programme (students with A/L ICT and O/L Mathematics C are exempt from the bridging programme).",
+      "also": [
+        "A/L results must be from one and the same sitting, on one certificate.",
+        "Also needs a pass in the SLIIT aptitude test (not checked here).",
+        "Other streams: O/L Mathematics C and the IT Bridging Programme (not checked here)."
+      ],
+      "source_id": "sliit-entry-2026",
+      "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
+      "source_page": 1,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliit-bsc-cs",
+      "provider": "Sri Lanka Institute of Information Technology (SLIIT)",
+      "provider_kind": "private",
+      "name": "BSc (Hons) Computer Science",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "Not stated in the entry table",
+      "mode": "Full time",
+      "intake": "2026 intake",
+      "areas": [
+        "it"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "physical_science"
+          ],
+          "subjects": [
+            [
+              "combined_mathematics"
+            ],
+            [
+              "physics"
+            ],
+            [
+              "chemistry",
+              "ict"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Minimum three S passes in the Physical Science stream (Combined Mathematics, Physics and Chemistry or ICT).",
+      "also": [
+        "A/L results must be from one and the same sitting, on one certificate.",
+        "Also needs a pass in the special aptitude test of the Faculty of Computing (not checked here)."
+      ],
+      "source_id": "sliit-entry-2026",
+      "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
+      "source_page": 1,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliit-bsc-engineering",
+      "provider": "Sri Lanka Institute of Information Technology (SLIIT)",
+      "provider_kind": "private",
+      "name": "BSc (Hons) Engineering",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "Not stated in the entry table",
+      "mode": "Full time",
+      "intake": "2026 intake",
+      "areas": [
+        "engineering"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "physical_science"
+          ],
+          "subjects": [
+            [
+              "combined_mathematics"
+            ],
+            [
+              "physics"
+            ],
+            [
+              "chemistry"
+            ]
+          ],
+          "grades": [
+            "C",
+            "C",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Minimum two C passes and one S pass in the Physical Science stream (Combined Mathematics, Physics and Chemistry).",
+      "also": [
+        "A/L results must be from one and the same sitting, on one certificate.",
+        "Also needs a pass in the SLIIT aptitude test (not checked here)."
+      ],
+      "source_id": "sliit-entry-2026",
+      "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
+      "source_page": 2,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliit-business",
+      "provider": "Sri Lanka Institute of Information Technology (SLIIT)",
+      "provider_kind": "private",
+      "name": "SLIIT Business degrees (BBA)",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "Not stated in the entry table",
+      "mode": "Full time",
+      "intake": "2026 intake",
+      "areas": [
+        "business"
+      ],
+      "entry": [
+        {
+          "streams": [
+            "commerce"
+          ],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        },
+        {
+          "streams": [],
+          "subjects": [
+            [
+              "economics"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        },
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Minimum three S passes in the Commerce stream; or in any stream with Economics; or in any stream with the SLIIT Business Bridging Programme. Each route also has O/L English (and Mathematics) conditions.",
+      "also": [
+        "A/L results must be from one and the same sitting, on one certificate.",
+        "Also needs a pass in the SLIIT aptitude test (not checked here).",
+        "O/L or A/L General English S pass, and for some routes O/L Mathematics and the Business Bridging Programme (not checked here).",
+        "The Accounting & Finance specialisation has its own rule (Accounting, or O/L credits in Mathematics and Business & Accounting Studies)."
+      ],
+      "source_id": "sliit-entry-2026",
+      "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
+      "source_page": 2,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliit-bsc-qs",
+      "provider": "Sri Lanka Institute of Information Technology (SLIIT)",
+      "provider_kind": "private",
+      "name": "BSc (Hons) Quantity Surveying",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "Not stated in the entry table",
+      "mode": "Full time",
+      "intake": "2026 intake",
+      "areas": [
+        "construction"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [
+            [
+              "combined_mathematics",
+              "higher_mathematics"
+            ],
+            [
+              "accounting",
+              "economics",
+              "business_studies",
+              "business_statistics",
+              "physics",
+              "chemistry",
+              "ict"
+            ],
+            [
+              "accounting",
+              "economics",
+              "business_studies",
+              "business_statistics",
+              "physics",
+              "chemistry",
+              "ict"
+            ]
+          ],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Minimum three S passes: one of Combined or Higher Mathematics, and two of Accounting, Economics, Business Studies, Business Statistics, Physics, Chemistry or ICT.",
+      "also": [
+        "A/L results must be from one and the same sitting, on one certificate.",
+        "Also needs a pass in the SLIIT aptitude test (not checked here).",
+        "Also needs C passes for O/L Mathematics and English and an S pass for O/L Science (not checked here)."
+      ],
+      "source_id": "sliit-entry-2026",
+      "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
+      "source_page": 4,
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "sliit-llb",
+      "provider": "Sri Lanka Institute of Information Technology (SLIIT)",
+      "provider_kind": "private",
+      "name": "Bachelor of Laws (Hons)",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "Not stated in the entry table",
+      "mode": "Full time",
+      "intake": "2026 intake",
+      "areas": [
+        "law"
+      ],
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "C",
+            "C",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Minimum two C passes and one S pass in any stream.",
+      "also": [
+        "A/L results must be from one and the same sitting, on one certificate.",
+        "Also needs C passes for O/L English and Sinhala or Tamil, and an interview by the School of Law (not checked here)."
+      ],
+      "source_id": "sliit-entry-2026",
+      "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
+      "source_page": 4,
+      "checked_on": "2026-12-05"
+    }
+  ],
+  "progressions": [
+    {
+      "from": "sliate-hndit",
+      "to": "uom-bit",
+      "statement": "University of Moratuwa: a candidate who has completed all subjects of the SLIATE HNDIT (2021 or 2014 curriculum) and its training period can apply for lateral entry to the BIT.",
+      "conditions": [
+        "Full-time HNDIT: the six-month training period; part-time: the twelve-month training period.",
+        "Lateral entry candidates must pass the aptitude test."
+      ],
+      "source_id": "uom-bit",
+      "source_url": "https://bit.uom.lk/bituom/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "from": "ucsc-fit",
+      "to": "ucsc-bit",
+      "statement": "UCSC: passing all theory components of the Foundation in Information Technology is an admission option for the BIT.",
+      "conditions": [
+        "Also needs six O/L passes with three credits, including Mathematics and English."
+      ],
+      "source_id": "ucsc-bit-admission",
+      "source_url": "https://www.bit.lk/registration/admission-requirements/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "from": "ousl-acs",
+      "to": "ousl-bsc",
+      "statement": "OUSL: pass grades in three science subjects of the Advanced Certificate in Science (from Combined Mathematics, Biology, Chemistry, Physics) give admission to the BSc.",
+      "conditions": [
+        "Pass grades in three ACS science subjects."
+      ],
+      "source_id": "ousl-bsc",
+      "source_url": "https://ou.ac.lk/?p=1005",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "from": "ousl-acs",
+      "to": "ousl-bsc-eng-computer",
+      "statement": "OUSL: the Advanced Certificate in Science with courses in Mathematics, Physics and Chemistry is an admission route to the BSc (Eng) Honours.",
+      "conditions": [
+        "ACS courses in Mathematics, Physics and Chemistry."
+      ],
+      "source_id": "ousl-bsc-eng-computer",
+      "source_url": "https://ou.ac.lk/programme/bachelor-of-science-honours-in-engineering-computer-engineering/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "from": "ousl-acs",
+      "to": "ousl-bse",
+      "statement": "OUSL: passing the Advanced Certificate programme in Science is an entry route to the Bachelor of Software Engineering Honours.",
+      "conditions": [
+        "Also needs a pass in the BSE selection test."
+      ],
+      "source_id": "ousl-bse",
+      "source_url": "https://ou.ac.lk/?p=4656",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "from": "ousl-acs",
+      "to": "ousl-llb",
+      "statement": "OUSL lists the LLB among degrees open to students after completing the Advanced Certificate in Science; the LLB page accepts 30 course credits at SLQF Level 2 or above from any OUSL programme.",
+      "conditions": [
+        "Also needs a pass in the LLB selection test."
+      ],
+      "source_id": "ousl-acs",
+      "source_url": "https://ou.ac.lk/?p=1086",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "from": "ousl-acs",
+      "to": "ousl-bis-apparel",
+      "statement": "OUSL lists the Bachelor of Industrial Studies Honours (Apparel, Textile, Fashion) among degrees open after the Advanced Certificate in Science with courses from any three disciplines.",
+      "conditions": [
+        "The BIS page itself lists 'any foundation programme offered by OUSL' as a route."
+      ],
+      "source_id": "ousl-acs",
+      "source_url": "https://ou.ac.lk/?p=1086",
+      "checked_on": "2026-12-05"
+    }
+  ]
+}

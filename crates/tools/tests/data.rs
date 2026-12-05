@@ -113,6 +113,30 @@ fn source(file: &str, sha: &str, committed: bool, extra: &str) -> String {
 }
 
 #[test]
+fn g5_web_pages_are_link_only() {
+    let dir = temp_dir("g5web");
+    let page = r#"{"sources":[{"id":"p","kind":"web_page","source_url":"https://x.lk/p",
+        "checked_on":"2026-12-05","licence":"l"}]}"#;
+    assert_eq!(
+        validate_sources(&dir, page),
+        Ok(vec![("p".to_string(), FileCheck::LinkOnly)])
+    );
+    // Without the kind, a missing file and hash are still problems.
+    let no_kind = page.replace(r#""kind":"web_page","#, "");
+    let err = validate_sources(&dir, &no_kind).unwrap_err();
+    assert!(err.iter().any(|p| p.contains("missing file")), "{err:?}");
+    // A web page still needs its URL and date.
+    let no_date = page.replace(r#""checked_on":"2026-12-05","#, "");
+    let err = validate_sources(&dir, &no_date).unwrap_err();
+    assert!(
+        err.iter().any(|p| p.contains("missing checked_on")),
+        "{err:?}"
+    );
+    let bad_kind = page.replace("web_page", "tweet");
+    assert!(validate_sources(&dir, &bad_kind).is_err());
+}
+
+#[test]
 fn g5_missing_fields_and_cc_by_attribution() {
     let dir = temp_dir("g5");
     let no_date =

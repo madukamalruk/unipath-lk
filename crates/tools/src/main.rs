@@ -5,16 +5,16 @@ use std::process::ExitCode;
 
 use unipath_tools::{
     CORRECTIONS, COURSE_STREAMS, CURATED_CUTOFFS, CourseStreams, CuratedCutoffs, FileCheck,
-    RAW_CUTOFFS, REQUIREMENTS, SOURCES, apply_corrections, import_dataset, pages,
+    PROGRAMMES, RAW_CUTOFFS, REQUIREMENTS, SOURCES, apply_corrections, import_dataset, pages,
     requirements_data, to_curated_json, ugc_published_on, ugc_source_url, validate_course_streams,
-    validate_cutoffs, validate_requirements, validate_sources,
+    validate_cutoffs, validate_programmes, validate_requirements, validate_sources,
 };
 
 const USAGE: &str = "Usage: unipath-tools <command>
 
 Commands:
   import     data/raw dataset + data/corrections -> data/curated/cutoffs-2025-2026.json
-  validate   check data/sources.json, raw file hashes, cut-offs, stream map and requirements
+  validate   check data/sources.json, raw file hashes, cut-offs, stream map, requirements and programmes
   pages DIR  write static course pages, sitemap.xml and robots.txt into DIR (after trunk build)";
 
 fn main() -> ExitCode {
@@ -95,6 +95,7 @@ fn validate(root: &Path) -> Result<(), Vec<String>> {
         match check {
             FileCheck::Verified => println!("ok    {id}: file present, sha256 matches"),
             FileCheck::NotPresent => println!("skip  {id}: not downloaded (not committed)"),
+            FileCheck::LinkOnly => println!("link  {id}: web page, linked not stored"),
         }
     }
     let curated: CuratedCutoffs = serde_json::from_str(&read(root, CURATED_CUTOFFS)?)
@@ -120,6 +121,16 @@ fn validate(root: &Path) -> Result<(), Vec<String>> {
     println!(
         "ok    {REQUIREMENTS}: {} courses, {} rules encoded, {} unknown (not encoded)",
         r.courses, r.encoded, r.unencoded
+    );
+    let subjects: Vec<String> = requirements_data::parse(&read(root, REQUIREMENTS)?)?
+        .subjects
+        .into_iter()
+        .map(|(id, _)| id)
+        .collect();
+    let p = validate_programmes(&read(root, PROGRAMMES)?, &subjects, &read(root, SOURCES)?)?;
+    println!(
+        "ok    {PROGRAMMES}: {} programmes ({} A/L rules encoded, {} not encoded), {} stated progressions",
+        p.programmes, p.encoded, p.unencoded, p.progressions
     );
     Ok(())
 }

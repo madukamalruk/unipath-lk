@@ -42,6 +42,162 @@
       "checked_on": "2026-12-05",
       "licence": "Official publication of the University Grants Commission, under Sri Lankan copyright. Not redistributed in this repository; download it from source_url and verify with sha256.",
       "role": "authority"
+    },
+    {
+      "id": "sliate-admission-2026",
+      "title": "The Admission guideline to apply for the SLIATE Programmes, Academic Year 2026",
+      "publisher": "Sri Lanka Institute of Advanced Technological Education (SLIATE)",
+      "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
+      "file": "data/raw/sliate-admission-guideline-2026.pdf",
+      "committed": false,
+      "bytes": 1305216,
+      "sha256": "97477d99a391d7af93a84e6ff004677044ccdb44d258d070e0f811685e649fbd",
+      "checked_on": "2026-12-05",
+      "licence": "Official publication of SLIATE. Not redistributed in this repository; download it from source_url and verify with sha256.",
+      "role": "authority"
+    },
+    {
+      "id": "sliit-entry-2026",
+      "title": "Minimum entry requirement for undergraduate degrees offered at SLIIT (applicable only for 2026 student intake), Fee Structure 2026 V5",
+      "publisher": "Sri Lanka Institute of Information Technology (SLIIT)",
+      "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
+      "file": "data/raw/sliit-entry-fees-2026-v5.pdf",
+      "committed": false,
+      "bytes": 462797,
+      "sha256": "8e2f416d33a27625fb8a9a7ea18463360a7c3baafa8e5109a6d365178b7e0aff",
+      "checked_on": "2026-12-05",
+      "licence": "Official publication of SLIIT. Not redistributed in this repository; download it from source_url and verify with sha256. Only the entry requirements are used.",
+      "role": "authority"
+    },
+    {
+      "id": "ucsc-bit-admission",
+      "kind": "web_page",
+      "title": "BIT admission requirements",
+      "publisher": "University of Colombo School of Computing (UCSC)",
+      "source_url": "https://www.bit.lk/registration/admission-requirements/",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "ucsc-bit-fit",
+      "kind": "web_page",
+      "title": "Foundation in Information Technology (FIT)",
+      "publisher": "University of Colombo School of Computing (UCSC)",
+      "source_url": "https://www.bit.lk/student-services/fit/",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "uom-bit",
+      "kind": "web_page",
+      "title": "Bachelor of Information Technology (external degree)",
+      "publisher": "Centre for Open & Distance Learning, University of Moratuwa",
+      "source_url": "https://bit.uom.lk/bituom/",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "ousl-acs",
+      "kind": "web_page",
+      "title": "Advanced Certificate in Science programme (Foundation Courses for Science & Engineering Degree)",
+      "publisher": "The Open University of Sri Lanka",
+      "source_url": "https://ou.ac.lk/?p=1086",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "ousl-bsc",
+      "kind": "web_page",
+      "title": "Bachelor of Science",
+      "publisher": "The Open University of Sri Lanka",
+      "source_url": "https://ou.ac.lk/?p=1005",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "ousl-bse",
+      "kind": "web_page",
+      "title": "Bachelor of Software Engineering Honours",
+      "publisher": "The Open University of Sri Lanka",
+      "source_url": "https://ou.ac.lk/?p=4656",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "ousl-bsc-eng-computer",
+      "kind": "web_page",
+      "title": "Bachelor of Science Honours in Engineering - Computer Engineering",
+      "publisher": "The Open University of Sri Lanka",
+      "source_url": "https://ou.ac.lk/programme/bachelor-of-science-honours-in-engineering-computer-engineering/",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "ousl-bis-apparel",
+      "kind": "web_page",
+      "title": "Bachelor of Industrial Studies Honours - Apparel Production and Management",
+      "publisher": "The Open University of Sri Lanka",
+      "source_url": "https://ou.ac.lk/programme/bachelor-of-industrial-studies-honours-apparel-production-and-management/",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "ousl-llb",
+      "kind": "web_page",
+      "title": "Bachelor of Laws Degree Programme (LLB)",
+      "publisher": "The Open University of Sri Lanka",
+      "source_url": "https://ou.ac.lk/programme/bachelor-of-laws-degree-programme-llb/",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "uovt-btech-software",
+      "kind": "web_page",
+      "title": "Bachelor of Technology - Software and Intelligent Systems",
+      "publisher": "University of Vocational Technology",
+      "source_url": "https://www.uovt.ac.lk/en/academics/courses/btech-software-and-intelligent-systems",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "uovt-btech-hotel",
+      "kind": "web_page",
+      "title": "Bachelor of Technology - Hotel Management",
+      "publisher": "University of Vocational Technology",
+      "source_url": "https://uovt.ac.lk/en/academics/courses/btech-hotel-management",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "uovt-btech-film",
+      "kind": "web_page",
+      "title": "Bachelor of Technology in Film and Television Production Technology",
+      "publisher": "University of Vocational Technology",
+      "source_url": "https://uovt.ac.lk/en/academics/courses/btech-film-and-television-production-technology",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "uovt-btech-food",
+      "kind": "web_page",
+      "title": "Bachelor of Technology - Food Process Technology",
+      "publisher": "University of Vocational Technology",
+      "source_url": "https://www.uovt.ac.lk/academics/courses/btech-food-process-technology",
+      "checked_on": "2026-12-05",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
     }
   ]
 }

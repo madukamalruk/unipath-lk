@@ -311,3 +311,42 @@ details.why--fail summary { color: var(--color-below); }
 @media (min-width: 48rem) {
   .course-search { margin-top: 0; }
 }
+
+/* Other routes, ported from the approved routes mockup (docs/design/mockups/routes.html) */
+.routes { margin-top: var(--space-6); display: grid; gap: var(--space-3); }
+.section-title { font-size: var(--text-lg); line-height: var(--leading-tight); margin: 0; }
+.routes__area { max-width: var(--measure); }
+.summary-line { color: var(--color-ink-muted); margin: 0; }
+.routes .hint { font-size: var(--text-sm); color: var(--color-ink-faint); }
+.routes__list { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.route { padding: var(--space-4); display: grid; gap: var(--space-3); min-width: 0; }
+.route__head { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; justify-content: space-between; }
+.route__head > div { display: grid; gap: var(--space-1); min-width: 0; }
+.route__sub { color: var(--color-ink-muted); font-size: var(--text-sm); margin: 0; }
+.route__head h3 { font-size: var(--text-base); line-height: var(--leading-tight); margin: 0; overflow-wrap: anywhere; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.steps > li {
+  display: grid; grid-template-columns: var(--space-5) 1fr; gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  position: relative;
+}
+.steps > li > * { min-width: 0; }
+.steps > li::before {
+  content: ""; position: absolute;
+  left: calc(var(--space-5) / 2 - var(--border-hairline));
+  top: var(--space-5); bottom: 0;
+  border-left: var(--border-strong) solid var(--color-rule);
+}
+.steps > li:last-child { padding-bottom: 0; }
+.steps > li:last-child::before { display: none; }
+.step-dot {
+  width: var(--space-5); height: var(--space-5); border-radius: var(--radius-pill);
+  border: var(--border-strong) solid var(--color-ink-muted);
+  background: var(--color-surface);
+  display: grid; place-items: center;
+  font: var(--weight-bold) var(--text-sm) / 1 var(--font-figures);
+  color: var(--color-ink);
+}
+.step__title { font-weight: var(--weight-bold); overflow-wrap: anywhere; margin: 0; }
+.step__meta { color: var(--color-ink-muted); font-size: var(--text-sm); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-1) 0 0; }
+.route .why__body p { margin: 0; }

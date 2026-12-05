@@ -60,20 +60,29 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Verify: page count equals row count; pages read with JavaScript off; live check.
   - Spike done, Leptos `to_html` needs the `ssr` feature, so plain templates (`crates/tools/src/pages.rs`, see decisions). `unipath-tools pages crates/app/dist` writes 260 course pages + `/courses/` index, `sitemap.xml` (262 URLs) and `robots.txt`; page count = row count (260), checked by G11 (7 tests, red then green) and over HTTP: all 261 static pages parse with scripts not run, 25 district rows each. App: course search (s1–s3 red then green), course names link to their pages, "Course pages" in the nav. fmt, clippy `-D warnings` (native and wasm32), `cargo test --workspace`, `validate`, `token_lint` (3 files, 0 raw values) green. Checker first load 180.3 KB gzip. Checked at 375 px and desktop, no horizontal overflow. CI green on eb7cca0; deployed 2026-12-05, live version 35ac664e, checked on https://unipath-lk.madukz.workers.dev: `/`, `/courses/`, `/courses/engineering-university-of-moratuwa/` (25 district rows, Kurunegala 2.0573) and `/sitemap.xml` (262 URLs) all 200.
 
-- [ ] **7. Alternative routes** (L)
+- [x] **7. Alternative routes** (L) — done 2026-12-05.
   - Goal: at least 25 sourced programmes and their stated progressions; route search up to 4 steps with cycle protection.
   - Files: `data/curated/programmes/`, `core/src/routes.rs`, routes UI.
   - Verify: validation rejects records without source and date; route behaviour cases; every progression has a source.
-  - Progress 2026-12-05 (built and checked locally; not pushed or deployed yet): `data/curated/programmes/programmes-2026.json` holds 34 programmes from 5 provider kinds (15 SLIATE HNDs from the 2026 admission guideline, UCSC and UoM external BIT, 6 OUSL, 4 UoVT NVQ-based, 6 SLIIT) and 7 progressions, each only where an official source states it; 28 A/L entry rules encoded, 6 not encoded (NVQ or O/L entry, or no stated rule), no fees. 13 web pages added to `data/sources.json` as `kind: "web_page"` (link only), plus the SLIATE and SLIIT PDFs (hashes, not committed). Core `routes.rs`: r1–r10 red then green (up to 4 steps, no programme twice, pass / fail / unknown per step, worst step decides). Tools: G12 (6 tests) rejects programmes and progressions without `source_url`, `checked_on` or `source_id`, and cross-checks subjects and sources; `validate` reports the file. App: "Other routes" under the checker with an area select, route cards with numbered steps, icon + text status per step and route, entry rule, conditions not checked, and source link with page and checked date. fmt, clippy `-D warnings` (native and wasm32), `cargo test --workspace`, `validate`, `token_lint` (0 raw values) green. Checker first load 212.0 KB gzip. Checked at 375 px and desktop: arts student, IT area 13 routes (6 met, 5 partly unknown, 2 not met), engineering HNDs not met; no horizontal overflow, no console errors.
+  - `data/curated/programmes/programmes-2026.json` holds 34 programmes from 5 provider kinds (15 SLIATE HNDs from the 2026 admission guideline, UCSC and UoM external BIT, 6 OUSL, 4 UoVT NVQ-based, 6 SLIIT) and 7 progressions, each only where an official source states it; 28 A/L entry rules encoded, 6 not encoded (NVQ or O/L entry, or no stated rule), no fees. 13 web pages added to `data/sources.json` as `kind: "web_page"` (link only), plus the SLIATE and SLIIT PDFs (hashes, not committed). Core `routes.rs`: r1–r10 red then green (up to 4 steps, no programme twice, pass / fail / unknown per step, worst step decides). Tools: G12 (6 tests) rejects programmes and progressions without `source_url`, `checked_on` or `source_id`, and cross-checks subjects and sources; `validate` reports the file. App: "Other routes" under the checker with an area select, route cards with numbered steps, icon + text status per step and route, entry rule, conditions not checked, and source link with page and checked date. fmt, clippy `-D warnings` (native and wasm32), `cargo test --workspace`, `validate`, `token_lint` (0 raw values) green. Checker first load 212.0 KB gzip. Checked at 375 px and desktop: arts student, IT area 13 routes (6 met, 5 partly unknown, 2 not met), engineering HNDs not met; no horizontal overflow, no console errors. CI green on 8a0e18d; deployed 2026-12-05, live version 8ba8597f, checked on https://unipath-lk.madukz.workers.dev: same counts as local (IT 13 routes, 6 met; engineering 7, 6 not met) and the routes credit in the footer.
+
+- [ ] **7b. Profile and route precision** (M), PRD F5b
+  - Goal: optional O/L Mathematics and English grades, accepted study modes, travel range; programmes carry sourced O/L conditions, study modes and locations; a missing field that leaves routes unknown gets one clear prompt.
+  - Files: `core/src/routes.rs` (O/L, mode and travel checks, unknown reasons), `core/src/places.rs` (district → province), programmes data and `programmes_data.rs`, app profile fields and prompts.
+  - Rules: encode an O/L condition, mode or location only where the programme's source states it; otherwise it stays unknown. Mode and travel are their own reasons, never mixed into the entry rule. Add a goal area only when sourced programmes exist for it; validation fails on an empty area.
+  - Verify: core tests first (O/L pass, credit, fail, unknown; mode and travel mismatch; prompt counts); G12 extended; browser check that O/L grades settle the SLIATE O/L conditions.
 
 - [ ] **8. Cost and cash flow** (M)
   - Goal: month-by-month ledger, shortfall, student-entered figures, delay and price-rise "what if".
   - Files: `core/src/cashflow.rs`, chart UI.
-  - Verify: PRD F6 cases plus edge cases (unknown cost, zero budget, zero duration).
+  - Travel is its own cost line, counted once per month, so it is never double counted across steps or inside fees.
+  - "Stress" preset: travel +40% and a 6-month delay together, shown beside the base plan.
+  - Verify: PRD F6 cases plus edge cases (unknown cost, zero budget, zero duration); fixed test fixtures for shortfall = max(0, −lowest balance), including a plan that never goes negative (0) and one that dips only in the last month.
 
 - [ ] **9. Shortlist, compare, gap view, action plan** (M)
-  - Files: app pages, local storage, print styles, fragment share links.
-  - Verify: browser flow; "clear my data" empties storage; share link restores state.
+  - Files: app pages, local storage, print styles, fragment share links, `core/src/change.rs`.
+  - Minimum change finder: for a blocked or short route, the smallest single change that fixes it (budget rounded up to LKR 500, one more study mode, one wider travel range), found by re-running the core checks; never grades or Z-score.
+  - Verify: browser flow; "clear my data" empties storage; share link restores state; change-finder tests (budget step, mode, travel, "no single change is enough").
 
 - [ ] **10. AI explain (optional, decision gate)** (M)
   - First decide the provider (see PRD open questions) after reading its current terms. "No AI" is a valid result.
@@ -85,7 +94,7 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Verify: audit reports with measured numbers; CI green.
 
 ## Later ideas
-Preference order helper, retake decision aid, several years of cut-offs, IFSLS loan calculator, Sinhala and Tamil UI.
+Preference order helper, retake decision aid (with monthly income forgone as its own optional line), several years of cut-offs, IFSLS loan calculator, Sinhala and Tamil UI.
 
 ## Candidate project skills (create only after the pattern repeats twice)
 - `add-data-source`: download, hash, import, validate, attribute.
@@ -105,4 +114,4 @@ Preference order helper, retake decision aid, several years of cut-offs, IFSLS l
 - **Open:** none at the moment.
 
 ## Next up
-Step 7: owner review, then push, CI, deploy and a live check; tick the box after that. Then step 8, cost and cash flow.
+Step 7b, profile and route precision. Then step 8, cost and cash flow.

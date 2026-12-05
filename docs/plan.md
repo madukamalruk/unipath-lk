@@ -1,6 +1,6 @@
 # UniPath LK — Plan
 
-_Status: **approved 2026-12-05** · Last updated: 2026-12-05 (step 4 built and checked locally; deploy waits for the owner)_
+_Status: **approved 2026-12-05** · Last updated: 2026-12-05 (step 4 live)_
 
 Each step is a vertical slice that can be run and checked. Sizes: S (an hour or two), M (about a session), L (several sessions, mostly data work). Steps 1–4 are the first release.
 
@@ -30,7 +30,7 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Verify: every text/background token pair checked against WCAG 2.2 AA; mockups render from `tokens.css` without extra hard-coded values; you sign off.
   - Result 2026-12-05: "Passbook" direction chosen. `tokens.css` written; `scripts/contrast_check.py` checks 33 pairs × light and dark, 0 failures (lowest: `ink-faint` on ground 5.06:1, `border-control` on ground 3.76:1), report in `docs/design/contrast.md`. Mockups in `docs/design/mockups/` (checker, course, routes, cashflow); `scripts/token_lint.py` finds 0 raw values. Checked in the browser at 375 px and 1280 px, light and dark; no horizontal overflow at 375 px. Open with `python -m http.server 8137 --bind 127.0.0.1` from the repo root, then `http://127.0.0.1:8137/docs/design/mockups/checker.html`.
 
-- [ ] **4. Z-score checker, live** (M)
+- [x] **4. Z-score checker, live** (M)
   - Goal: stream + admission district + Z-score → results, on a public URL.
   - Files: `crates/app` (form, results, filters, notices, attribution; styles built on `style/tokens.css`), `data/curated/course-streams.json` (course to stream map, checked against the handbook), `wrangler.jsonc`, CI workflow.
   - Turn on `data-wasm-opt="z"` once `wasm-opt.exe` is in `D:\rust\tools\bin`.
@@ -43,7 +43,8 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
     - Size: first load 139.0 KB gzip in total (WASM 125.9 KB, JS 6.5 KB, CSS 5.0 KB, HTML 1.5 KB) against the 400 KB budget.
     - Browser (release build): 375 px and 1280 px, light and dark, no horizontal overflow; figures match the Step 3 mockup; network log shows only the five page-load files, no request after a check, no query string; `localStorage` holds only `unipath-theme`.
     - `wrangler.jsonc` (static assets from `crates/app/dist`), `crates/app/_headers`, `.github/workflows/ci.yml` (fmt, clippy native and wasm, tests, validate, token lint, release build, size budget).
-    - Waiting for the owner: Wrangler download, `wrangler login`, the `unipath-lk` GitHub repository, first push, deploy.
+    - Release 2026-12-05: Wrangler 4.171.0 in `D:\tools\wrangler` (npm cache `D:\cache\npm`); public repository https://github.com/madukamalruk/unipath-lk; CI green (run 47490942199). Binaryen tagged 134 as `version_134.a`, so CI installs wasm-opt itself (checksum verified) instead of Trunk's 404ing download. `.assetsignore` keeps `.trunk-lock` out of the upload; `_headers` lost a newline that merged two headers, fixed and redeployed.
+    - Live: https://unipath-lk.madukageeganage.workers.dev (version c4ee4e61). Four security headers present; WASM served with Brotli. Browser check on the live URL: 375 px and 1280 px, light and dark, no horizontal overflow; results match the local build; network log shows only the five page-load files, nothing after a check, no query string; no cookies, `localStorage` empty until the theme is toggled.
 
 ## After the first release
 
@@ -102,4 +103,4 @@ Preference order helper, retake decision aid, several years of cut-offs, IFSLS l
 - **Open:** none at the moment.
 
 ## Next up
-Step 4, last part: with the owner's yes, fetch Wrangler to `D:`, owner runs `wrangler login`, create the public `unipath-lk` repository, push, check CI, `npx wrangler deploy`, open the live URL and tick step 4.
+Step 5, subject requirements: encode pass / fail / unknown rules from the UGC handbook in `data/curated/requirements/`, tests first in `core`.

@@ -1,6 +1,6 @@
 # UniPath LK — Plan
 
-_Status: **approved 2026-12-05** · Last updated: 2026-12-05 (step 3 built, awaiting sign-off)_
+_Status: **approved 2026-12-05** · Last updated: 2026-12-05 (step 4 built and checked locally; deploy waits for the owner)_
 
 Each step is a vertical slice that can be run and checked. Sizes: S (an hour or two), M (about a session), L (several sessions, mostly data work). Steps 1–4 are the first release.
 
@@ -24,11 +24,11 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Files: `data/raw/`, `data/curated/cutoffs-2025-2026.json`, `data/corrections/`, `scripts/crosscheck_pdf.py`, `data/sources.json` (URL, date, SHA-256, licence), `crates/tools` (import, validate), `crates/core/src/eligibility.rs`, behaviour cases.
   - Verify: you approve the behaviour cases first (PRD F2); tests go red then green; all cells compared against the official PDF with zero unexplained differences.
 
-- [ ] **3. Design system with Claude design** (S–M, no app code)
+- [x] **3. Design system with Claude design** (S–M, no app code) — signed off by the owner 2026-12-05.
   - Goal: approved look before UI work.
   - Output: `crates/app/style/tokens.css`, CSS custom properties for colour (light and dark through `prefers-color-scheme` plus a `data-theme` override), type scale, spacing, radius, shadow and motion (with a `prefers-reduced-motion` fallback); mockups of checker, results, course page, route compare and cash flow that use only those tokens; mobile first.
   - Verify: every text/background token pair checked against WCAG 2.2 AA; mockups render from `tokens.css` without extra hard-coded values; you sign off.
-  - Result 2026-12-05 (waiting for sign-off): "Passbook" direction chosen. `tokens.css` written; `scripts/contrast_check.py` checks 33 pairs × light and dark, 0 failures (lowest: `ink-faint` on ground 5.06:1, `border-control` on ground 3.76:1), report in `docs/design/contrast.md`. Mockups in `docs/design/mockups/` (checker, course, routes, cashflow); `scripts/token_lint.py` finds 0 raw values. Checked in the browser at 375 px and 1280 px, light and dark; no horizontal overflow at 375 px. Open with `python -m http.server 8137 --bind 127.0.0.1` from the repo root, then `http://127.0.0.1:8137/docs/design/mockups/checker.html`.
+  - Result 2026-12-05: "Passbook" direction chosen. `tokens.css` written; `scripts/contrast_check.py` checks 33 pairs × light and dark, 0 failures (lowest: `ink-faint` on ground 5.06:1, `border-control` on ground 3.76:1), report in `docs/design/contrast.md`. Mockups in `docs/design/mockups/` (checker, course, routes, cashflow); `scripts/token_lint.py` finds 0 raw values. Checked in the browser at 375 px and 1280 px, light and dark; no horizontal overflow at 375 px. Open with `python -m http.server 8137 --bind 127.0.0.1` from the repo root, then `http://127.0.0.1:8137/docs/design/mockups/checker.html`.
 
 - [ ] **4. Z-score checker, live** (M)
   - Goal: stream + admission district + Z-score → results, on a public URL.
@@ -36,6 +36,14 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Turn on `data-wasm-opt="z"` once `wasm-opt.exe` is in `D:\rust\tools\bin`.
   - Needs you: yes for the wasm-opt and Wrangler downloads (sizes in step 1; Wrangler goes in a folder on `D:`, not the project's `node_modules`); Cloudflare account and `wrangler login` done by you; yes for creating the public GitHub repository `unipath-lk`, the first push and the deploy to `*.workers.dev`.
   - Verify: browser check at 375 px and desktop, light and dark; network log shows no profile values; first-load size measured against the 400 KB target; live URL opens.
+  - Progress 2026-12-05 (everything except the live URL):
+    - wasm-opt 134 installed in `D:\rust\tools\bin` (only `wasm-opt.exe` kept from the archive). WASM builds with the `wasm-release` profile (`strip = false`, wasm-opt `-Oz`); the wasm-bindgen strip warning is gone.
+    - `data/curated/course-streams.json`: 125 course names → streams from the UGC handbook (sections 2.1, 2.2, page numbers kept); handbook added to `data/sources.json`; case G9 tests red then green; `validate` checks it.
+    - Checker in `crates/app`: stream, district and Z-score form with field errors; results in four groups (closest to the line first); "Open to my stream" / "All courses" filter; subject, language and 2025/26 notices; the three NQC reasons; source stamp; CC BY 4.0 credit; theme toggle. App tests 6 (red then green).
+    - Size: first load 139.0 KB gzip in total (WASM 125.9 KB, JS 6.5 KB, CSS 5.0 KB, HTML 1.5 KB) against the 400 KB budget.
+    - Browser (release build): 375 px and 1280 px, light and dark, no horizontal overflow; figures match the Step 3 mockup; network log shows only the five page-load files, no request after a check, no query string; `localStorage` holds only `unipath-theme`.
+    - `wrangler.jsonc` (static assets from `crates/app/dist`), `crates/app/_headers`, `.github/workflows/ci.yml` (fmt, clippy native and wasm, tests, validate, token lint, release build, size budget).
+    - Waiting for the owner: Wrangler download, `wrangler login`, the `unipath-lk` GitHub repository, first push, deploy.
 
 ## After the first release
 
@@ -90,8 +98,8 @@ Preference order helper, retake decision aid, several years of cut-offs, IFSLS l
 - **Disk space on `C:`:** all Rust, Trunk, build output and caches live on `D:`. Watch for tools that cache under `%LOCALAPPDATA%` by default.
 - **GNU toolchain:** a crate with C code may need the MSYS2 `gcc`; if that fails, the fallback is adding the Windows SDK (on `C:`) and switching to MSVC.
 - **WASM size:** release profile tuned in step 1; measure at step 4; trim before adding features.
-- **`strip = true` and WASM:** wasm-bindgen warns that stripping removes the `target_features` section it reads, and suggests running wasm-opt instead. Revisit in step 4 when wasm-opt is installed (for example keep `strip` for native builds only).
+- **`strip = true` and WASM:** resolved in step 4 with the `wasm-release` profile (see `docs/decisions.md`).
 - **Open:** none at the moment.
 
 ## Next up
-Step 3 is built and waits for the owner's sign-off (see its result line). After sign-off: tick it, then step 4. UI text notes from the PDF to carry into step 4: NQC has three possible reasons (district quota filled; places taken by higher Z-scores from other districts; no candidate met the minimum requirements), and some courses are not taught in all three languages.
+Step 4, last part: with the owner's yes, fetch Wrangler to `D:`, owner runs `wrangler login`, create the public `unipath-lk` repository, push, check CI, `npx wrangler deploy`, open the live URL and tick step 4.

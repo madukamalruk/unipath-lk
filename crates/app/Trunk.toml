@@ -6,3 +6,4 @@ dist = "dist"
 # copy in D:\rust\tools\bin instead of downloading one to C:.
 [tools]
 wasm_bindgen = "0.2.130"
+wasm_opt = "version_134"

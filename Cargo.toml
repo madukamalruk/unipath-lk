@@ -19,3 +19,10 @@ opt-level = "z"
 lto = true
 codegen-units = 1
 strip = true
+
+# Trunk builds the WASM with this profile. Full `strip` would remove the
+# `target_features` section that wasm-bindgen reads, so stripping is left to
+# wasm-opt (`data-wasm-opt="z"`), which drops names and debug info itself.
+[profile.wasm-release]
+inherits = "release"
+strip = false

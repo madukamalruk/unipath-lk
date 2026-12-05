@@ -4,16 +4,16 @@ use std::path::Path;
 use std::process::ExitCode;
 
 use unipath_tools::{
-    CORRECTIONS, CURATED_CUTOFFS, CuratedCutoffs, FileCheck, RAW_CUTOFFS, SOURCES,
-    apply_corrections, import_dataset, to_curated_json, ugc_source_url, validate_cutoffs,
-    validate_sources,
+    CORRECTIONS, COURSE_STREAMS, CURATED_CUTOFFS, CourseStreams, CuratedCutoffs, FileCheck,
+    RAW_CUTOFFS, SOURCES, apply_corrections, import_dataset, to_curated_json, ugc_source_url,
+    validate_course_streams, validate_cutoffs, validate_sources,
 };
 
 const USAGE: &str = "Usage: unipath-tools <command>
 
 Commands:
   import     data/raw dataset + data/corrections -> data/curated/cutoffs-2025-2026.json
-  validate   check data/sources.json, raw file hashes and curated data";
+  validate   check data/sources.json, raw file hashes, curated cut-offs and stream map";
 
 fn main() -> ExitCode {
     let root = Path::new(".");
@@ -106,5 +106,9 @@ fn validate(root: &Path) -> Result<(), Vec<String>> {
         )]);
     }
     println!("ok    {CURATED_CUTOFFS} = raw dataset + {applied} corrections");
+    let streams: CourseStreams = serde_json::from_str(&read(root, COURSE_STREAMS)?)
+        .map_err(|e| vec![format!("{COURSE_STREAMS}: {e}")])?;
+    let n = validate_course_streams(&streams, &curated, &read(root, SOURCES)?)?;
+    println!("ok    {COURSE_STREAMS}: {n} courses, every cut-off course mapped");
     Ok(())
 }

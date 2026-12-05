@@ -10,3 +10,9 @@ license.workspace = true
 [dependencies]
 unipath-core.workspace = true
 leptos.workspace = true
+# Parse the embedded curated JSON. Leptos already depends on both, so they
+# add little to the WASM.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# localStorage for the theme choice (only the theme is stored, never profile data).
+web-sys = { version = "0.3", features = ["Storage"] }

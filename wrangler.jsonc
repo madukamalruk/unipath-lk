@@ -1,0 +1,13 @@
+// Cloudflare Workers static assets: serves the Trunk release build.
+// Build first: `trunk build --release --offline` in crates/app.
+// Deploy (owner only, ask first): `npx wrangler deploy`.
+{
+  "name": "unipath-lk",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": "./crates/app/dist",
+    "not_found_handling": "single-page-application"
+  },
+  // No Worker script yet (a Rust Worker is plan step 10 at the earliest).
+  "observability": { "enabled": false }
+}

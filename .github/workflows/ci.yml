@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # rust-toolchain.toml pins the version, components and wasm32 target.
+      - name: Install Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Clippy (wasm app)
+        run: cargo clippy -p unipath-app --target wasm32-unknown-unknown -- -D warnings
+
+      - name: Tests
+        run: cargo test --workspace
+
+      # The official PDFs are not committed; validate skips their hash check.
+      - name: Data validation
+        run: cargo run -p unipath-tools -- validate
+
+      - name: Design token lint
+        run: python3 -I scripts/token_lint.py crates/app/style/app.css crates/app/index.html
+
+      - name: Install Trunk
+        run: |
+          curl -sSfL https://github.com/trunk-rs/trunk/releases/download/v0.22.2/trunk-x86_64-unknown-linux-gnu.tar.gz \
+            | tar -xz -C "$HOME/.cargo/bin"
+          trunk --version
+
+      # Trunk fetches the wasm-bindgen and wasm-opt versions pinned in Trunk.toml.
+      - name: Release build
+        working-directory: crates/app
+        run: trunk build --release
+
+      - name: First-load size (gzip, budget 400 KB)
+        run: |
+          total=0
+          for f in crates/app/dist/*; do
+            n=$(gzip -9c "$f" | wc -c); echo "$(basename "$f") $n"; total=$((total + n))
+          done
+          echo "total $total bytes"
+          test "$total" -le 409600

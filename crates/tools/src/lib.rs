@@ -8,10 +8,12 @@ use std::path::Path;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use unipath_core::eligibility::{CourseCutoffs, Cutoff, District, ZScore};
+use unipath_core::streams::Stream;
 
 pub const RAW_CUTOFFS: &str = "data/raw/hirantha-cutoff-marks-2025-2026.json";
 pub const CURATED_CUTOFFS: &str = "data/curated/cutoffs-2025-2026.json";
 pub const SOURCES: &str = "data/sources.json";
+pub const COURSE_STREAMS: &str = "data/curated/course-streams.json";
 /// Fixes to the community dataset, each backed by the official PDF.
 pub const CORRECTIONS: &str = "data/corrections/cutoffs-2025-2026.json";
 
@@ -431,6 +433,119 @@ fn is_iso_date(s: &str) -> bool {
         && b.iter()
             .enumerate()
             .all(|(i, c)| i == 4 || i == 7 || c.is_ascii_digit())
+}
+
+/// `data/curated/course-streams.json`: which A/L streams may apply to each course.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CourseStreams {
+    pub academic_year: String,
+    pub source_url: String,
+    pub checked_on: String,
+    pub source_ids: Vec<String>,
+    pub note: String,
+    pub streams: Vec<StreamName>,
+    pub courses: Vec<CourseStreamEntry>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StreamName {
+    pub id: String,
+    pub name: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CourseStreamEntry {
+    pub course: String,
+    pub streams: Vec<String>,
+    pub handbook_pages: Vec<u16>,
+}
+
+impl CourseStreams {
+    /// Streams for a course name; `None` if the course is not listed or an id is unknown.
+    pub fn streams_of(&self, course: &str) -> Option<Vec<Stream>> {
+        let entry = self.courses.iter().find(|c| c.course == course)?;
+        entry.streams.iter().map(|id| Stream::from_id(id)).collect()
+    }
+}
+
+/// Checks the stream map against the curated cut-offs and `sources.json`.
+/// Returns the number of courses on success.
+pub fn validate_course_streams(
+    cs: &CourseStreams,
+    cutoffs: &CuratedCutoffs,
+    sources_json: &str,
+) -> Result<usize, Vec<String>> {
+    let mut problems = Vec::new();
+    let f = COURSE_STREAMS;
+    if cs.source_url.trim().is_empty() {
+        problems.push(format!("{f}: missing source_url"));
+    }
+    if !is_iso_date(&cs.checked_on) {
+        problems.push(format!(
+            "{f}: checked_on {:?} is not YYYY-MM-DD",
+            cs.checked_on
+        ));
+    }
+    match serde_json::from_str::<SourcesFile>(sources_json) {
+        Ok(file) => {
+            if cs.source_ids.is_empty() {
+                problems.push(format!("{f}: no source_ids"));
+            }
+            for id in &cs.source_ids {
+                match file.sources.iter().find(|s| s.id.as_deref() == Some(id)) {
+                    None => problems.push(format!("{f}: source {id:?} not in sources.json")),
+                    Some(s) if s.source_url.as_deref() != Some(cs.source_url.as_str()) => problems
+                        .push(format!(
+                            "{f}: source_url differs from sources.json entry {id:?}"
+                        )),
+                    Some(_) => {}
+                }
+            }
+        }
+        Err(e) => problems.push(format!("sources.json: {e}")),
+    }
+    for s in &cs.streams {
+        if Stream::from_id(&s.id).is_none_or(|k| k.name() != s.name) {
+            problems.push(format!("{f}: unknown stream {:?} ({:?})", s.id, s.name));
+        }
+    }
+    let wanted: HashSet<&str> = cutoffs.courses.iter().map(|c| c.course.as_str()).collect();
+    let mut seen = HashSet::new();
+    for c in &cs.courses {
+        if !seen.insert(c.course.as_str()) {
+            problems.push(format!("{f}: {:?} listed twice", c.course));
+        }
+        if !wanted.contains(c.course.as_str()) {
+            problems.push(format!(
+                "{f}: {:?} is not a course in the cut-offs",
+                c.course
+            ));
+        }
+        if c.streams.is_empty() {
+            problems.push(format!("{f}: {:?} has no stream", c.course));
+        }
+        for id in &c.streams {
+            if Stream::from_id(id).is_none() {
+                problems.push(format!("{f}: {:?} has unknown stream {id:?}", c.course));
+            }
+        }
+        if c.handbook_pages.is_empty() {
+            problems.push(format!("{f}: {:?} has no handbook page", c.course));
+        }
+    }
+    let mut missing: Vec<&str> = wanted.difference(&seen).copied().collect();
+    missing.sort_unstable();
+    for m in missing {
+        problems.push(format!("{f}: cut-off course {m:?} has no stream entry"));
+    }
+    if problems.is_empty() {
+        Ok(cs.courses.len())
+    } else {
+        Err(problems)
+    }
 }
 
 /// The UGC source URL recorded in `sources.json`, for the curated header.

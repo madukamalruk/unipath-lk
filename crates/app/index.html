@@ -3,9 +3,43 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>UniPath LK</title>
-    <!-- wasm-opt stays off until wasm-opt.exe is installed on D: (plan step 4). -->
-    <link data-trunk rel="rust" data-bin="unipath-app" data-wasm-opt="0" />
+    <title>Check your Z-score · UniPath LK</title>
+    <meta
+      name="description"
+      content="Compare your A/L Z-score with last intake's minimum for every university course open to your stream, by district. Historical UGC data, not a prediction."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <!-- Apply the saved theme before first paint so dark mode does not flash. -->
+    <script>
+      try {
+        var t = localStorage.getItem("unipath-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <link data-trunk rel="css" href="style/tokens.css" />
+    <link data-trunk rel="css" href="style/app.css" />
+    <!-- Security headers for Cloudflare static assets. -->
+    <link data-trunk rel="copy-file" href="_headers" />
+    <link
+      data-trunk
+      rel="rust"
+      data-bin="unipath-app"
+      data-cargo-profile-release="wasm-release"
+      data-wasm-opt="z"
+    />
   </head>
-  <body></body>
+  <body>
+    <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></symbol>
+      <symbol id="i-test" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2" /><path d="M9 4.5h6v3H9zM9 12h6M9 16h4" /></symbol>
+      <symbol id="i-nqc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3.2 3" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></symbol>
+      <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" /></symbol>
+    </svg>
+    <noscript>
+      <p>UniPath LK needs JavaScript to compare your Z-score. Nothing you enter leaves your device.</p>
+    </noscript>
+  </body>
 </html>

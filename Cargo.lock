@@ -1596,7 +1596,10 @@ name = "unipath-app"
 version = "0.1.0"
 dependencies = [
  "leptos",
+ "serde",
+ "serde_json",
  "unipath-core",
+ "web-sys",
 ]
 
 [[package]]

@@ -29,6 +29,19 @@
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Sri Lanka university cut-off marks by Hirantha Sandaruwan Lakshan (https://hirantha.me/updates/university-cutoff-marks), licensed under CC BY 4.0. Changes: values converted to integer ten-thousandths, field names changed, every cell checked against the official UGC PDF, and the aptitude-test flag set on 4 courses where the PDF marks one (data/corrections/cutoffs-2025-2026.json).",
       "role": "transcription"
+    },
+    {
+      "id": "ugc-handbook-2025-2026",
+      "title": "The Student Handbook: G.C.E. (A/L) Examination 2025, Admission to Undergraduate Courses of the Universities in Sri Lanka, Academic Year 2025/2026 (English)",
+      "publisher": "University Grants Commission, Sri Lanka",
+      "source_url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf",
+      "file": "data/raw/ugc-handbook-2025-2026-english.pdf",
+      "committed": false,
+      "bytes": 14961593,
+      "sha256": "8b9cc7b24ed2a10ed19c22a1e12d0a9336c0db15f1623ea2aca35334e005c93d",
+      "checked_on": "2026-12-05",
+      "licence": "Official publication of the University Grants Commission, under Sri Lankan copyright. Not redistributed in this repository; download it from source_url and verify with sha256.",
+      "role": "authority"
     }
   ]
 }

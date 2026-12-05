@@ -5,16 +5,17 @@ use std::process::ExitCode;
 
 use unipath_tools::{
     CORRECTIONS, COURSE_STREAMS, CURATED_CUTOFFS, CourseStreams, CuratedCutoffs, FileCheck,
-    RAW_CUTOFFS, REQUIREMENTS, SOURCES, apply_corrections, import_dataset, to_curated_json,
-    ugc_source_url, validate_course_streams, validate_cutoffs, validate_requirements,
-    validate_sources,
+    RAW_CUTOFFS, REQUIREMENTS, SOURCES, apply_corrections, import_dataset, pages,
+    requirements_data, to_curated_json, ugc_published_on, ugc_source_url, validate_course_streams,
+    validate_cutoffs, validate_requirements, validate_sources,
 };
 
 const USAGE: &str = "Usage: unipath-tools <command>
 
 Commands:
   import     data/raw dataset + data/corrections -> data/curated/cutoffs-2025-2026.json
-  validate   check data/sources.json, raw file hashes, cut-offs, stream map and requirements";
+  validate   check data/sources.json, raw file hashes, cut-offs, stream map and requirements
+  pages DIR  write static course pages, sitemap.xml and robots.txt into DIR (after trunk build)";
 
 fn main() -> ExitCode {
     let root = Path::new(".");
@@ -25,6 +26,10 @@ fn main() -> ExitCode {
     let result = match std::env::args().nth(1).as_deref() {
         Some("import") => import(root),
         Some("validate") => validate(root),
+        Some("pages") => match std::env::args().nth(2) {
+            Some(dir) => write_pages(root, Path::new(&dir)),
+            None => Err(vec![format!("pages needs an output directory\n\n{USAGE}")]),
+        },
         None | Some("help") => {
             println!("{USAGE}");
             Ok(())
@@ -115,6 +120,65 @@ fn validate(root: &Path) -> Result<(), Vec<String>> {
     println!(
         "ok    {REQUIREMENTS}: {} courses, {} rules encoded, {} unknown (not encoded)",
         r.courses, r.encoded, r.unencoded
+    );
+    Ok(())
+}
+
+/// Stylesheets the static pages link to, copied as they are.
+const PAGE_STYLES: [&str; 3] = [
+    "crates/app/style/tokens.css",
+    "crates/app/style/app.css",
+    "crates/app/style/pages.css",
+];
+
+fn write_pages(root: &Path, out: &Path) -> Result<(), Vec<String>> {
+    let err = |e: std::io::Error| vec![e.to_string()];
+    let cutoffs: CuratedCutoffs = serde_json::from_str(&read(root, CURATED_CUTOFFS)?)
+        .map_err(|e| vec![format!("{CURATED_CUTOFFS}: {e}")])?;
+    let streams: CourseStreams = serde_json::from_str(&read(root, COURSE_STREAMS)?)
+        .map_err(|e| vec![format!("{COURSE_STREAMS}: {e}")])?;
+    let requirements = requirements_data::parse(&read(root, REQUIREMENTS)?)?;
+    let published = ugc_published_on(&read(root, SOURCES)?).map_err(|e| vec![e])?;
+    let site = pages::SiteData {
+        cutoffs: &cutoffs,
+        streams: &streams,
+        requirements: &requirements,
+        ugc_published_on: &published,
+    };
+    let built = pages::build_pages(&site)?;
+    for page in &built {
+        let path = out.join(&page.path);
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir).map_err(err)?;
+        }
+        std::fs::write(&path, &page.html).map_err(err)?;
+    }
+    let style_dir = out.join(pages::STYLE_DIR);
+    std::fs::create_dir_all(&style_dir).map_err(err)?;
+    for style in PAGE_STYLES {
+        let name = Path::new(style)
+            .file_name()
+            .ok_or_else(|| vec![style.to_string()])?;
+        std::fs::copy(root.join(style), style_dir.join(name)).map_err(err)?;
+    }
+    std::fs::write(
+        out.join("sitemap.xml"),
+        pages::sitemap(pages::SITE_URL, &built, &cutoffs.checked_on),
+    )
+    .map_err(err)?;
+    std::fs::write(
+        out.join("robots.txt"),
+        format!(
+            "User-agent: *\nAllow: /\n\nSitemap: {}/sitemap.xml\n",
+            pages::SITE_URL
+        ),
+    )
+    .map_err(err)?;
+    println!(
+        "wrote {} course pages + index, sitemap.xml and robots.txt into {} ({} rows in {CURATED_CUTOFFS})",
+        built.len() - 1,
+        out.display(),
+        cutoffs.courses.len()
     );
     Ok(())
 }

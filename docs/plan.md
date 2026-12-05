@@ -58,6 +58,7 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Files: `crates/tools` (page generator, sitemap), app search.
   - First: a short spike on rendering Leptos views to HTML at build time without clashing with the CSR build features; fallback is a plain HTML template.
   - Verify: page count equals row count; pages read with JavaScript off; live check.
+  - Progress 2026-12-05 (local, not yet deployed): spike done, Leptos `to_html` needs the `ssr` feature, so plain templates (`crates/tools/src/pages.rs`, see decisions). `unipath-tools pages crates/app/dist` writes 260 course pages + `/courses/` index, `sitemap.xml` (262 URLs) and `robots.txt`; page count = row count (260), checked by G11 (7 tests, red then green) and over HTTP: all 261 static pages parse with scripts not run, 25 district rows each. App: course search (s1–s3 red then green), course names link to their pages, "Course pages" in the nav. fmt, clippy `-D warnings` (native and wasm32), `cargo test --workspace`, `validate`, `token_lint` (3 files, 0 raw values) green. Checker first load 180.3 KB gzip. Checked at 375 px and desktop, no horizontal overflow. Left: deploy and live check.
 
 - [ ] **7. Alternative routes** (L)
   - Goal: at least 25 sourced programmes and their stated progressions; route search up to 4 steps with cycle protection.
@@ -103,4 +104,4 @@ Preference order helper, retake decision aid, several years of cut-offs, IFSLS l
 - **Open:** none at the moment.
 
 ## Next up
-Step 6, course pages and search: start with the short spike on rendering Leptos views to HTML at build time.
+Step 6: deploy (owner's yes), check the course pages and sitemap live, then tick the box. Then step 7, alternative routes.

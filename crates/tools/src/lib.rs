@@ -16,6 +16,7 @@ pub const SOURCES: &str = "data/sources.json";
 pub const COURSE_STREAMS: &str = "data/curated/course-streams.json";
 pub const REQUIREMENTS: &str = "data/curated/requirements/requirements-2025-2026.json";
 
+pub mod pages;
 pub mod requirements_data;
 /// Fixes to the community dataset, each backed by the official PDF.
 pub const CORRECTIONS: &str = "data/corrections/cutoffs-2025-2026.json";
@@ -542,6 +543,17 @@ pub fn ugc_source_url(sources_json: &str) -> Result<String, String> {
         .ok_or_else(|| format!("{UGC_SOURCE_ID} not found in sources.json"))
 }
 
+/// `published_on` of the UGC cut-off PDF in `sources.json` (YYYY-MM-DD).
+pub fn ugc_published_on(sources_json: &str) -> Result<String, String> {
+    let v: serde_json::Value = serde_json::from_str(sources_json).map_err(|e| e.to_string())?;
+    v["sources"]
+        .as_array()
+        .and_then(|list| list.iter().find(|s| s["id"] == UGC_SOURCE_ID))
+        .and_then(|s| s["published_on"].as_str())
+        .filter(|d| is_iso_date(d))
+        .map(str::to_string)
+        .ok_or_else(|| format!("{UGC_SOURCE_ID} has no published_on date in sources.json"))
+}
 /// Every curated file names its source, the date it was checked, and source
 /// ids that `sources.json` lists with the same URL.
 fn check_provenance(

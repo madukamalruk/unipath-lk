@@ -1,5 +1,6 @@
 // Cloudflare Workers static assets: serves the Trunk release build.
-// Build first: `trunk build --release --offline` in crates/app.
+// Build first: `trunk build --release --offline` in crates/app, then
+// `cargo run -p unipath-tools -- pages crates/app/dist` from the repo root.
 // Deploy (owner only, ask first): `npx wrangler deploy`.
 {
   "name": "unipath-lk",

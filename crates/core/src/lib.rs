@@ -3,6 +3,7 @@
 pub mod eligibility;
 pub mod requirements;
 pub mod streams;
+pub mod text;
 
 /// Product name shown in the UI and in generated pages.
 pub const PRODUCT_NAME: &str = "UniPath LK";

@@ -27,9 +27,9 @@ Requirements: `docs/prd.md`. Plan and progress: `docs/plan.md`. Decisions: `docs
 - Test (all): `cargo test --workspace`
 - Test (single): `cargo test -p unipath-core <name>`
 - Lint / format: `cargo fmt --all --check` and `cargo clippy --workspace --all-targets -- -D warnings`
-- Build: `trunk build --release --offline` in `crates/app` (`--offline` stops Trunk downloading tools to `C:`)
+- Build: `trunk build --release --offline` in `crates/app` (`--offline` stops Trunk downloading tools to `C:`), then `cargo run -p unipath-tools -- pages crates/app/dist` from the root (course pages, sitemap; Trunk empties `dist`)
 - Data check: `cargo run -p unipath-tools -- validate`
-- Design checks: `python -I scripts/contrast_check.py crates/app/style/tokens.css docs/design/contrast.md` and `python -I scripts/token_lint.py <css/html files>`
+- Design checks: `python -I scripts/contrast_check.py crates/app/style/tokens.css docs/design/contrast.md` and `python -I scripts/token_lint.py crates/app/style/app.css crates/app/style/pages.css crates/app/index.html`
 - Deploy: `npx wrangler deploy` (ask first, every time)
 
 ## Layout

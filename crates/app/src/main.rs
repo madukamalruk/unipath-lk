@@ -4,7 +4,7 @@
 #[path = "../../tools/src/requirements_data.rs"]
 mod requirements_data;
 mod results;
-mod text;
+mod search;
 
 use leptos::ev::SubmitEvent;
 use leptos::prelude::*;
@@ -15,7 +15,7 @@ use unipath_core::requirements::{
 use unipath_core::streams::Stream;
 
 use results::{Catalog, Groups, Row, grouped_with};
-use text::{course_title, long_date};
+use unipath_core::text::{course_slug, course_title, long_date};
 
 /// Publication date of the UGC cut-off PDF (see data/sources.json).
 const UGC_PUBLISHED: &str = "31 Jul 2026";
@@ -93,6 +93,7 @@ fn Shell() -> impl IntoView {
                 <a class="wordmark" href="/">"UniPath "<span>"LK"</span></a>
                 <nav class="nav" aria-label="Main">
                     <a href="/" aria-current="page">"Z-score checker"</a>
+                    <a href="/courses/">"Course pages"</a>
                 </nav>
                 <button class="theme-toggle" type="button" on:click=next>
                     <svg class="icon" aria-hidden="true"><use href="#i-theme"></use></svg>
@@ -316,6 +317,7 @@ fn Checker(catalog: &'static Catalog) -> impl IntoView {
                 </div>
 
                 <section aria-labelledby="results-title">
+                    <CourseSearch catalog />
                     <h2 class="visually-hidden" id="results-title">"Results"</h2>
                     <div aria-live="polite">
                         {move || match profile.get() {
@@ -594,7 +596,7 @@ fn ledger_row(catalog: &'static Catalog, r: Row) -> impl IntoView {
     view! {
         <tr>
             <td class="course">
-                <span class="course__name">{course_title(&r.course)}</span>
+                <a class="course__name" href=format!("/courses/{}/", course_slug(&r.course, &r.university))>{course_title(&r.course)}</a>
                 <span class="uni">{r.university}{merit}</span>
                 {why}
             </td>
@@ -607,6 +609,67 @@ fn ledger_row(catalog: &'static Catalog, r: Row) -> impl IntoView {
                 </span>
             </td>
         </tr>
+    }
+}
+
+/// Most search matches shown at once.
+const SEARCH_LIMIT: usize = 12;
+
+/// Finds a course page by name or university. Runs on this device only.
+#[component]
+fn CourseSearch(catalog: &'static Catalog) -> impl IntoView {
+    let all = search::entries(&catalog.courses);
+    let query = RwSignal::new(String::new());
+    let hits = move || {
+        let q = query.get();
+        let (found, total) = search::find(&all, &q, SEARCH_LIMIT);
+        let found: Vec<search::Entry> = found.into_iter().cloned().collect();
+        (q.trim().is_empty(), found, total)
+    };
+    view! {
+        <div class="course-search" role="search">
+            <label for="course-search">"Find a course page"</label>
+            <input
+                class="input"
+                id="course-search"
+                type="search"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Course or university, e.g. medicine peradeniya"
+                aria-describedby="course-search-status"
+                prop:value=move || query.get()
+                on:input:target=move |ev| query.set(ev.target().value())
+            />
+            {move || {
+                let (blank, found, total) = hits();
+                let status = if blank {
+                    String::new()
+                } else if total == 0 {
+                    "No course matches. Try fewer words.".to_string()
+                } else if total > found.len() {
+                    format!("Showing {} of {total}. Add a word to narrow it.", found.len())
+                } else {
+                    format!("{total} found.")
+                };
+                view! {
+                    <p class="hint" id="course-search-status" aria-live="polite">{status}</p>
+                    {(!found.is_empty()).then(|| view! {
+                        <ul class="search-hits">
+                            {found
+                                .into_iter()
+                                .map(|e| view! {
+                                    <li>
+                                        <a href=e.href>{e.title}</a>
+                                        <span class="uni">{e.university}</span>
+                                    </li>
+                                })
+                                .collect_view()}
+                        </ul>
+                    })}
+                }
+            }}
+            <p class="hint"><a href="/courses/">"All course pages"</a></p>
+        </div>
     }
 }
 

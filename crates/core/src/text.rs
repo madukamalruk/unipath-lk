@@ -1,4 +1,4 @@
-//! Display text helpers.
+//! Display text helpers shared by the app and the static page generator.
 
 /// Abbreviations the UGC prints in capitals that should stay that way.
 const KEEP_UPPER: [&str; 14] = [
@@ -46,6 +46,23 @@ fn capitalise_parts(word: &str) -> String {
             out.push(c);
             start = true;
         }
+    }
+    out
+}
+
+/// URL path segment for one course–university row, for example
+/// "engineering-university-of-moratuwa". ASCII letters and digits only, words
+/// joined by single hyphens, so it never needs escaping.
+pub fn course_slug(course: &str, university: &str) -> String {
+    let mut out = String::new();
+    for word in format!("{course} {university}")
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|w| !w.is_empty())
+    {
+        if !out.is_empty() {
+            out.push('-');
+        }
+        out.push_str(&word.to_ascii_lowercase());
     }
     out
 }
@@ -100,6 +117,29 @@ mod tests {
         for (raw, want) in cases {
             assert_eq!(course_title(raw), want, "{raw}");
         }
+    }
+
+    #[test]
+    fn t3_course_slugs_are_stable_ascii_paths() {
+        assert_eq!(
+            course_slug("ENGINEERING", "University of Moratuwa"),
+            "engineering-university-of-moratuwa"
+        );
+        assert_eq!(
+            course_slug(
+                "ARTS (SAB) - B [Commerce Stream]",
+                "Sabaragamuwa University of Sri Lanka"
+            ),
+            "arts-sab-b-commerce-stream-sabaragamuwa-university-of-sri-lanka"
+        );
+        assert_eq!(
+            course_slug("FOOD SCIENCE & NUTRITION", "Wayamba  University"),
+            "food-science-nutrition-wayamba-university"
+        );
+        assert_eq!(
+            course_slug("APPLIED SCIENCES (BIO.SC)", "U"),
+            "applied-sciences-bio-sc-u"
+        );
     }
 
     #[test]

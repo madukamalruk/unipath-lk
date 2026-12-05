@@ -1,0 +1,36 @@
+/*
+ * Static course pages (crates/tools/src/pages.rs), ported from the approved
+ * course mockup (docs/design/mockups/course.html). Loaded after tokens.css and
+ * app.css. Tokens only; checked by scripts/token_lint.py.
+ */
+.course-page, .course-index { display: grid; gap: var(--space-4); }
+.lede { color: var(--color-ink-muted); max-width: var(--measure); }
+.section-title {
+  font-size: var(--text-lg); line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+  margin-bottom: var(--space-2);
+}
+.narrow { max-width: var(--measure); }
+.facts { display: grid; gap: var(--space-3); padding: var(--space-4); margin: 0; }
+.fact { display: grid; gap: var(--space-1); }
+.fact dt { font-size: var(--text-sm); color: var(--color-ink-muted); }
+.fact dd { margin: 0; font-weight: var(--weight-bold); }
+.districts { width: 100%; border-collapse: collapse; }
+.districts caption { text-align: left; padding: var(--space-3) var(--space-4); color: var(--color-ink-muted); font-size: var(--text-sm); }
+.districts th, .districts td {
+  text-align: left; padding: var(--space-2) var(--space-4);
+  border-top: var(--border-hairline) solid var(--color-rule);
+}
+.districts thead th {
+  font-size: var(--text-sm); text-transform: uppercase; letter-spacing: var(--tracking-caps);
+  color: var(--color-ink-muted); background: var(--color-surface-sunken); border-top: 0;
+}
+.districts tbody th { font-weight: var(--weight-regular); }
+.districts td.num, .districts th.num { text-align: right; }
+.rule { display: grid; gap: var(--space-2); padding: var(--space-4); color: var(--color-ink-muted); }
+.rule ul, .course-group ul { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); }
+.course-group { max-width: var(--measure); }
+
+@media (min-width: 48rem) {
+  .facts { grid-template-columns: repeat(2, 1fr); }
+}

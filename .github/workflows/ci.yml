@@ -37,7 +37,7 @@ jobs:
         run: cargo run -p unipath-tools -- validate
 
       - name: Design token lint
-        run: python3 -I scripts/token_lint.py crates/app/style/app.css crates/app/index.html
+        run: python3 -I scripts/token_lint.py crates/app/style/app.css crates/app/style/pages.css crates/app/index.html
 
       - name: Install Trunk
         run: |
@@ -71,3 +71,8 @@ jobs:
           done
           echo "total $total bytes"
           test "$total" -le 409600
+
+      # After the budget check: the course pages are separate documents, not
+      # part of the checker's first load.
+      - name: Static course pages
+        run: cargo run -p unipath-tools -- pages crates/app/dist

@@ -2,6 +2,8 @@
 
 Find the post-A/L routes that fit a Sri Lankan student's Z-score, district and budget: state university cut-offs, alternative routes, and month-by-month cost.
 
+Live: https://unipath-lk.madukz.workers.dev
+
 Status: early development. See [docs/plan.md](docs/plan.md).
 
 ## Stack

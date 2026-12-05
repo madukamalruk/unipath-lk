@@ -1,6 +1,7 @@
 //! Pure rules for UniPath LK. No I/O, no clock, no UI types.
 
 pub mod eligibility;
+pub mod places;
 pub mod requirements;
 pub mod routes;
 pub mod streams;

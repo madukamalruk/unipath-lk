@@ -170,8 +170,8 @@ fn Checker(
     let student = Signal::derive(move || {
         profile
             .get()
-            .map(|p| (Some(p.stream), p.subjects))
-            .unwrap_or((None, None))
+            .map(|p| (Some(p.stream), p.subjects, Some(p.district)))
+            .unwrap_or((None, None, None))
     });
     let routes_view = match programmes {
         Ok(programmes) => view! { <routes::RoutesPanel catalog=programmes student /> }.into_any(),

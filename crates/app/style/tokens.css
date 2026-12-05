@@ -82,6 +82,7 @@
   --tracking-caps: 0.06em;
   --tracking-stamp: 0.08em;
   --measure: 68ch;
+  --field-narrow: 10rem; /* smallest width of a select in a row of fields */
 
   /* Space: 4px steps */
   --space-1: 0.25rem;

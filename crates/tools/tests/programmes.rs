@@ -3,8 +3,11 @@
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
+use unipath_core::eligibility::District;
 use unipath_core::requirements::{AlResults, Grade};
-use unipath_core::routes::{StepStatus, Student, Via, find_routes};
+use unipath_core::routes::{
+    OlResults, OlRule, Reach, StepStatus, Student, StudyMode, Via, find_routes,
+};
 use unipath_core::streams::Stream;
 use unipath_tools::programmes_data::{self, ProgrammeCatalog};
 use unipath_tools::requirements_data;
@@ -241,9 +244,16 @@ fn g12_real_routes_match_the_sources() {
     use Grade::*;
     let cat = real();
     let arts = al([("history", S), ("geography", S), ("sinhala", S)]);
+    // O/L Mathematics and English passes, as SLIATE asks (guideline page 9).
+    let ol_passes = OlResults {
+        maths: Some(Grade::S),
+        english: Some(Grade::S),
+    };
     let student = Student {
         stream: Some(Stream::Arts),
         results: Some(&arts),
+        ol: ol_passes,
+        ..Student::default()
     };
     let id = |i: usize| cat.info[i].id.as_str();
     let it = find_routes(&cat.programmes, &cat.progressions, &student, "it");
@@ -284,6 +294,8 @@ fn g12_real_routes_match_the_sources() {
     let maths = Student {
         stream: Some(Stream::PhysicalScience),
         results: Some(&cmp),
+        ol: ol_passes,
+        ..Student::default()
     };
     let eng = find_routes(&cat.programmes, &cat.progressions, &maths, "engineering");
     assert!(eng.iter().any(|r| r.steps.len() == 1
@@ -304,4 +316,116 @@ fn g12_real_routes_match_the_sources() {
         StepStatus::Fail,
         "arts subjects are not science passes"
     );
+}
+
+#[test]
+fn g12_ol_modes_and_districts_are_checked() {
+    let with = |extra: &str| file(&[programme("a", &format!("{ANY_THREE}{extra}"))], &[]);
+    let ok = with(
+        r#","ol":{"maths":"S","english":"C"},"modes":["full_time"],"districts":["Colombo","Nuwara Eliya"],"districts_page":4"#,
+    );
+    validate(&ok).expect("valid");
+    let cat = programmes_data::parse(&ok).expect("parse");
+    let p = &cat.programmes[0];
+    assert_eq!(
+        p.ol,
+        OlRule {
+            maths: Some(Grade::S),
+            english: Some(Grade::C)
+        }
+    );
+    assert_eq!(p.modes, [StudyMode::FullTime]);
+    assert_eq!(p.districts, [District::Colombo, District::NuwaraEliya]);
+    assert_eq!(cat.info[0].districts_page, Some(4));
+    for (extra, want) in [
+        (r#","ol":{"maths":"X"}"#, "unknown O/L grade"),
+        (r#","ol":{"maths":"F"}"#, "unknown O/L grade"),
+        (r#","modes":["evening"]"#, "unknown study mode"),
+        (
+            r#","districts":["Colombo 7"],"districts_page":4"#,
+            "unknown district",
+        ),
+        (
+            r#","districts":["Colombo"]"#,
+            "districts need districts_page",
+        ),
+    ] {
+        assert_problem(&with(extra), want);
+    }
+    // Every offered area must lead somewhere.
+    let unused = file(&ok_pair(), &[]).replace(
+        r#"{"id":"it","name":"Information technology"}"#,
+        r#"{"id":"it","name":"Information technology"},{"id":"law","name":"Law"}"#,
+    );
+    assert_problem(&unused, "area \"law\" has no programme");
+}
+
+/// Hand-checked against the SLIATE guideline 2026, pages 4 to 6 (ATIs and
+/// full-time courses) and page 9 (O/L condition).
+#[test]
+fn g12_real_ol_modes_and_places_match_the_sources() {
+    use Grade::*;
+    let cat = real();
+    let at = |id: &str| {
+        cat.programmes
+            .iter()
+            .find(|p| p.id == id)
+            .unwrap_or_else(|| panic!("{id}"))
+    };
+    let hndit = at("sliate-hndit");
+    assert_eq!(
+        hndit.ol,
+        OlRule {
+            maths: Some(S),
+            english: Some(S)
+        }
+    );
+    assert_eq!(hndit.modes, [StudyMode::FullTime]);
+    assert_eq!(hndit.districts.len(), 16, "{:?}", hndit.districts);
+    assert!(hndit.districts.contains(&District::Hambantota)); // Tangalle
+    assert_eq!(
+        at("sliate-hnde-civil").districts,
+        [District::Colombo, District::Galle, District::Jaffna]
+    );
+    assert_eq!(at("ousl-bsc").modes, [StudyMode::Distance]);
+    assert_eq!(at("uom-bit").ol.maths, Some(C));
+
+    let arts = al([("history", S), ("geography", S), ("sinhala", S)]);
+    let direct = |s: &Student, id: &str| {
+        find_routes(&cat.programmes, &cat.progressions, s, "it")
+            .into_iter()
+            .chain(find_routes(
+                &cat.programmes,
+                &cat.progressions,
+                s,
+                "accounting",
+            ))
+            .find(|r| r.steps.len() == 1 && cat.info[r.steps[0].programme].id == id)
+            .unwrap_or_else(|| panic!("{id}"))
+            .status()
+    };
+    let mut s = Student {
+        stream: Some(Stream::Arts),
+        results: Some(&arts),
+        ..Student::default()
+    };
+    assert!(matches!(direct(&s, "sliate-hndit"), StepStatus::Unknown(_)));
+    s.ol = OlResults {
+        maths: Some(F),
+        english: Some(S),
+    };
+    assert_eq!(direct(&s, "sliate-hndit"), StepStatus::Fail);
+    s.ol.maths = Some(S);
+    assert_eq!(direct(&s, "sliate-hndit"), StepStatus::Pass);
+    // ATI Mannar teaches the HNDIT but not the HNDA.
+    s.home = Some(District::Mannar);
+    s.reach = Some(Reach::District);
+    assert_eq!(direct(&s, "sliate-hndit"), StepStatus::Pass);
+    let commerce = al([("accounting", S), ("economics", S), ("business_studies", S)]);
+    s.stream = Some(Stream::Commerce);
+    s.results = Some(&commerce);
+    assert_eq!(direct(&s, "sliate-hnda"), StepStatus::Fail);
+    // Vavuniya is in the Northern Province too.
+    s.reach = Some(Reach::Province);
+    assert_eq!(direct(&s, "sliate-hnda"), StepStatus::Pass);
 }

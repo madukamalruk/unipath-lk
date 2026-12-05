@@ -6,6 +6,8 @@
 //! step before it, and only where a source states that progression. Every
 //! step carries its own pass / fail / unknown status.
 
+use crate::eligibility::District;
+use crate::places::province;
 use crate::requirements::{AlResults, Grade};
 use crate::streams::Stream;
 
@@ -32,11 +34,98 @@ pub enum Entry {
     Unencoded { summary: String },
 }
 
+/// How a programme is taught, as its source states it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum StudyMode {
+    FullTime,
+    PartTime,
+    Distance,
+    Blended,
+}
+
+impl StudyMode {
+    pub const ALL: [StudyMode; 4] = [
+        StudyMode::FullTime,
+        StudyMode::PartTime,
+        StudyMode::Distance,
+        StudyMode::Blended,
+    ];
+
+    pub fn id(self) -> &'static str {
+        match self {
+            StudyMode::FullTime => "full_time",
+            StudyMode::PartTime => "part_time",
+            StudyMode::Distance => "distance",
+            StudyMode::Blended => "blended",
+        }
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            StudyMode::FullTime => "Full time",
+            StudyMode::PartTime => "Part time",
+            StudyMode::Distance => "Distance",
+            StudyMode::Blended => "Blended",
+        }
+    }
+
+    pub fn from_id(id: &str) -> Option<StudyMode> {
+        StudyMode::ALL.into_iter().find(|m| m.id() == id)
+    }
+}
+
+/// How far from home the student will go to study.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Reach {
+    /// Only in the home district.
+    District,
+    /// Anywhere in the home province.
+    Province,
+    /// Anywhere in Sri Lanka, moving if needed.
+    Anywhere,
+}
+
+impl Reach {
+    pub const ALL: [Reach; 3] = [Reach::District, Reach::Province, Reach::Anywhere];
+
+    pub fn id(self) -> &'static str {
+        match self {
+            Reach::District => "district",
+            Reach::Province => "province",
+            Reach::Anywhere => "anywhere",
+        }
+    }
+
+    pub fn from_id(id: &str) -> Option<Reach> {
+        Reach::ALL.into_iter().find(|r| r.id() == id)
+    }
+}
+
+/// Lowest O/L grades a source states for direct entry; `None` = no stated
+/// condition this data can check.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct OlRule {
+    pub maths: Option<Grade>,
+    pub english: Option<Grade>,
+}
+
+/// The student's O/L grades, each optional. `Grade::F` stands for W.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct OlResults {
+    pub maths: Option<Grade>,
+    pub english: Option<Grade>,
+}
+
 /// What the student told us. Missing parts make results unknown, never fail.
+/// Empty `modes` or no `reach` means no preference, so that check is skipped.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Student<'a> {
     pub stream: Option<Stream>,
     pub results: Option<&'a AlResults>,
+    pub ol: OlResults,
+    pub modes: &'a [StudyMode],
+    pub home: Option<District>,
+    pub reach: Option<Reach>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -44,6 +133,10 @@ pub enum UnknownWhy {
     RuleNotEncoded,
     StreamNotGiven,
     SubjectsNotGiven,
+    OlNotGiven,
+    HomeNotGiven,
+    ModeNotStated,
+    PlaceNotStated,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -151,12 +244,76 @@ fn slots_filled(results: &AlResults, slots: &[Vec<String>]) -> bool {
     fill(slots, &passed, &mut used)
 }
 
+/// Checks a stated O/L condition. `None` when the programme states none.
+pub fn check_ol(rule: &OlRule, student: &Student) -> Option<StepStatus> {
+    let one = |min: Option<Grade>, have: Option<Grade>| {
+        min.map(|min| match have {
+            None => StepStatus::Unknown(UnknownWhy::OlNotGiven),
+            Some(g) if g.at_least(min) => StepStatus::Pass,
+            Some(_) => StepStatus::Fail,
+        })
+    };
+    [
+        one(rule.maths, student.ol.maths),
+        one(rule.english, student.ol.english),
+    ]
+    .into_iter()
+    .flatten()
+    .reduce(StepStatus::and)
+}
+
+/// Checks the student's accepted study modes. `None` when they gave none.
+pub fn check_mode(modes: &[StudyMode], student: &Student) -> Option<StepStatus> {
+    if student.modes.is_empty() {
+        return None;
+    }
+    Some(if modes.is_empty() {
+        StepStatus::Unknown(UnknownWhy::ModeNotStated)
+    } else if modes.iter().any(|m| student.modes.contains(m)) {
+        StepStatus::Pass
+    } else {
+        StepStatus::Fail
+    })
+}
+
+/// Checks where the programme is taught against how far the student will
+/// go. `None` when they gave no range.
+pub fn check_place(p: &Programme, student: &Student) -> Option<StepStatus> {
+    let reach = student.reach?;
+    let distance_only = !p.modes.is_empty() && p.modes.iter().all(|m| *m == StudyMode::Distance);
+    if reach == Reach::Anywhere || distance_only {
+        return Some(StepStatus::Pass);
+    }
+    let Some(home) = student.home else {
+        return Some(StepStatus::Unknown(UnknownWhy::HomeNotGiven));
+    };
+    if p.districts.is_empty() {
+        return Some(StepStatus::Unknown(UnknownWhy::PlaceNotStated));
+    }
+    let near = |d: &District| match reach {
+        Reach::District => *d == home,
+        Reach::Province => province(*d) == province(home),
+        Reach::Anywhere => true,
+    };
+    Some(if p.districts.iter().any(near) {
+        StepStatus::Pass
+    } else {
+        StepStatus::Fail
+    })
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Programme {
     pub id: String,
     /// Goal areas this programme leads to, such as `"it"`.
     pub areas: Vec<String>,
     pub entry: Entry,
+    /// O/L condition for direct entry, where the source states one.
+    pub ol: OlRule,
+    /// Study modes the source states; empty = not stated.
+    pub modes: Vec<StudyMode>,
+    /// Districts where the source says it is taught; empty = not stated.
+    pub districts: Vec<District>,
 }
 
 /// A source states that completing `from` gives entry to `to`.
@@ -174,12 +331,85 @@ pub enum Via {
     Progression(usize),
 }
 
+/// Each check on one step. `None` = not applied to this step.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Checks {
+    /// A/L entry rule, or the stated progression (always met).
+    pub entry: StepStatus,
+    pub ol: Option<StepStatus>,
+    pub mode: Option<StepStatus>,
+    pub place: Option<StepStatus>,
+}
+
+impl Checks {
+    /// Every applied check must hold.
+    pub fn status(&self) -> StepStatus {
+        [self.ol, self.mode, self.place]
+            .into_iter()
+            .flatten()
+            .fold(self.entry, StepStatus::and)
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Step {
     /// Index into the programmes.
     pub programme: usize,
     pub via: Via,
+    /// All checks together; see `checks` for each one.
     pub status: StepStatus,
+    pub checks: Checks,
+}
+
+/// A profile field whose absence leaves routes unknown.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Missing {
+    Stream,
+    Subjects,
+    Ol,
+    Home,
+}
+
+/// For each missing field, how many unknown routes it could settle, most
+/// first. Failing routes are not counted: more answers cannot open them.
+pub fn missing_inputs(routes: &[Route]) -> Vec<(Missing, usize)> {
+    let all = [
+        Missing::Stream,
+        Missing::Subjects,
+        Missing::Ol,
+        Missing::Home,
+    ];
+    let why = |m: Missing| match m {
+        Missing::Stream => UnknownWhy::StreamNotGiven,
+        Missing::Subjects => UnknownWhy::SubjectsNotGiven,
+        Missing::Ol => UnknownWhy::OlNotGiven,
+        Missing::Home => UnknownWhy::HomeNotGiven,
+    };
+    let unknown = |c: Option<StepStatus>, w: UnknownWhy| c == Some(StepStatus::Unknown(w));
+    let mut out: Vec<(Missing, usize)> = all
+        .into_iter()
+        .map(|m| {
+            let w = why(m);
+            let n = routes
+                .iter()
+                .filter(|r| matches!(r.status(), StepStatus::Unknown(_)))
+                .filter(|r| {
+                    r.steps.iter().any(|s| {
+                        let c = s.checks;
+                        unknown(Some(c.entry), w)
+                            || unknown(c.ol, w)
+                            || unknown(c.mode, w)
+                            || unknown(c.place, w)
+                    })
+                })
+                .count();
+            (m, n)
+        })
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    // Stable sort keeps the field order for equal counts.
+    out.sort_by_key(|a| std::cmp::Reverse(a.1));
+    out
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -215,13 +445,27 @@ pub fn find_routes(
         .collect();
     let mut routes = Vec::new();
     for (start, p) in programmes.iter().enumerate() {
+        let checks = Checks {
+            entry: check_entry(&p.entry, student),
+            ol: check_ol(&p.ol, student),
+            mode: check_mode(&p.modes, student),
+            place: check_place(p, student),
+        };
         let first = Step {
             programme: start,
             via: Via::Direct,
-            status: check_entry(&p.entry, student),
+            status: checks.status(),
+            checks,
         };
         let mut path = vec![first];
-        extend(programmes, &edges, goal_area, &mut path, &mut routes);
+        extend(
+            programmes,
+            &edges,
+            student,
+            goal_area,
+            &mut path,
+            &mut routes,
+        );
     }
     routes.sort_by(|a, b| {
         (a.status().rank(), a.steps.len())
@@ -242,6 +486,7 @@ pub fn find_routes(
 fn extend(
     programmes: &[Programme],
     edges: &[(usize, usize, usize)],
+    student: &Student,
     goal_area: &str,
     path: &mut Vec<Step>,
     routes: &mut Vec<Route>,
@@ -266,13 +511,22 @@ fn extend(
         if from != last.programme || path.iter().any(|s| s.programme == to) {
             continue;
         }
+        // The source states completing the previous step gives entry.
+        // Its O/L condition is for direct entry, so it is not applied here.
+        let next = &programmes[to];
+        let checks = Checks {
+            entry: StepStatus::Pass,
+            ol: None,
+            mode: check_mode(&next.modes, student),
+            place: check_place(next, student),
+        };
         path.push(Step {
             programme: to,
             via: Via::Progression(k),
-            // The source states completing the previous step gives entry.
-            status: StepStatus::Pass,
+            status: checks.status(),
+            checks,
         });
-        extend(programmes, edges, goal_area, path, routes);
+        extend(programmes, edges, student, goal_area, path, routes);
         path.pop();
     }
 }
@@ -302,7 +556,11 @@ mod tests {
     }
 
     fn student(stream: Option<Stream>, results: Option<&AlResults>) -> Student<'_> {
-        Student { stream, results }
+        Student {
+            stream,
+            results,
+            ..Student::default()
+        }
     }
 
     #[test]
@@ -461,6 +719,9 @@ mod tests {
             id: id.into(),
             areas: areas.iter().map(|a| a.to_string()).collect(),
             entry,
+            ol: OlRule::default(),
+            modes: Vec::new(),
+            districts: Vec::new(),
         }
     }
 
@@ -591,5 +852,191 @@ mod tests {
             StepStatus::Unknown(UnknownWhy::RuleNotEncoded)
         );
         assert_eq!(routes[3].status(), StepStatus::Fail);
+    }
+
+    fn ol(maths: Option<Grade>, english: Option<Grade>) -> OlResults {
+        OlResults { maths, english }
+    }
+
+    #[test]
+    fn r11_ol_conditions_pass_fail_or_unknown() {
+        let ordinary = OlRule {
+            maths: Some(S),
+            english: Some(S),
+        };
+        let with = |o: OlResults| Student {
+            ol: o,
+            ..Student::default()
+        };
+        let check = |rule: &OlRule, o| check_ol(rule, &with(o));
+        assert_eq!(
+            check(&ordinary, ol(Some(C), Some(S))),
+            Some(StepStatus::Pass)
+        );
+        // W is stored as F.
+        assert_eq!(
+            check(&ordinary, ol(Some(C), Some(F))),
+            Some(StepStatus::Fail)
+        );
+        assert_eq!(
+            check(&ordinary, ol(Some(C), None)),
+            Some(StepStatus::Unknown(UnknownWhy::OlNotGiven))
+        );
+        // A known fail wins over a missing grade.
+        assert_eq!(check(&ordinary, ol(Some(F), None)), Some(StepStatus::Fail));
+        let credit = OlRule {
+            maths: Some(C),
+            english: None,
+        };
+        assert_eq!(check(&credit, ol(Some(S), None)), Some(StepStatus::Fail));
+        assert_eq!(check(&credit, ol(Some(B), None)), Some(StepStatus::Pass));
+        // No stated condition: the check is not applied.
+        assert_eq!(check(&OlRule::default(), ol(None, None)), None);
+    }
+
+    #[test]
+    fn r12_study_mode_only_when_the_student_chose() {
+        use StudyMode::*;
+        let picks = |modes: &'static [StudyMode]| Student {
+            modes,
+            ..Student::default()
+        };
+        assert_eq!(check_mode(&[FullTime], &picks(&[])), None);
+        assert_eq!(
+            check_mode(&[FullTime], &picks(&[Distance])),
+            Some(StepStatus::Fail)
+        );
+        assert_eq!(
+            check_mode(&[FullTime], &picks(&[FullTime, Distance])),
+            Some(StepStatus::Pass)
+        );
+        assert_eq!(
+            check_mode(&[], &picks(&[Distance])),
+            Some(StepStatus::Unknown(UnknownWhy::ModeNotStated))
+        );
+    }
+
+    #[test]
+    fn r13_place_by_district_province_or_anywhere() {
+        use District::*;
+        let mut p = prog("hnd", &["it"], any_three());
+        p.districts = vec![Colombo, Galle];
+        p.modes = vec![StudyMode::FullTime];
+        let at = |home, reach| Student {
+            home,
+            reach,
+            ..Student::default()
+        };
+        assert_eq!(check_place(&p, &at(Some(Colombo), None)), None);
+        assert_eq!(
+            check_place(&p, &at(Some(Colombo), Some(Reach::District))),
+            Some(StepStatus::Pass)
+        );
+        assert_eq!(
+            check_place(&p, &at(Some(Kalutara), Some(Reach::District))),
+            Some(StepStatus::Fail)
+        );
+        // Kalutara and Colombo are both in the Western Province.
+        assert_eq!(
+            check_place(&p, &at(Some(Kalutara), Some(Reach::Province))),
+            Some(StepStatus::Pass)
+        );
+        assert_eq!(
+            check_place(&p, &at(Some(Jaffna), Some(Reach::Province))),
+            Some(StepStatus::Fail)
+        );
+        assert_eq!(
+            check_place(&p, &at(None, Some(Reach::District))),
+            Some(StepStatus::Unknown(UnknownWhy::HomeNotGiven))
+        );
+        let mut unstated = p.clone();
+        unstated.districts.clear();
+        assert_eq!(
+            check_place(&unstated, &at(Some(Jaffna), Some(Reach::District))),
+            Some(StepStatus::Unknown(UnknownWhy::PlaceNotStated))
+        );
+        // Anyone who will move can reach any campus.
+        assert_eq!(
+            check_place(&unstated, &at(Some(Jaffna), Some(Reach::Anywhere))),
+            Some(StepStatus::Pass)
+        );
+        // Distance study needs no campus nearby.
+        let mut distance = unstated.clone();
+        distance.modes = vec![StudyMode::Distance];
+        assert_eq!(
+            check_place(&distance, &at(Some(Jaffna), Some(Reach::District))),
+            Some(StepStatus::Pass)
+        );
+    }
+
+    #[test]
+    fn r14_each_check_is_kept_and_the_worst_decides() {
+        let mut hnd = prog("hnd", &["it"], any_three());
+        hnd.ol = OlRule {
+            maths: Some(S),
+            english: Some(S),
+        };
+        hnd.modes = vec![StudyMode::FullTime];
+        let mut bit = prog("bit", &["it"], nvq());
+        bit.ol = OlRule {
+            maths: Some(C),
+            english: None,
+        };
+        bit.modes = vec![StudyMode::Distance];
+        let ps = vec![hnd, bit];
+        let links = vec![link("hnd", "bit")];
+        let r = al([("history", S), ("geography", S), ("sinhala", S)]);
+        let mut s = student(None, Some(&r));
+        s.ol = ol(Some(S), Some(F));
+        let routes = find_routes(&ps, &links, &s, "it");
+        let direct = routes.iter().find(|x| ids(&ps, x) == ["hnd"]).expect("hnd");
+        let step = direct.steps[0];
+        assert_eq!(step.checks.entry, StepStatus::Pass);
+        assert_eq!(step.checks.ol, Some(StepStatus::Fail));
+        assert_eq!(step.checks.mode, None);
+        assert_eq!(step.status, StepStatus::Fail);
+        // A stated progression is the way in, so the next step's own O/L
+        // condition for direct entry is not applied; modes still are.
+        s.ol = ol(Some(S), Some(S));
+        let modes = [StudyMode::FullTime];
+        s.modes = &modes;
+        let routes = find_routes(&ps, &links, &s, "it");
+        let chain = routes
+            .iter()
+            .find(|x| ids(&ps, x) == ["hnd", "bit"])
+            .expect("chain");
+        assert_eq!(chain.steps[0].status, StepStatus::Pass);
+        assert_eq!(chain.steps[1].checks.ol, None);
+        assert_eq!(chain.steps[1].checks.mode, Some(StepStatus::Fail));
+        assert_eq!(chain.status(), StepStatus::Fail);
+    }
+
+    #[test]
+    fn r15_missing_inputs_count_the_unknown_routes_they_settle() {
+        let mut a = prog("a", &["it"], any_three());
+        a.ol = OlRule {
+            maths: Some(S),
+            english: None,
+        };
+        let mut b = prog("b", &["it"], any_three());
+        b.ol = OlRule {
+            maths: Some(S),
+            english: None,
+        };
+        let commerce = Entry::Al(vec![route(&[Stream::Commerce], &[], [S, S, S])]);
+        let c = prog("c", &["it"], commerce);
+        let ps = vec![a, b, c];
+        // Stream given (arts), subjects and O/L not given.
+        let s = student(Some(Stream::Arts), None);
+        let routes = find_routes(&ps, &[], &s, "it");
+        // a and b need subjects and O/L; c fails on stream whatever comes.
+        assert_eq!(
+            missing_inputs(&routes),
+            [(Missing::Subjects, 2), (Missing::Ol, 2)]
+        );
+        let r = al([("history", S), ("geography", S), ("sinhala", S)]);
+        let s = student(Some(Stream::Arts), Some(&r));
+        let routes = find_routes(&ps, &[], &s, "it");
+        assert_eq!(missing_inputs(&routes), [(Missing::Ol, 2)]);
     }
 }

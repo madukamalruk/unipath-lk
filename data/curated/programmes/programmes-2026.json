@@ -59,10 +59,32 @@
       "award": "Higher National Diploma",
       "duration": "2½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "it"
       ],
+      "districts": [
+        "Colombo",
+        "Gampaha",
+        "Kandy",
+        "Galle",
+        "Hambantota",
+        "Jaffna",
+        "Mannar",
+        "Vavuniya",
+        "Trincomalee",
+        "Batticaloa",
+        "Ampara",
+        "Kurunegala",
+        "Anuradhapura",
+        "Badulla",
+        "Kegalle",
+        "Ratnapura"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [],
@@ -75,8 +97,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in any stream.",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
         "Full-time SLIATE programmes are free of charge (guideline page 7)."
@@ -94,10 +119,31 @@
       "award": "Higher National Diploma",
       "duration": "2½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "english"
       ],
+      "districts": [
+        "Colombo",
+        "Kandy",
+        "Galle",
+        "Hambantota",
+        "Jaffna",
+        "Mannar",
+        "Vavuniya",
+        "Trincomalee",
+        "Batticaloa",
+        "Ampara",
+        "Kurunegala",
+        "Anuradhapura",
+        "Badulla",
+        "Kegalle",
+        "Ratnapura"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [],
@@ -110,10 +156,12 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in any stream; General English is not one of the three subjects.",
+      "ol": {
+        "maths": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
-        "O/L: a credit pass for English and an ordinary pass for Mathematics, or an ordinary pass for Appreciation of English Literary Text and Mathematics (not checked here).",
+        "O/L: a credit pass for English and an ordinary pass for Mathematics, or an ordinary pass for Appreciation of English Literary Text and Mathematics (Mathematics is checked; the English part is not).",
         "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
         "Full-time SLIATE programmes are free of charge (guideline page 7)."
       ],
@@ -130,10 +178,23 @@
       "award": "Higher National Diploma",
       "duration": "3 years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "business"
       ],
+      "districts": [
+        "Colombo",
+        "Kandy",
+        "Galle",
+        "Jaffna",
+        "Ampara",
+        "Kurunegala",
+        "Badulla"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [],
@@ -146,8 +207,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in any stream. A DTET National Certificate for Accounting Technicians or in Business Studies is another route.",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
         "Full-time SLIATE programmes are free of charge (guideline page 7).",
@@ -166,10 +230,17 @@
       "award": "Higher National Diploma",
       "duration": "2½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "business"
       ],
+      "districts": [
+        "Kegalle"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [],
@@ -182,8 +253,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in any stream.",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
         "Full-time SLIATE programmes are free of charge (guideline page 7)."
@@ -201,10 +275,22 @@
       "award": "Higher National Diploma",
       "duration": "3 years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "hospitality"
       ],
+      "districts": [
+        "Colombo",
+        "Kandy",
+        "Galle",
+        "Ampara",
+        "Kurunegala",
+        "Badulla"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [],
@@ -217,8 +303,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in any stream.",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
         "Full-time SLIATE programmes are free of charge (guideline page 7).",
@@ -237,10 +326,19 @@
       "award": "Higher National Diploma",
       "duration": "3 years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "agriculture"
       ],
+      "districts": [
+        "Gampaha",
+        "Galle",
+        "Ampara"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [
@@ -287,8 +385,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Bio Science stream (Biology and Chemistry with Physics or Agriculture), or in the Bio-System Technology stream (Bio-System Technology, Science for Technology and Agriculture).",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "Selection by A/L Z-score (guideline page 15).",
         "Full-time SLIATE programmes are free of charge (guideline page 7).",
@@ -307,10 +408,17 @@
       "award": "Higher National Diploma",
       "duration": "2½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "food"
       ],
+      "districts": [
+        "Gampaha"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [
@@ -326,8 +434,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Bio Science or Physical Science stream.",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "Selection by A/L Z-score (guideline page 15).",
         "Full-time SLIATE programmes are free of charge (guideline page 7)."
@@ -345,11 +456,20 @@
       "award": "Higher National Diploma",
       "duration": "3½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "engineering",
         "construction"
       ],
+      "districts": [
+        "Colombo",
+        "Galle",
+        "Jaffna"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [
@@ -374,8 +494,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Physical Science stream (Chemistry, Physics and Combined Mathematics).",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "Selection by A/L Z-score (guideline page 15).",
         "Full-time SLIATE programmes are free of charge (guideline page 7).",
@@ -394,10 +517,19 @@
       "award": "Higher National Diploma",
       "duration": "3½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "engineering"
       ],
+      "districts": [
+        "Colombo",
+        "Galle",
+        "Jaffna"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [
@@ -422,8 +554,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Physical Science stream (Chemistry, Physics and Combined Mathematics).",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "Selection by A/L Z-score (guideline page 15).",
         "Full-time SLIATE programmes are free of charge (guideline page 7).",
@@ -442,10 +577,18 @@
       "award": "Higher National Diploma",
       "duration": "3½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "engineering"
       ],
+      "districts": [
+        "Colombo",
+        "Galle"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [
@@ -470,8 +613,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Physical Science stream (Chemistry, Physics and Combined Mathematics).",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "Selection by A/L Z-score (guideline page 15).",
         "Full-time SLIATE programmes are free of charge (guideline page 7).",
@@ -490,10 +636,18 @@
       "award": "Higher National Diploma",
       "duration": "2½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "construction"
       ],
+      "districts": [
+        "Colombo",
+        "Galle"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [
@@ -518,8 +672,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Physical Science stream (Chemistry, Physics and Combined Mathematics).",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "Selection by A/L Z-score (guideline page 15).",
         "Full-time SLIATE programmes are free of charge (guideline page 7)."
@@ -537,11 +694,18 @@
       "award": "Higher National Diploma",
       "duration": "3½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "engineering",
         "construction"
       ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [
@@ -566,8 +730,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Physical Science stream (Chemistry, Physics and Combined Mathematics).",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "Selection by A/L Z-score (guideline page 15).",
         "Full-time SLIATE programmes are free of charge (guideline page 7).",
@@ -586,10 +753,19 @@
       "award": "Higher National Diploma",
       "duration": "2½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "business"
       ],
+      "districts": [
+        "Colombo",
+        "Kandy",
+        "Galle"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [
@@ -604,8 +780,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Commerce stream.",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
         "Full-time SLIATE programmes are free of charge (guideline page 7)."
@@ -623,11 +802,19 @@
       "award": "Higher National Diploma",
       "duration": "2½ years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "business",
         "accounting"
       ],
+      "districts": [
+        "Colombo",
+        "Kandy"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [
@@ -642,8 +829,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in one sitting in the Commerce stream.",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
         "Full-time SLIATE programmes are free of charge (guideline page 7)."
@@ -661,10 +851,31 @@
       "award": "Higher National Diploma",
       "duration": "4 years",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "Academic year 2026",
       "areas": [
         "accounting"
       ],
+      "districts": [
+        "Colombo",
+        "Gampaha",
+        "Kandy",
+        "Galle",
+        "Hambantota",
+        "Jaffna",
+        "Vavuniya",
+        "Trincomalee",
+        "Batticaloa",
+        "Ampara",
+        "Kurunegala",
+        "Anuradhapura",
+        "Badulla",
+        "Kegalle",
+        "Ratnapura"
+      ],
+      "districts_page": 4,
       "entry": [
         {
           "streams": [
@@ -683,8 +894,11 @@
         }
       ],
       "entry_text": "Passed the G.C.E. (A/L) examination in the Commerce stream in one sitting with Accounting as one of the subjects.",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Ordinary pass for English and Mathematics at the G.C.E. (O/L) examination (not checked here).",
         "General English does not count as one of the three A/L subjects.",
         "Years one and two run on weekdays, years three and four at weekends (guideline page 18).",
         "If an ATI gets more applicants than seats, selection uses a marking scheme (guideline pages 9 to 14).",
@@ -704,6 +918,9 @@
       "award": "Bachelor's degree (external)",
       "duration": "Not stated on the admission page",
       "mode": "External (self-study with UCSC examinations)",
+      "modes": [
+        "distance"
+      ],
       "intake": "Requirements stated as effective for academic year 2025",
       "areas": [
         "it"
@@ -720,8 +937,12 @@
         }
       ],
       "entry_text": "Three passes in the local G.C.E. (A/L) examination (new syllabus) in one sitting; or all theory components of the UCSC Foundation in Information Technology (FIT); or a TVEC-verified NVQ Level 5 or above in IT.",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
       "also": [
-        "Also needs at least six O/L passes with three credits, including Mathematics and English (not checked here)."
+        "Also needs at least six O/L passes with three credits, including Mathematics and English (only the Mathematics and English passes are checked here)."
       ],
       "source_id": "ucsc-bit-admission",
       "source_url": "https://www.bit.lk/registration/admission-requirements/",
@@ -735,6 +956,9 @@
       "award": "Pre-degree certificate",
       "duration": "Not stated on the FIT page",
       "mode": "External",
+      "modes": [
+        "distance"
+      ],
       "intake": "Not stated on the FIT page",
       "areas": [
         "it"
@@ -756,6 +980,9 @@
       "award": "Bachelor's degree (external)",
       "duration": "3 years",
       "mode": "External",
+      "modes": [
+        "distance"
+      ],
       "intake": "Not stated",
       "areas": [
         "it"
@@ -772,8 +999,10 @@
         }
       ],
       "entry_text": "At least three simple (S) passes in A/L main subjects in one sitting (sittings after 2000), any stream; NVQ Level 4 or 5 and international-syllabus routes need an aptitude test.",
+      "ol": {
+        "maths": "C"
+      },
       "also": [
-        "Also needs a credit (C) pass or above for O/L Mathematics (not checked here).",
         "The page states a diploma after the first year and a higher diploma after the second year."
       ],
       "source_id": "uom-bit",
@@ -788,12 +1017,18 @@
       "award": "Advanced Certificate (SLQF Level 2)",
       "duration": "1 year (science-stream A/L) or 2 years",
       "mode": "Open and distance learning",
+      "modes": [
+        "distance"
+      ],
       "intake": "Next intake 17 December 2026 (page)",
       "areas": [
         "science"
       ],
       "entry_unencoded": "Entry is by O/L results (six passes including Mathematics and Science), which this checker does not ask for.",
       "entry_text": "At least six passes at the G.C.E. (O/L) examination including Mathematics and Science, or an equivalent qualification acceptable to the Senate; over 16 years of age.",
+      "ol": {
+        "maths": "S"
+      },
       "also": [
         "Science-stream A/L students who pass the exemption tests can finish in one year."
       ],
@@ -809,6 +1044,9 @@
       "award": "Bachelor's degree",
       "duration": "Minimum 3 years",
       "mode": "Open and distance learning",
+      "modes": [
+        "distance"
+      ],
       "intake": "Page shows the 2025/2026 intake (closed)",
       "areas": [
         "science"
@@ -865,6 +1103,9 @@
       "award": "Bachelor's degree (Honours)",
       "duration": "Minimum 4 years",
       "mode": "Open and distance learning",
+      "modes": [
+        "distance"
+      ],
       "intake": "Applications closed 22 November 2026 (page)",
       "areas": [
         "it"
@@ -896,6 +1137,9 @@
       "award": "Bachelor's degree (Honours)",
       "duration": "Minimum 5 years",
       "mode": "Open and distance learning",
+      "modes": [
+        "distance"
+      ],
       "intake": "Not stated",
       "areas": [
         "engineering",
@@ -936,6 +1180,9 @@
       "award": "Bachelor's degree (Honours)",
       "duration": "Minimum 4 years with A/L entry",
       "mode": "Open and distance learning",
+      "modes": [
+        "distance"
+      ],
       "intake": "Not stated",
       "areas": [
         "business"
@@ -965,6 +1212,9 @@
       "award": "Bachelor's degree",
       "duration": "Minimum 4 years",
       "mode": "Open and distance learning",
+      "modes": [
+        "distance"
+      ],
       "intake": "Applications 20 November to 21 December 2026 (page)",
       "areas": [
         "law"
@@ -1074,6 +1324,9 @@
       "award": "Bachelor's degree (Honours)",
       "duration": "Not stated in the entry table",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "2026 intake",
       "areas": [
         "it"
@@ -1120,6 +1373,9 @@
       "award": "Bachelor's degree (Honours)",
       "duration": "Not stated in the entry table",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "2026 intake",
       "areas": [
         "it"
@@ -1166,6 +1422,9 @@
       "award": "Bachelor's degree (Honours)",
       "duration": "Not stated in the entry table",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "2026 intake",
       "areas": [
         "engineering"
@@ -1211,6 +1470,9 @@
       "award": "Bachelor's degree (Honours)",
       "duration": "Not stated in the entry table",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "2026 intake",
       "areas": [
         "business"
@@ -1270,6 +1532,9 @@
       "award": "Bachelor's degree (Honours)",
       "duration": "Not stated in the entry table",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "2026 intake",
       "areas": [
         "construction"
@@ -1309,10 +1574,14 @@
         }
       ],
       "entry_text": "Minimum three S passes: one of Combined or Higher Mathematics, and two of Accounting, Economics, Business Studies, Business Statistics, Physics, Chemistry or ICT.",
+      "ol": {
+        "maths": "C",
+        "english": "C"
+      },
       "also": [
         "A/L results must be from one and the same sitting, on one certificate.",
         "Also needs a pass in the SLIIT aptitude test (not checked here).",
-        "Also needs C passes for O/L Mathematics and English and an S pass for O/L Science (not checked here)."
+        "Also needs an S pass for O/L Science (not checked here)."
       ],
       "source_id": "sliit-entry-2026",
       "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
@@ -1327,6 +1596,9 @@
       "award": "Bachelor's degree (Honours)",
       "duration": "Not stated in the entry table",
       "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
       "intake": "2026 intake",
       "areas": [
         "law"
@@ -1343,9 +1615,12 @@
         }
       ],
       "entry_text": "Minimum two C passes and one S pass in any stream.",
+      "ol": {
+        "english": "C"
+      },
       "also": [
         "A/L results must be from one and the same sitting, on one certificate.",
-        "Also needs C passes for O/L English and Sinhala or Tamil, and an interview by the School of Law (not checked here)."
+        "Also needs a C pass for O/L Sinhala or Tamil, and an interview by the School of Law (not checked here)."
       ],
       "source_id": "sliit-entry-2026",
       "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",

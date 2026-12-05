@@ -8,8 +8,9 @@
 use std::collections::HashSet;
 
 use serde::Deserialize;
+use unipath_core::eligibility::District;
 use unipath_core::requirements::Grade;
-use unipath_core::routes::{AlRoute, Entry, Programme, Progression};
+use unipath_core::routes::{AlRoute, Entry, OlRule, Programme, Progression, StudyMode};
 use unipath_core::streams::Stream;
 
 pub const PROVIDER_KINDS: [&str; 5] = ["sliate", "vocational", "ousl", "external", "private"];
@@ -49,6 +50,18 @@ struct RawProgramme {
     entry_text: String,
     #[serde(default)]
     also: Vec<String>,
+    /// O/L condition for direct entry, only where the source states it.
+    #[serde(default)]
+    ol: Option<RawOl>,
+    /// Study modes the source states; empty = not stated.
+    #[serde(default)]
+    modes: Vec<String>,
+    /// Districts where the source says it is taught; empty = not stated.
+    #[serde(default)]
+    districts: Vec<String>,
+    /// Page of the source listing the districts.
+    #[serde(default)]
+    districts_page: Option<u16>,
     #[serde(default)]
     source_id: String,
     #[serde(default)]
@@ -57,6 +70,15 @@ struct RawProgramme {
     source_page: Option<u16>,
     #[serde(default)]
     checked_on: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawOl {
+    #[serde(default)]
+    maths: Option<String>,
+    #[serde(default)]
+    english: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -100,6 +122,7 @@ pub struct ProgrammeInfo {
     pub intake: String,
     pub entry_text: String,
     pub also: Vec<String>,
+    pub districts_page: Option<u16>,
     pub source_id: String,
     pub source_url: String,
     pub source_page: Option<u16>,
@@ -249,10 +272,47 @@ pub fn parse(json: &str) -> Result<ProgrammeCatalog, Vec<String>> {
                 continue;
             }
         };
+        let ol_grade = |g: &Option<String>, problems: &mut Vec<String>| {
+            g.as_ref()
+                .and_then(|letter| match Grade::from_letter(letter) {
+                    Some(g) if g != Grade::F => Some(g),
+                    _ => {
+                        problems.push(format!("{at}: unknown O/L grade {letter:?}"));
+                        None
+                    }
+                })
+        };
+        let ol = match &p.ol {
+            None => OlRule::default(),
+            Some(raw) => OlRule {
+                maths: ol_grade(&raw.maths, &mut problems),
+                english: ol_grade(&raw.english, &mut problems),
+            },
+        };
+        let mut modes = Vec::new();
+        for m in &p.modes {
+            match StudyMode::from_id(m) {
+                Some(m) => modes.push(m),
+                None => problems.push(format!("{at}: unknown study mode {m:?}")),
+            }
+        }
+        let mut districts = Vec::new();
+        for d in &p.districts {
+            match d.parse::<District>() {
+                Ok(d) => districts.push(d),
+                Err(_) => problems.push(format!("{at}: unknown district {d:?}")),
+            }
+        }
+        if !p.districts.is_empty() && p.districts_page.is_none() {
+            problems.push(format!("{at}: districts need districts_page"));
+        }
         programmes.push(Programme {
             id: p.id.clone(),
             areas: p.areas.clone(),
             entry,
+            ol,
+            modes,
+            districts,
         });
         info.push(ProgrammeInfo {
             id: p.id.clone(),
@@ -265,6 +325,7 @@ pub fn parse(json: &str) -> Result<ProgrammeCatalog, Vec<String>> {
             intake: p.intake.clone(),
             entry_text: p.entry_text.clone(),
             also: p.also.clone(),
+            districts_page: p.districts_page,
             source_id: p.source_id.clone(),
             source_url: p.source_url.clone(),
             source_page: p.source_page,
@@ -309,6 +370,11 @@ pub fn parse(json: &str) -> Result<ProgrammeCatalog, Vec<String>> {
             source_page: l.source_page,
             checked_on: l.checked_on.clone(),
         });
+    }
+    for a in &file.areas {
+        if !file.programmes.iter().any(|p| p.areas.contains(&a.id)) {
+            problems.push(format!("area {:?} has no programme", a.id));
+        }
     }
     if !problems.is_empty() {
         return Err(problems);

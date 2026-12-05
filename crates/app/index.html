@@ -20,6 +20,8 @@
     <link data-trunk rel="css" href="style/app.css" />
     <!-- Security headers for Cloudflare static assets. -->
     <link data-trunk rel="copy-file" href="_headers" />
+    <!-- Keeps Trunk's lock file out of the deployed assets. -->
+    <link data-trunk rel="copy-file" href=".assetsignore" />
     <link
       data-trunk
       rel="rust"

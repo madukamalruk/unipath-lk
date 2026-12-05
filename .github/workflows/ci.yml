@@ -45,7 +45,20 @@ jobs:
             | tar -xz -C "$HOME/.cargo/bin"
           trunk --version
 
-      # Trunk fetches the wasm-bindgen and wasm-opt versions pinned in Trunk.toml.
+      # Binaryen tagged release 134 as `version_134.a`, so Trunk's own download
+      # URL (built from `version_134`) 404s. Install it here, checksum verified.
+      - name: Install wasm-opt (Binaryen 134)
+        run: |
+          base=https://github.com/WebAssembly/binaryen/releases/download/version_134.a
+          file=binaryen-version_134.a-x86_64-linux.tar.gz
+          curl -sSfLO "$base/$file"
+          curl -sSfL "$base/$file.sha256" | sha256sum -c -
+          tar -xzf "$file"
+          cp binaryen-version_134.a/bin/wasm-opt "$HOME/.cargo/bin/"
+          rm -rf "$file" binaryen-version_134.a
+          wasm-opt --version
+
+      # Trunk fetches wasm-bindgen (pinned in Trunk.toml) and uses wasm-opt from PATH.
       - name: Release build
         working-directory: crates/app
         run: trunk build --release

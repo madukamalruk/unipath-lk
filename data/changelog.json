@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-08",
+    "change": "Mapped all 255 official 2025/26 UGC Uni-Codes from the Student Handbook (pages 142-148) across the 260 cut-off rows, and added interactive Retake Decision Aid and Preference Order Helper panels.",
+    "source_url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf"
+  },
+  {
+    "date": "2026-12-08",
     "change": "Expanded alternative routes to 54 sourced programmes and 14 stated progressions (adding NSBM, IIT, ICBT, APIIT, and CINEC), added published 2026 LKR tuition fees from SLIIT's V5 fee schedule and free-tuition tags on full-time SLIATE HNDs, and added provider and fee filters.",
     "source_url": "https://github.com/madukamalruk/unipath-lk/blob/main/data/curated/programmes/programmes-2026.json"
   },

@@ -7,6 +7,7 @@ mod requirements_data;
 mod artwork;
 mod cashflow;
 mod plan;
+mod preferences;
 #[allow(dead_code)]
 #[path = "../../tools/src/programmes_data.rs"]
 mod programmes_data;
@@ -572,62 +573,14 @@ fn Checker(
             </div>
             <div
                 id="panel-preferences"
-                class="panel"
+                class="panel panel--preferences"
                 role="tabpanel"
                 aria-labelledby="tab-preferences"
                 hidden=move || active_tab.get() != Tab::Preferences
             >
-                <PreferencesPreview />
+                <preferences::PreferencesPanel catalog profile=profile.into() />
             </div>
         </main>
-    }
-}
-
-#[component]
-fn PreferencesPreview() -> impl IntoView {
-    let active_tab = expect_context::<RwSignal<Tab>>();
-    let st = expect_context::<share::State>();
-    let count = move || {
-        st.saved
-            .get()
-            .iter()
-            .filter(|item| matches!(item, Saved::Course(_)))
-            .count()
-    };
-    view! {
-        <section class="preview-panel" aria-labelledby="preferences-title">
-            <h2 class="section-title" id="preferences-title">"Preference order helper"</h2>
-            <p class="group__note">
-                "Build a ranked draft of your UGC course choices, inspect aptitude-test deadlines, and check all-island vs district quota warnings before submitting."
-            </p>
-            <div class="leaf preview-card">
-                <div class="art-frame art-frame--compact">
-                    <artwork::EmptyShortlistArt />
-                </div>
-                <div class="preview-card__body">
-                    <span class="badge badge--unknown">
-                        <Icon name="icon-preference" />
-                        "Scheduled in Step 16"
-                    </span>
-                    <p>
-                        {move || format!(
-                            "You currently have {} university course(s) saved in your shortlist. Shortlist your top courses in the Z-score checker now so they are ready to rank.",
-                            count()
-                        )}
-                    </p>
-                    <div class="plan__actions">
-                        <button type="button" class="button" on:click=move |_| routes::focus_tab(Tab::Checker, "stream")>
-                            <Icon name="icon-zscore" />
-                            " Go to Z-score checker"
-                        </button>
-                        <button type="button" class="button button--quiet" on:click=move |_| active_tab.set(Tab::Plan)>
-                            <Icon name="icon-compare" />
-                            " View shortlist"
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
     }
 }
 

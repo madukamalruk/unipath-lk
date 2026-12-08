@@ -13,6 +13,7 @@ use unipath_tools::{
 };
 
 const CHANGELOG: &str = "data/changelog.json";
+const UNICODES: &str = "data/curated/unicodes-2025-2026.json";
 
 const USAGE: &str = "Usage: unipath-tools <command>
 
@@ -175,7 +176,58 @@ fn validate(root: &Path) -> Result<(), Vec<String>> {
         "ok    {CHANGELOG}: {} entries, dated, newest first",
         log.len()
     );
+    let u = validate_unicodes(&read(root, UNICODES)?, &curated)?;
+    println!("ok    {UNICODES}: {u} course Uni-Codes mapped");
     Ok(())
+}
+
+fn validate_unicodes(json: &str, cutoffs: &CuratedCutoffs) -> Result<usize, Vec<String>> {
+    #[derive(serde::Deserialize)]
+    struct Row {
+        course: String,
+        university: String,
+        uni_code: String,
+    }
+    #[derive(serde::Deserialize)]
+    struct File {
+        source_id: String,
+        source_url: String,
+        checked_on: String,
+        courses: Vec<Row>,
+    }
+    let file: File = serde_json::from_str(json).map_err(|e| vec![format!("{UNICODES}: {e}")])?;
+    if file.source_id.trim().is_empty()
+        || !file.source_url.starts_with("https://")
+        || file.checked_on.trim().is_empty()
+    {
+        return Err(vec![format!("{UNICODES}: invalid source metadata")]);
+    }
+    if file.courses.len() != cutoffs.courses.len() {
+        return Err(vec![format!(
+            "{UNICODES}: expected {} rows, got {}",
+            cutoffs.courses.len(),
+            file.courses.len()
+        )]);
+    }
+    for (a, b) in file.courses.iter().zip(&cutoffs.courses) {
+        if a.course != b.course || a.university != b.university {
+            return Err(vec![format!(
+                "{UNICODES}: mismatch on {} / {}",
+                b.course, b.university
+            )]);
+        }
+        let bytes = a.uni_code.as_bytes();
+        let valid_code = bytes.len() == 4
+            && bytes[..3].iter().all(u8::is_ascii_digit)
+            && bytes[3].is_ascii_uppercase();
+        if !valid_code {
+            return Err(vec![format!(
+                "{UNICODES}: bad uni_code {:?} on {}",
+                a.uni_code, a.course
+            )]);
+        }
+    }
+    Ok(file.courses.len())
 }
 
 /// Stylesheets the static pages link to, copied as they are.

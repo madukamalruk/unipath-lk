@@ -5,6 +5,7 @@ pub mod change;
 pub mod eligibility;
 pub mod history;
 pub mod places;
+pub mod preferences;
 pub mod requirements;
 pub mod retake;
 pub mod routes;

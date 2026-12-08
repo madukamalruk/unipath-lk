@@ -380,3 +380,56 @@ details.why--fail summary { color: var(--color-below); }
 .money th:first-child { text-align: left; white-space: normal; }
 .money thead th { color: var(--color-ink-muted); font-weight: var(--weight-bold); border-top: 0; }
 .money__scroll { overflow-x: auto; max-width: 100%; }
+
+/* Step 9: shortlist, change finder, gap view, plan */
+.save { min-height: var(--tap-min); padding: var(--space-1) var(--space-3); font-size: var(--text-sm); }
+.save[aria-pressed="true"] { background: var(--color-surface-sunken); font-weight: var(--weight-bold); }
+.save:disabled { color: var(--color-ink-faint); cursor: not-allowed; }
+.course .save { justify-self: start; margin-top: var(--space-1); }
+.route__side { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.fix {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-2); align-items: start;
+  margin: 0; padding: var(--space-2) var(--space-3);
+  background: var(--color-stamp-bg); color: var(--color-ink);
+  border-left: var(--border-strong) solid var(--color-stamp);
+  border-radius: var(--radius-sm); font-size: var(--text-sm);
+}
+.gap { margin: var(--space-2) 0 var(--space-4); font-size: var(--text-sm); color: var(--color-ink); }
+.gap p { margin: 0; }
+.gap__list { margin: var(--space-2) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.link-button {
+  font: inherit; color: var(--color-link); background: none; border: 0; padding: 0;
+  text-decoration: underline; text-underline-offset: var(--underline-offset); cursor: pointer;
+}
+.gap__list .link-button { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+.plan { margin-top: var(--space-7); display: grid; gap: var(--space-3); min-width: 0; }
+.compare { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--compare-min)), 1fr)); }
+.compare__item { padding: var(--space-4); display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
+.compare__item h3 { font-size: var(--text-base); line-height: var(--leading-tight); margin: 0; overflow-wrap: anywhere; }
+.compare__item p { margin: 0; }
+.compare__item .save { justify-self: start; }
+.compare__kind {
+  font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--color-ink-muted);
+  text-transform: uppercase; letter-spacing: var(--tracking-caps);
+}
+.compare__facts { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-3); margin: 0; font-size: var(--text-sm); }
+.compare__facts dt { color: var(--color-ink-muted); }
+.compare__facts dd { margin: 0; text-align: right; }
+.compare__steps { margin: 0; padding-left: var(--space-5); font-size: var(--text-sm); }
+.plan__heading { font-size: var(--text-base); margin: var(--space-3) 0 0; }
+.plan__steps { margin: 0; padding-left: var(--space-5); max-width: var(--measure); }
+.plan__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.plan__device { padding: var(--space-4); display: grid; gap: var(--space-2); justify-items: start; }
+.plan .hint { font-size: var(--text-sm); color: var(--color-ink-faint); }
+.check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); cursor: pointer; }
+.check input { width: var(--space-5); height: var(--space-5); accent-color: var(--color-action); }
+#share-link { width: 100%; }
+
+/* Printing keeps the plan (shortlist, figures, next steps) and the footer with the data credit. */
+@media print {
+  .shell, .layout-split, .no-print { display: none !important; }
+  .page { padding: 0; }
+  .plan { margin-top: 0; }
+  .leaf, .compare__item { break-inside: avoid; box-shadow: none; }
+  a { color: inherit; }
+}

@@ -4,8 +4,10 @@
 
 use leptos::prelude::*;
 use unipath_core::cashflow::{Cost, CostUnknown, Ledger, Line, Plan, StepCost, WhatIf, ledger};
+use unipath_core::change::{BudgetFix, budget_fix};
 
 use crate::Icon;
+use crate::share::State;
 
 /// Largest rupee figure accepted in one field.
 const MAX_LKR: u32 = 100_000_000;
@@ -78,6 +80,26 @@ fn unknown_text(u: &CostUnknown) -> String {
 }
 
 /// Badge for a shortfall. Colour is never the only signal.
+/// The minimum change to the monthly budget, in words. Never a guess when a
+/// cost is unknown.
+fn budget_fix_text(fix: BudgetFix) -> Option<String> {
+    match fix {
+        BudgetFix::Enough => None,
+        BudgetFix::RaiseTo(n) => Some(format!(
+            "Setting aside Rs {} a month would keep your balance at zero or above.",
+            fmt_lkr(i64::from(n))
+        )),
+        BudgetFix::NotByBudget => Some(
+            "The upfront cost is more than your savings, so no monthly figure fixes this on its own. You need more savings before you start."
+                .to_string(),
+        ),
+        BudgetFix::CostUnknown => Some(
+            "A cost is unknown, so the monthly figure you would need cannot be worked out yet."
+                .to_string(),
+        ),
+    }
+}
+
 fn shortfall_badge(shortfall: u64) -> (&'static str, &'static str, String) {
     if shortfall == 0 {
         (
@@ -187,7 +209,8 @@ pub fn CashFlowPanel() -> impl IntoView {
             "Bus, train or fuel. Its own line.",
         ),
     ];
-    let texts: [RwSignal<String>; 7] = std::array::from_fn(|_| RwSignal::new(String::new()));
+    // Kept with the rest of the page's inputs so a share link can carry them.
+    let texts = expect_context::<State>().cash;
     let errors = move || -> [Option<&'static str>; 7] {
         std::array::from_fn(|i| {
             let t = texts[i].get();
@@ -239,6 +262,7 @@ pub fn CashFlowPanel() -> impl IntoView {
                     placeholder=if i == 6 { "24" } else { "Rs" }
                     aria-invalid=move || errors()[i].is_some().to_string()
                     aria-describedby=described
+                    prop:value=move || texts[i].get()
                     on:input:target=move |ev| texts[i].set(ev.target().value())
                 />
                 <span class="hint" id=hint_id>{hint}</span>
@@ -286,6 +310,7 @@ pub fn CashFlowPanel() -> impl IntoView {
                                 </span>
                             </p>
                             <p class="hint">{unknown_text(&u)}</p>
+                            <p class="hint">{budget_fix_text(BudgetFix::CostUnknown)}</p>
                         }
                         .into_any(),
                         Ok(base) => view! { <Affordability plan=inp.plan base /> }.into_any(),
@@ -312,6 +337,9 @@ fn Affordability(plan: Plan, base: Ledger) -> impl IntoView {
             " "
             <span>{format!("Lowest balance Rs {}", fmt_lkr(base.lowest))}</span>
         </p>
+        {budget_fix_text(budget_fix(&plan, WhatIf::BASE)).map(|t| view! {
+            <p class="fix"><Icon name="i-info" />" "<span>{t}</span></p>
+        })}
         {base.student_figures.then(|| view! {
             <p class="stamp cashflow__stamp">"Your figures"</p>
         })}
@@ -429,6 +457,20 @@ mod tests {
         });
         assert!(t.starts_with("Not entered: course fee per month, travel per month."));
         assert!(t.contains("No total"));
+    }
+
+    #[test]
+    fn budget_fix_text_names_the_monthly_figure() {
+        assert_eq!(budget_fix_text(BudgetFix::Enough), None);
+        assert_eq!(
+            budget_fix_text(BudgetFix::RaiseTo(7_500)).as_deref(),
+            Some("Setting aside Rs 7,500 a month would keep your balance at zero or above.")
+        );
+        assert!(
+            budget_fix_text(BudgetFix::NotByBudget)
+                .is_some_and(|t| t.contains("upfront cost is more than your savings"))
+        );
+        assert!(budget_fix_text(BudgetFix::CostUnknown).is_some_and(|t| t.contains("unknown")));
     }
 
     #[test]

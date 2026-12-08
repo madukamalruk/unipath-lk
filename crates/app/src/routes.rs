@@ -3,6 +3,7 @@
 //! only labels and draws the result. Nothing about the student leaves the page.
 
 use leptos::prelude::*;
+use unipath_core::change::{Change, RouteFix, route_fix};
 use unipath_core::eligibility::District;
 use unipath_core::requirements::{AlResults, Grade};
 use unipath_core::routes::{
@@ -14,6 +15,7 @@ use unipath_core::text::long_date;
 
 use crate::Icon;
 use crate::programmes_data::{self, ProgrammeCatalog};
+use crate::share::{SaveButton, Saved, State};
 
 const PROGRAMMES_JSON: &str = include_str!("../../../data/curated/programmes/programmes-2026.json");
 
@@ -56,6 +58,128 @@ fn unknown_words(why: UnknownWhy) -> &'static str {
         UnknownWhy::HomeNotGiven => "District not entered",
         UnknownWhy::ModeNotStated => "Study mode not stated",
         UnknownWhy::PlaceNotStated => "Place of study not stated",
+    }
+}
+
+/// Runs `f` with the student as the page knows them now. Reads signals, so
+/// it re-runs inside reactive closures.
+pub fn with_student<R>(known: &Known, st: &State, f: impl FnOnce(&Student) -> R) -> R {
+    let (stream, results, home) = known;
+    let chosen = st.modes.get();
+    let s = Student {
+        stream: *stream,
+        results: results.as_ref(),
+        ol: OlResults {
+            maths: ol_grade(&st.ol[0].get()),
+            english: ol_grade(&st.ol[1].get()),
+        },
+        modes: &chosen,
+        home: *home,
+        reach: st.reach.get(),
+    };
+    f(&s)
+}
+
+pub fn route_ids(catalog: &ProgrammeCatalog, route: &Route) -> Vec<String> {
+    route
+        .steps
+        .iter()
+        .map(|s| catalog.info[s.programme].id.clone())
+        .collect()
+}
+
+pub fn route_title(catalog: &ProgrammeCatalog, route: &Route) -> (String, String) {
+    let last = route.steps.last().map(|s| s.programme).unwrap_or(0);
+    let info = &catalog.info[last];
+    let sub = match route.steps.len() {
+        1 => format!("{} · direct entry", info.provider),
+        k => format!("{} · {k} steps", info.provider),
+    };
+    (info.name.clone(), sub)
+}
+
+/// A shortlisted route as it stands for the student now, found by its
+/// programme ids in any area.
+pub fn find_saved(
+    catalog: &ProgrammeCatalog,
+    ids: &[String],
+    s: &Student,
+) -> Option<(Route, RouteFix)> {
+    catalog
+        .areas
+        .iter()
+        .find_map(|(area, _)| {
+            find_routes(&catalog.programmes, &catalog.progressions, s, area)
+                .into_iter()
+                .find(|r| route_ids(catalog, r) == ids)
+        })
+        .map(|r| {
+            let fix = route_fix(&catalog.programmes, &r, s);
+            (r, fix)
+        })
+}
+
+/// Areas with routes whose every check passes now: (area id, name, count).
+pub fn open_by_area(catalog: &ProgrammeCatalog, s: &Student) -> Vec<(String, String, usize)> {
+    catalog
+        .areas
+        .iter()
+        .filter_map(|(id, name)| {
+            let n = find_routes(&catalog.programmes, &catalog.progressions, s, id)
+                .iter()
+                .filter(|r| r.status() == StepStatus::Pass)
+                .count();
+            (n > 0).then(|| (id.clone(), name.clone(), n))
+        })
+        .collect()
+}
+
+pub fn status_badge(status: StepStatus) -> (&'static str, &'static str, &'static str) {
+    route_badge(status)
+}
+
+pub fn fix_line(fix: &RouteFix) -> Option<String> {
+    fix_text(fix)
+}
+
+/// The single changes that would open a blocked route, in words.
+fn fix_text(fix: &RouteFix) -> Option<String> {
+    match fix {
+        RouteFix::NotBlocked => None,
+        RouteFix::NoSingleChange => {
+            Some("No single change of study mode or travel range opens this route.".to_string())
+        }
+        RouteFix::Changes(list) => {
+            let parts: Vec<String> = list
+                .iter()
+                .map(|(c, status)| {
+                    let what = match c {
+                        Change::AddMode(m) => format!("also accept the {} mode", m.name()),
+                        Change::WidenReach(Reach::District) => "study in your district".to_string(),
+                        Change::WidenReach(Reach::Province) => {
+                            "travel within your province".to_string()
+                        }
+                        Change::WidenReach(Reach::Anywhere) => {
+                            "travel anywhere in Sri Lanka".to_string()
+                        }
+                    };
+                    match status {
+                        StepStatus::Unknown(why) => {
+                            // "O/L grades …" keeps its capitals; others start lower case.
+                            let w = unknown_words(*why);
+                            let w = if w.starts_with("O/L") {
+                                w.to_string()
+                            } else {
+                                w.to_lowercase()
+                            };
+                            format!("{what} (then {w})")
+                        }
+                        _ => what,
+                    }
+                })
+                .collect();
+            Some(format!("Would open it: {}.", parts.join("; or ")))
+        }
     }
 }
 
@@ -138,7 +262,7 @@ fn prompt(m: Missing, n: usize) -> (String, &'static str, &'static str) {
     }
 }
 
-fn focus(id: &str) {
+pub fn focus(id: &str) {
     use leptos::wasm_bindgen::JsCast;
     if let Some(el) = document()
         .get_element_by_id(id)
@@ -197,33 +321,35 @@ pub fn RoutesPanel(
     /// Stream, subjects and district from the checker, once entered.
     student: Signal<Known>,
 ) -> impl IntoView {
-    let area = RwSignal::new(
-        catalog
-            .areas
-            .first()
-            .map(|(id, _)| id.clone())
-            .unwrap_or_default(),
-    );
-    // Preferences live only in this panel and apply as they change.
-    let ol_maths = RwSignal::new(None::<Grade>);
-    let ol_english = RwSignal::new(None::<Grade>);
-    let modes = RwSignal::new(Vec::<StudyMode>::new());
-    let reach = RwSignal::new(None::<Reach>);
+    // Preferences live in the page state (for share links) and apply as
+    // they change.
+    let st = expect_context::<State>();
+    let area = st.area;
+    let known_area = catalog
+        .areas
+        .iter()
+        .any(|(id, _)| *id == area.get_untracked());
+    if !known_area {
+        area.set(
+            catalog
+                .areas
+                .first()
+                .map(|(id, _)| id.clone())
+                .unwrap_or_default(),
+        );
+    }
+    let (modes, reach) = (st.modes, st.reach);
     let routes = move || {
-        let (stream, results, home) = student.get();
-        let chosen = modes.get();
-        let s = Student {
-            stream,
-            results: results.as_ref(),
-            ol: OlResults {
-                maths: ol_maths.get(),
-                english: ol_english.get(),
-            },
-            modes: &chosen,
-            home,
-            reach: reach.get(),
-        };
-        find_routes(&catalog.programmes, &catalog.progressions, &s, &area.get())
+        let known = student.get();
+        with_student(&known, &st, |s| {
+            find_routes(&catalog.programmes, &catalog.progressions, s, &area.get())
+                .into_iter()
+                .map(|r| {
+                    let fix = route_fix(&catalog.programmes, &r, s);
+                    (r, fix)
+                })
+                .collect::<Vec<_>>()
+        })
     };
     let context = move || match student.get() {
         (Some(stream), Some(_), _) => format!(
@@ -237,17 +363,19 @@ pub fn RoutesPanel(
         _ => "Enter your details above to check entry rules. Until then they show as unknown."
             .to_string(),
     };
-    let grade_select = move |id: &'static str,
-                             label: &'static str,
-                             sig: RwSignal<Option<Grade>>| {
+    let grade_select = move |id: &'static str, label: &'static str, sig: RwSignal<String>| {
         view! {
             <div class="field">
                 <label for=id>{label}</label>
-                <select class="select" id=id on:change:target=move |ev| sig.set(ol_grade(&ev.target().value()))>
-                    <option value="" selected>"Not entered"</option>
+                <select class="select" id=id on:change:target=move |ev| sig.set(ev.target().value())>
+                    <option value="" selected=move || ol_grade(&sig.get()).is_none()>"Not entered"</option>
                     {[Grade::A, Grade::B, Grade::C, Grade::S, Grade::F]
                         .into_iter()
-                        .map(|g| view! { <option value=ol_letter(g)>{ol_letter(g)}</option> })
+                        .map(|g| view! {
+                            <option value=ol_letter(g) selected=move || sig.get() == ol_letter(g)>
+                                {ol_letter(g)}
+                            </option>
+                        })
                         .collect_view()}
                 </select>
             </div>
@@ -255,7 +383,7 @@ pub fn RoutesPanel(
     };
     view! {
         <section class="routes" aria-labelledby="routes-title">
-            <h2 class="section-title" id="routes-title">"Other routes"</h2>
+            <h2 class="section-title" id="routes-title" tabindex="-1">"Other routes"</h2>
             <p class="group__note">
                 "Diplomas, Open University, external and private degrees, with the next steps their providers state. Entry rules come from each provider's official page."
             </p>
@@ -269,15 +397,22 @@ pub fn RoutesPanel(
                     {catalog
                         .areas
                         .iter()
-                        .map(|(id, name)| view! { <option value=id.clone()>{name.clone()}</option> })
+                        .map(|(id, name)| {
+                            let mine = id.clone();
+                            view! {
+                                <option value=id.clone() selected=move || area.get() == mine>
+                                    {name.clone()}
+                                </option>
+                            }
+                        })
                         .collect_view()}
                 </select>
             </div>
             <fieldset class="leaf prefs">
                 <legend>"Narrow the routes "<span class="optional">"(optional)"</span></legend>
                 <div class="prefs__grid">
-                    {grade_select("ol-maths", "O/L Mathematics", ol_maths)}
-                    {grade_select("ol-english", "O/L English", ol_english)}
+                    {grade_select("ol-maths", "O/L Mathematics", st.ol[0])}
+                    {grade_select("ol-english", "O/L English", st.ol[1])}
                     <div class="field">
                         <label for="reach">"How far can you travel?"</label>
                         <select
@@ -285,10 +420,17 @@ pub fn RoutesPanel(
                             id="reach"
                             on:change:target=move |ev| reach.set(Reach::from_id(&ev.target().value()))
                         >
-                            <option value="" selected>"Not stated"</option>
-                            <option value=Reach::District.id()>"Only in my district"</option>
-                            <option value=Reach::Province.id()>"Within my province"</option>
-                            <option value=Reach::Anywhere.id()>"Anywhere in Sri Lanka"</option>
+                            <option value="" selected=move || reach.get().is_none()>"Not stated"</option>
+                            {[
+                                (Reach::District, "Only in my district"),
+                                (Reach::Province, "Within my province"),
+                                (Reach::Anywhere, "Anywhere in Sri Lanka"),
+                            ]
+                                .into_iter()
+                                .map(|(r, words)| view! {
+                                    <option value=r.id() selected=move || reach.get() == Some(r)>{words}</option>
+                                })
+                                .collect_view()}
                         </select>
                     </div>
                 </div>
@@ -324,11 +466,12 @@ pub fn RoutesPanel(
             <div aria-live="polite">
                 {move || {
                     let found = routes();
-                    let prompts = missing_inputs(&found);
+                    let plain: Vec<Route> = found.iter().map(|(r, _)| r.clone()).collect();
+                    let prompts = missing_inputs(&plain);
                     view! {
                         <p class="summary-line">
                             <strong>{format!("{} routes", found.len())}</strong>
-                            {format!(" · {}", tally(&found))}
+                            {format!(" · {}", tally(&plain))}
                         </p>
                         <p class="hint">{context()}</p>
                         {(!prompts.is_empty()).then(|| view! {
@@ -354,7 +497,7 @@ pub fn RoutesPanel(
                             {found
                                 .into_iter()
                                 .enumerate()
-                                .map(|(i, r)| view! { <RouteCard catalog route=r n=i + 1 /> })
+                                .map(|(i, (r, fix))| view! { <RouteCard catalog route=r fix n=i + 1 /> })
                                 .collect_view()}
                         </div>
                     }
@@ -372,14 +515,16 @@ pub fn RoutesPanel(
 }
 
 #[component]
-fn RouteCard(catalog: &'static ProgrammeCatalog, route: Route, n: usize) -> impl IntoView {
+fn RouteCard(
+    catalog: &'static ProgrammeCatalog,
+    route: Route,
+    fix: RouteFix,
+    n: usize,
+) -> impl IntoView {
     let (class, icon, words) = route_badge(route.status());
-    let last = route.steps.last().map(|s| s.programme).unwrap_or(0);
-    let title = catalog.info[last].name.clone();
-    let sub = match route.steps.len() {
-        1 => format!("{} · direct entry", catalog.info[last].provider),
-        k => format!("{} · {k} steps", catalog.info[last].provider),
-    };
+    let (title, sub) = route_title(catalog, &route);
+    let save = Saved::Route(route_ids(catalog, &route));
+    let save_name = title.clone();
     let id = format!("route-{n}");
     let labelled_by = id.clone();
     let steps = route.steps.clone();
@@ -390,11 +535,17 @@ fn RouteCard(catalog: &'static ProgrammeCatalog, route: Route, n: usize) -> impl
                     <h3 id=id>{title}</h3>
                     <p class="route__sub">{sub}</p>
                 </div>
-                <span class=class>
-                    <Icon name=icon />
-                    {words}
-                </span>
+                <div class="route__side">
+                    <span class=class>
+                        <Icon name=icon />
+                        {words}
+                    </span>
+                    <SaveButton item=save name=save_name />
+                </div>
             </div>
+            {fix_text(&fix).map(|t| view! {
+                <p class="fix"><Icon name="i-info" />" "<span>{t}</span></p>
+            })}
             <ol class="steps">
                 {steps
                     .into_iter()
@@ -488,6 +639,28 @@ fn RouteCard(catalog: &'static ProgrammeCatalog, route: Route, n: usize) -> impl
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fix_text_lists_each_single_change() {
+        use unipath_core::change::{Change, RouteFix};
+        assert_eq!(fix_text(&RouteFix::NotBlocked), None);
+        let t = fix_text(&RouteFix::Changes(vec![
+            (Change::AddMode(StudyMode::Distance), StepStatus::Pass),
+            (
+                Change::WidenReach(Reach::Province),
+                StepStatus::Unknown(UnknownWhy::OlNotGiven),
+            ),
+        ]))
+        .unwrap_or_default();
+        assert_eq!(
+            t,
+            "Would open it: also accept the Distance mode; or travel within your province (then O/L grades not entered)."
+        );
+        assert_eq!(
+            fix_text(&RouteFix::NoSingleChange).as_deref(),
+            Some("No single change of study mode or travel range opens this route.")
+        );
+    }
 
     #[test]
     fn embedded_programmes_parse() {

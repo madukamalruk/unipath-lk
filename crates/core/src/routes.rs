@@ -427,6 +427,32 @@ impl Route {
     }
 }
 
+/// A route's status for a different student, by the same checks
+/// [`find_routes`] applies to each step.
+pub fn recheck(programmes: &[Programme], route: &Route, student: &Student) -> StepStatus {
+    route
+        .steps
+        .iter()
+        .map(|s| step_checks(&programmes[s.programme], s.via, student).status())
+        .fold(StepStatus::Pass, StepStatus::and)
+}
+
+/// A direct step meets the programme's own entry and O/L rules. A later step
+/// is entered by completing the one before, as its source states, so the
+/// direct-entry O/L condition is not applied; mode and place always are.
+fn step_checks(p: &Programme, via: Via, student: &Student) -> Checks {
+    let (entry, ol) = match via {
+        Via::Direct => (check_entry(&p.entry, student), check_ol(&p.ol, student)),
+        Via::Progression(_) => (StepStatus::Pass, None),
+    };
+    Checks {
+        entry,
+        ol,
+        mode: check_mode(&p.modes, student),
+        place: check_place(p, student),
+    }
+}
+
 /// Every route of 1 to [`MAX_STEPS`] programmes that ends in `goal_area`,
 /// with no programme twice. Passing routes first, then unknown, then
 /// failing; shorter routes first within each.
@@ -445,12 +471,7 @@ pub fn find_routes(
         .collect();
     let mut routes = Vec::new();
     for (start, p) in programmes.iter().enumerate() {
-        let checks = Checks {
-            entry: check_entry(&p.entry, student),
-            ol: check_ol(&p.ol, student),
-            mode: check_mode(&p.modes, student),
-            place: check_place(p, student),
-        };
+        let checks = step_checks(p, Via::Direct, student);
         let first = Step {
             programme: start,
             via: Via::Direct,
@@ -511,15 +532,7 @@ fn extend(
         if from != last.programme || path.iter().any(|s| s.programme == to) {
             continue;
         }
-        // The source states completing the previous step gives entry.
-        // Its O/L condition is for direct entry, so it is not applied here.
-        let next = &programmes[to];
-        let checks = Checks {
-            entry: StepStatus::Pass,
-            ol: None,
-            mode: check_mode(&next.modes, student),
-            place: check_place(next, student),
-        };
+        let checks = step_checks(&programmes[to], Via::Progression(k), student);
         path.push(Step {
             programme: to,
             via: Via::Progression(k),

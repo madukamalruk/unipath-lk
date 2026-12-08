@@ -83,6 +83,7 @@
   --tracking-stamp: 0.08em;
   --measure: 68ch;
   --field-narrow: 10rem; /* smallest width of a select in a row of fields */
+  --compare-min: 15rem; /* narrowest card in the shortlist comparison */
 
   /* Space: 4px steps */
   --space-1: 0.25rem;

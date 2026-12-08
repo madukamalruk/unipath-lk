@@ -1,6 +1,7 @@
 //! Pure rules for UniPath LK. No I/O, no clock, no UI types.
 
 pub mod cashflow;
+pub mod change;
 pub mod eligibility;
 pub mod places;
 pub mod requirements;

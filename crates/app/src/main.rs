@@ -5,12 +5,14 @@
 mod requirements_data;
 // Same sharing as above, for the programmes and progressions file.
 mod cashflow;
+mod plan;
 #[allow(dead_code)]
 #[path = "../../tools/src/programmes_data.rs"]
 mod programmes_data;
 mod results;
 mod routes;
 mod search;
+mod share;
 
 use leptos::ev::SubmitEvent;
 use leptos::prelude::*;
@@ -29,12 +31,24 @@ const DATASET_URL: &str = "https://hirantha.me/updates/university-cutoff-marks";
 const LICENCE_URL: &str = "https://creativecommons.org/licenses/by/4.0/";
 const THEME_KEY: &str = "unipath-theme";
 
+use share::{SaveButton, Saved};
+
 fn main() {
     leptos::mount::mount_to_body(App);
 }
 
 #[component]
 fn App() -> impl IntoView {
+    // A share link's fragment wins; otherwise a shortlist the student chose
+    // to keep on this device.
+    let mut shared = share::decode(&window().location().hash().unwrap_or_default());
+    let kept = share::load();
+    if shared.saved.is_empty() {
+        shared.saved = kept.clone().unwrap_or_default();
+    }
+    let state = share::State::new(&shared);
+    state.keep.set(kept.is_some());
+    provide_context(state);
     let body = match Catalog::embedded() {
         // The catalogue lives as long as the page; leaking gives the
         // closures below a plain `&'static` to read from.
@@ -113,12 +127,12 @@ fn Shell() -> impl IntoView {
 }
 
 #[derive(Clone, PartialEq)]
-struct Profile {
-    stream: Stream,
-    district: District,
-    z: ZScore,
+pub struct Profile {
+    pub stream: Stream,
+    pub district: District,
+    pub z: ZScore,
     /// `None` when the student left the optional subjects blank.
-    subjects: Option<AlResults>,
+    pub subjects: Option<AlResults>,
 }
 
 const SUBJECTS_PARTIAL: &str =
@@ -154,14 +168,12 @@ fn Checker(
     catalog: &'static Catalog,
     programmes: Result<&'static programmes_data::ProgrammeCatalog, String>,
 ) -> impl IntoView {
-    let stream_in = RwSignal::new(String::new());
-    let district_in = RwSignal::new(String::new());
-    let z_in = RwSignal::new(String::new());
+    let st = expect_context::<share::State>();
+    let (stream_in, district_in, z_in) = (st.stream, st.district, st.z);
+    let (subj_in, grade_in) = (st.subj, st.grade);
     let stream_err = RwSignal::new(None::<&'static str>);
     let district_err = RwSignal::new(None::<&'static str>);
     let z_err = RwSignal::new(None::<&'static str>);
-    let subj_in: [RwSignal<String>; 3] = std::array::from_fn(|_| RwSignal::new(String::new()));
-    let grade_in: [RwSignal<String>; 3] = std::array::from_fn(|_| RwSignal::new(String::new()));
     let subj_err = RwSignal::new(None::<&'static str>);
     let profile = RwSignal::new(None::<Profile>);
     let mut subject_options: Vec<(String, String)> = catalog.subjects.clone();
@@ -174,6 +186,11 @@ fn Checker(
             .map(|p| (Some(p.stream), p.subjects, Some(p.district)))
             .unwrap_or((None, None, None))
     });
+    let progs = programmes.as_ref().ok().copied();
+    let open = Signal::derive(move || match progs {
+        Some(c) => routes::with_student(&student.get(), &st, |s| routes::open_by_area(c, s)),
+        None => Vec::new(),
+    });
     let routes_view = match programmes {
         Ok(programmes) => view! { <routes::RoutesPanel catalog=programmes student /> }.into_any(),
         Err(e) => view! {
@@ -184,13 +201,10 @@ fn Checker(
         .into_any(),
     };
 
-    let on_submit = move |ev: SubmitEvent| {
-        // Never let the browser submit: the inputs have no `name`, and
-        // nothing about the student leaves this page.
-        ev.prevent_default();
-        let stream = Stream::from_id(&stream_in.get());
-        let district = district_in.get().parse::<District>().ok();
-        let z_text = z_in.get().trim().replace('−', "-");
+    let apply = move || {
+        let stream = Stream::from_id(&stream_in.get_untracked());
+        let district = district_in.get_untracked().parse::<District>().ok();
+        let z_text = z_in.get_untracked().trim().replace('−', "-");
         let z = if z_text.is_empty() {
             Err("Enter your Z-score.")
         } else {
@@ -204,7 +218,7 @@ fn Checker(
         );
         z_err.set(z.err());
         let rows: [(String, String); 3] =
-            std::array::from_fn(|i| (subj_in[i].get(), grade_in[i].get()));
+            std::array::from_fn(|i| (subj_in[i].get_untracked(), grade_in[i].get_untracked()));
         let subjects = read_subjects(&rows);
         subj_err.set(subjects.as_ref().err().copied());
         // Clear old results on an error so they are never shown beside
@@ -219,6 +233,16 @@ fn Checker(
             _ => None,
         });
     };
+    let on_submit = move |ev: SubmitEvent| {
+        // Never let the browser submit: the inputs have no `name`, and
+        // nothing about the student leaves this page.
+        ev.prevent_default();
+        apply();
+    };
+    // A share link restores the inputs; show its results straight away.
+    if !z_in.get_untracked().is_empty() {
+        apply();
+    }
 
     view! {
         <main class="page" id="main">
@@ -235,10 +259,12 @@ fn Checker(
                                 aria-describedby="stream-error"
                                 on:change:target=move |ev| stream_in.set(ev.target().value())
                             >
-                                <option value="" selected>"Choose your stream"</option>
+                                <option value="" selected=move || stream_in.get().is_empty()>"Choose your stream"</option>
                                 {Stream::ALL
                                     .iter()
-                                    .map(|s| view! { <option value=s.id()>{s.name()}</option> })
+                                    .map(|s| view! {
+                                        <option value=s.id() selected=move || stream_in.get() == s.id()>{s.name()}</option>
+                                    })
                                     .collect_view()}
                             </select>
                             <FieldError id="stream-error" error=stream_err />
@@ -252,10 +278,12 @@ fn Checker(
                                 aria-describedby="district-error"
                                 on:change:target=move |ev| district_in.set(ev.target().value())
                             >
-                                <option value="" selected>"Choose your district"</option>
+                                <option value="" selected=move || district_in.get().is_empty()>"Choose your district"</option>
                                 {District::ALL
                                     .iter()
-                                    .map(|d| view! { <option value=d.name()>{d.name()}</option> })
+                                    .map(|d| view! {
+                                        <option value=d.name() selected=move || district_in.get() == d.name()>{d.name()}</option>
+                                    })
                                     .collect_view()}
                             </select>
                             <FieldError id="district-error" error=district_err />
@@ -302,10 +330,15 @@ fn Checker(
                                                 aria-invalid=move || subj_err.get().is_some().to_string()
                                                 on:change:target=move |ev| subj_in[i].set(ev.target().value())
                                             >
-                                                <option value="" selected>{format!("Subject {n}")}</option>
+                                                <option value="" selected=move || subj_in[i].get().is_empty()>{format!("Subject {n}")}</option>
                                                 {options
                                                     .into_iter()
-                                                    .map(|(id, name)| view! { <option value=id>{name}</option> })
+                                                    .map(|(id, name)| {
+                                                        let mine = id.clone();
+                                                        view! {
+                                                            <option value=id selected=move || subj_in[i].get() == mine>{name}</option>
+                                                        }
+                                                    })
                                                     .collect_view()}
                                             </select>
                                             <label class="visually-hidden" for=format!("grade-{n}")>
@@ -317,10 +350,12 @@ fn Checker(
                                                 aria-invalid=move || subj_err.get().is_some().to_string()
                                                 on:change:target=move |ev| grade_in[i].set(ev.target().value())
                                             >
-                                                <option value="" selected>"Grade"</option>
+                                                <option value="" selected=move || grade_in[i].get().is_empty()>"Grade"</option>
                                                 {Grade::ALL
                                                     .iter()
-                                                    .map(|g| view! { <option value=g.letter()>{g.letter()}</option> })
+                                                    .map(|g| view! {
+                                                        <option value=g.letter() selected=move || grade_in[i].get() == g.letter()>{g.letter()}</option>
+                                                    })
                                                     .collect_view()}
                                             </select>
                                         </div>
@@ -352,7 +387,7 @@ fn Checker(
                                 </p>
                             }
                             .into_any(),
-                            Some(p) => view! { <Results catalog p show_all /> }.into_any(),
+                            Some(p) => view! { <Results catalog p show_all open /> }.into_any(),
                         }}
                     </div>
                     <div class="notice notice--spaced" role="note">
@@ -366,6 +401,7 @@ fn Checker(
                     <cashflow::CashFlowPanel />
                 </section>
             </div>
+            <plan::PlanPanel catalog programmes=progs profile=profile.into() student />
         </main>
     }
 }
@@ -385,7 +421,13 @@ fn Icon(name: &'static str) -> impl IntoView {
 }
 
 #[component]
-fn Results(catalog: &'static Catalog, p: Profile, show_all: RwSignal<bool>) -> impl IntoView {
+fn Results(
+    catalog: &'static Catalog,
+    p: Profile,
+    show_all: RwSignal<bool>,
+    /// Routes that pass every check now, per area.
+    open: Signal<Vec<(String, String, usize)>>,
+) -> impl IntoView {
     let subjects = p.subjects.as_ref();
     let mine = grouped_with(catalog, Some(p.stream), p.district, p.z, subjects);
     let all = grouped_with(catalog, None, p.district, p.z, subjects);
@@ -459,11 +501,17 @@ fn Results(catalog: &'static Catalog, p: Profile, show_all: RwSignal<bool>) -> i
                 }}
             </p>
         </div>
-        {move || group_views(catalog, groups(), district)}
+        {move || group_views(catalog, groups(), district, open)}
     }
 }
 
-fn group_views(catalog: &'static Catalog, g: Groups, district: District) -> impl IntoView {
+fn group_views(
+    catalog: &'static Catalog,
+    g: Groups,
+    district: District,
+    open: Signal<Vec<(String, String, usize)>>,
+) -> impl IntoView {
+    let below = !g.below.is_empty();
     view! {
         <Group
             catalog
@@ -477,7 +525,13 @@ fn group_views(catalog: &'static Catalog, g: Groups, district: District) -> impl
             note=Some("Your Z-score meets last intake's minimum, but these courses also select through a practical or aptitude test. Passing the test is required.".to_string())
             rows=g.conditional
         />
-        <Group catalog title="Below last intake's minimum" note=None rows=g.below />
+        <Group
+            catalog
+            title="Below last intake's minimum"
+            note=Some("\"Your difference\" is exactly how far your Z-score is below each course's 2025/26 minimum.".to_string())
+            rows=g.below
+        />
+        {below.then(|| view! { <GapRoutes open /> })}
         <NqcGroup catalog rows=g.nqc district />
         <Group
             catalog
@@ -485,6 +539,55 @@ fn group_views(catalog: &'static Catalog, g: Groups, district: District) -> impl
             note=Some("Whatever your Z-score, these courses need different A/L subjects or grades. Open \"Subjects\" to see the rule.".to_string())
             rows=g.subjects_fail
         />
+    }
+}
+
+/// Under the courses below cut-off: other routes open with the same details.
+#[component]
+fn GapRoutes(open: Signal<Vec<(String, String, usize)>>) -> impl IntoView {
+    let st = expect_context::<share::State>();
+    move || {
+        let list = open.get();
+        if list.is_empty() {
+            return view! {
+                <p class="gap">
+                    <Icon name="i-info" />
+                    " No other route meets every checked rule with your details yet. "
+                    <button type="button" class="link-button" on:click=move |_| routes::focus("routes-title")>
+                        "See other routes"
+                    </button>
+                    " for ones that may open with O/L grades, a study mode or travel range."
+                </p>
+            }
+            .into_any();
+        }
+        view! {
+            <div class="gap">
+                <p><Icon name="i-info" />" Other routes that meet every checked rule with your details:"</p>
+                <ul class="gap__list">
+                    {list
+                        .into_iter()
+                        .map(|(id, name, n)| view! {
+                            <li>
+                                // A button, not a #link: the address bar may
+                                // hold a share link that must not be replaced.
+                                <button
+                                    type="button"
+                                    class="link-button"
+                                    on:click=move |_| {
+                                        st.area.set(id.clone());
+                                        routes::focus("routes-title");
+                                    }
+                                >
+                                    {format!("{name} ({n})")}
+                                </button>
+                            </li>
+                        })
+                        .collect_view()}
+                </ul>
+            </div>
+        }
+        .into_any()
     }
 }
 
@@ -624,7 +727,11 @@ fn ledger_row(catalog: &'static Catalog, r: Row) -> impl IntoView {
         <tr>
             <td class="course">
                 <a class="course__name" href=format!("/courses/{}/", course_slug(&r.course, &r.university))>{course_title(&r.course)}</a>
-                <span class="uni">{r.university}{merit}</span>
+                <span class="uni">{r.university.clone()}{merit}</span>
+                <SaveButton
+                    item=Saved::Course(course_slug(&r.course, &r.university))
+                    name=course_title(&r.course)
+                />
                 {why}
             </td>
             <td class="cutoff figure">{cutoff}</td>

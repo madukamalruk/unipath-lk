@@ -4,6 +4,7 @@
 #[path = "../../tools/src/requirements_data.rs"]
 mod requirements_data;
 // Same sharing as above, for the programmes and progressions file.
+mod cashflow;
 #[allow(dead_code)]
 #[path = "../../tools/src/programmes_data.rs"]
 mod programmes_data;
@@ -362,6 +363,7 @@ fn Checker(
                         </p>
                     </div>
                     {routes_view}
+                    <cashflow::CashFlowPanel />
                 </section>
             </div>
         </main>

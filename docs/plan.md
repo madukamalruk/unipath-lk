@@ -73,12 +73,13 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Verify: core tests first (O/L pass, credit, fail, unknown; mode and travel mismatch; prompt counts); G12 extended; browser check that O/L grades settle the SLIATE O/L conditions.
   - Core `routes.rs` r11–r15 and `places.rs` p1 red then green (O/L pass, fail and unknown, study mode, district and province reach, distance skips travel, prompt counts); tools G12 extended to 8 tests; programmes data: 20 O/L conditions, 30 programmes with modes, 15 with districts, all from the sources. App: optional O/L Mathematics and English, study-mode toggles and travel range in the routes panel, live; each step names its failing check or unknown reason; details list the O/L condition, modes and places with the source page; prompts ("Add your O/L Mathematics and English grades to settle 6 routes") focus the field. fmt, clippy `-D warnings` (native and wasm32), `cargo test --workspace` (118 tests), `validate`, `token_lint` (0 raw values) green. First load 225.6 KB gzip. Browser at 375 px and desktop: arts student in Mannar, IT area: 12 partly unknown / 1 not met; O/L S S clears the O/L prompt; O/L Mathematics W gives 7 not met with HNDIT "O/L condition not met"; prompt button focuses O/L Mathematics; no horizontal overflow, no console errors. CI green on 4f18d98; deployed 2026-12-08, live version c78b0e95, checked on https://unipath-lk.madukz.workers.dev: same counts and prompts as local (12 partly unknown / 1 not met; O/L S S clears the O/L prompt; Mathematics W gives 7 not met, HNDIT "O/L condition not met"), no console errors.
 
-- [ ] **8. Cost and cash flow** (M)
+- [x] **8. Cost and cash flow** (M) — done 2026-12-08 (local; not pushed or deployed yet)
   - Goal: month-by-month ledger, shortfall, student-entered figures, delay and price-rise "what if".
   - Files: `core/src/cashflow.rs`, chart UI.
   - Travel is its own cost line, counted once per month, so it is never double counted across steps or inside fees.
   - "Stress" preset: travel +40% and a 6-month delay together, shown beside the base plan.
   - Verify: PRD F6 cases plus edge cases (unknown cost, zero budget, zero duration); fixed test fixtures for shortfall = max(0, −lowest balance), including a plan that never goes negative (0) and one that dips only in the last month.
+  - Core `cashflow.rs` c1–c10 red (10 failing) then green: PRD F6 (−6,000, shortfall 6,000), never negative (savings 2,000, budget 5,000 → 0), zero budget, zero duration, dip only in the last month, `CostUnknown` naming the missing lines and settled by student figures (flagged), lines that never apply not asked, travel and living once per month across overlapping steps, delay +2/+6, price rise +10% rounded up and sparing travel, stress (travel +40% and 6 months late: −10,800). App: "Can you afford it?" panel with seven fields (blank = unknown), live result with icon + text shortfall badge, "Your figures" stamp, balance chart, what-if table (your plan, 2 and 6 months late, prices +10%, stress) and a month-by-month ledger; 6 new app tests. fmt, clippy `-D warnings` (native and wasm32), `cargo test --workspace` (134 tests), `validate`, `token_lint` (0 raw values) green. First load 250.2 KB gzip. Browser at 375 px and desktop: the F6 figures give "Short by Rs 6,000", blank living and travel give "Cost unknown" with both named, travel 1,000 gives stress 10,800 and prices +10% 11,400; a typed letter marks the field invalid; no horizontal overflow, no console errors. Fees are not in the data yet: every figure is the student's.
 
 - [ ] **9. Shortlist, compare, gap view, action plan** (M)
   - Files: app pages, local storage, print styles, fragment share links, `core/src/change.rs`.
@@ -115,4 +116,4 @@ Preference order helper, retake decision aid (with monthly income forgone as its
 - **Open:** none at the moment.
 
 ## Next up
-Step 8, cost and cash flow.
+Push and deploy step 8 (ask first). Then step 9, shortlist, compare and the minimum change finder.

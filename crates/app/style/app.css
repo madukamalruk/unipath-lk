@@ -365,3 +365,18 @@ details.why--fail summary { color: var(--color-below); }
 .step__title { font-weight: var(--weight-bold); overflow-wrap: anywhere; margin: 0; }
 .step__meta { color: var(--color-ink-muted); font-size: var(--text-sm); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-1) 0 0; }
 .route .why__body p { margin: 0; }
+
+/* Cash flow: the student's own figures */
+.cashflow { margin-top: var(--space-6); display: grid; gap: var(--space-3); }
+.cashflow__form { padding: var(--space-4); }
+.cashflow__grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--field-narrow)), 1fr)); }
+.cashflow .field label { text-transform: none; letter-spacing: normal; }
+.cashflow__stamp { margin: 0; }
+.cashflow__chart { width: 100%; height: var(--space-8); display: block; overflow: visible; }
+.cashflow__line { fill: none; stroke: var(--color-action); stroke-width: var(--border-strong); vector-effect: non-scaling-stroke; }
+.cashflow__zero { stroke: var(--color-ink-faint); stroke-width: var(--border-hairline); stroke-dasharray: var(--space-1); vector-effect: non-scaling-stroke; }
+.money { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.money th, .money td { padding: var(--space-2); text-align: right; border-top: var(--border-hairline) solid var(--color-rule); white-space: nowrap; }
+.money th:first-child { text-align: left; white-space: normal; }
+.money thead th { color: var(--color-ink-muted); font-weight: var(--weight-bold); border-top: 0; }
+.money__scroll { overflow-x: auto; max-width: 100%; }

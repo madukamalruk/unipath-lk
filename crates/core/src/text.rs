@@ -84,9 +84,47 @@ pub fn long_date(iso: &str) -> String {
     }
 }
 
+/// Where data errors are reported: the project's public issue tracker.
+pub const ISSUES_URL: &str = "https://github.com/madukamalruk/unipath-lk/issues/new";
+
+/// Bytes outside `A-Z a-z 0-9 - . _ ~` become `%XX`.
+pub fn percent_encode(s: &str) -> String {
+    let mut out = String::new();
+    for b in s.bytes() {
+        if b.is_ascii_alphanumeric() || b"-._~".contains(&b) {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
+}
+
+/// A new-issue link with the page filled in. It never carries what the
+/// student typed: the body asks them to leave personal details out.
+pub fn report_url(about: &str) -> String {
+    let title = format!("Data error: {about}");
+    let body = format!(
+        "Page: {about}\n\nWhat is wrong:\n\nWhere the right figure or rule is published (link):\n\nPlease do not include your Z-score, results or other personal details."
+    );
+    format!(
+        "{ISSUES_URL}?title={}&body={}",
+        percent_encode(&title),
+        percent_encode(&body)
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn report_link_is_a_prefilled_issue_without_personal_data() {
+        let url = report_url("Medicine, University of Colombo");
+        assert!(url.starts_with("https://github.com/madukamalruk/unipath-lk/issues/new?title=Data%20error%3A%20Medicine%2C%20University%20of%20Colombo&body="));
+        assert!(!url.contains(' ') && !url.contains('\n') && !url.contains('#'));
+        assert!(url.contains("Please%20do%20not%20include%20your%20Z-score"));
+    }
 
     #[test]
     fn t1_course_names_read_as_title_case() {

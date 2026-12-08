@@ -12,6 +12,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8138", "--bind", "127.0.0.1", "--directory", "crates/app/dist"],
       "port": 8138
+    },
+    {
+      "name": "wrangler-local",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["wrangler", "dev", "--ip", "127.0.0.1", "--port", "8788"],
+      "port": 8788
     }
   ]
 }

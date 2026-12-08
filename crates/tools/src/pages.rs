@@ -2,13 +2,16 @@
 //! a sitemap. Plain templates on the app's `tokens.css` and `app.css` (plus
 //! `pages.css`): rendering Leptos views to HTML needs the `ssr` feature, which
 //! would mix with the app's `csr` build (see docs/decisions.md). The pages
-//! work with JavaScript off; the only script is the inline theme loader.
+//! work with JavaScript off; the only script is `/boot.js` (theme before
+//! first paint, offline worker), external so the CSP needs no inline script.
 
 use std::collections::HashSet;
 
 use unipath_core::eligibility::format_ten_thousandths;
 use unipath_core::requirements::{Rule, describe};
-use unipath_core::text::{course_slug, course_title, long_date};
+use unipath_core::text::{course_slug, course_title, long_date, report_url};
+
+use crate::site::ChangeEntry;
 
 use crate::requirements_data::RequirementsCatalog;
 use crate::{CourseStreams, CuratedCourse, CuratedCutoffs};
@@ -127,7 +130,9 @@ fn head(title: &str, description: &str, canonical: &str) -> String {
 <meta name="description" content="{description}">
 <link rel="canonical" href="{SITE_URL}{canonical}">
 <meta name="referrer" content="no-referrer">
-<script>try{{var t=localStorage.getItem("unipath-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+<script src="/boot.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/{STYLE_DIR}/tokens.css">
 <link rel="stylesheet" href="/{STYLE_DIR}/app.css">
 <link rel="stylesheet" href="/{STYLE_DIR}/pages.css">
@@ -163,18 +168,56 @@ fn icon(name: &str) -> String {
     format!(r##"<svg class="icon" aria-hidden="true"><use href="#{name}"></use></svg>"##)
 }
 
-fn footer(site: &SiteData) -> String {
+/// `about` names the page in a pre-filled error report.
+fn footer(site: &SiteData, about: &str) -> String {
     format!(
         r#"<footer class="footer">
 <p>Cut-off data: <a href="{DATASET_URL}" rel="noopener">Sri Lanka university cut-off marks</a> by Hirantha Sandaruwan Lakshan, licensed under <a href="{LICENCE_URL}" rel="noopener">CC BY 4.0</a>. Changes: converted to exact figures, checked cell by cell against the <a href="{ugc}" rel="noopener">official UGC PDF</a>, aptitude-test marks corrected on 4 courses. Which streams may apply and A/L subject rules: <a href="{handbook}" rel="noopener">UGC Student Handbook 2025/26</a>.</p>
 <p>UniPath LK shows historical cut-offs. It does not predict or guarantee selection.</p>
+<p><a href="{report}" rel="noopener">Report an error on this page</a> (opens GitHub; do not include your results) · <a href="/changelog/">Data changelog</a></p>
 </footer>
 </body>
 </html>
 "#,
         ugc = esc(&site.cutoffs.source_url),
         handbook = esc(&site.requirements.source_url),
+        report = esc(&report_url(about)),
     )
+}
+
+/// `changelog/index.html`: what changed in the data, newest first.
+pub fn changelog_page(site: &SiteData, entries: &[ChangeEntry]) -> Page {
+    let mut html = head(
+        "Data changelog · UniPath LK",
+        "What changed in UniPath LK's data, with the date and the source of each change.",
+        "/changelog/",
+    );
+    html.push_str(
+        r#"<main class="page course-index" id="main">
+<div>
+<h1 class="page-title">Data changelog</h1>
+<p class="lede">Every change to the cut-offs, subject rules and other routes, newest first. Each fact in the app also shows its own source and checked date.</p>
+</div>
+<ol class="changelog">
+"#,
+    );
+    for e in entries {
+        let source = e.source_url.as_deref().map_or(String::new(), |u| {
+            format!(r#" <a href="{}" rel="noopener">Source</a>"#, esc(u))
+        });
+        html.push_str(&format!(
+            "<li><time datetime=\"{}\">{}</time> <span>{}</span>{source}</li>\n",
+            esc(&e.date),
+            esc(&long_date(&e.date)),
+            esc(&e.change)
+        ));
+    }
+    html.push_str("</ol>\n</main>\n");
+    html.push_str(&footer(site, "Data changelog"));
+    Page {
+        path: "changelog/index.html".to_string(),
+        html,
+    }
 }
 
 fn stamp(site: &SiteData) -> String {
@@ -319,7 +362,7 @@ fn course_page(site: &SiteData, c: &CuratedCourse, path: &str) -> String {
         icon("i-info"),
         esc(&site.cutoffs.source_url),
     ));
-    html.push_str(&footer(site));
+    html.push_str(&footer(site, &format!("{title}, {}", c.university)));
     html
 }
 
@@ -449,6 +492,6 @@ fn index_page(site: &SiteData) -> String {
         html.push_str("</ul>\n</section>\n");
     }
     html.push_str("</main>\n");
-    html.push_str(&footer(site));
+    html.push_str(&footer(site, "Course pages index"));
     html
 }

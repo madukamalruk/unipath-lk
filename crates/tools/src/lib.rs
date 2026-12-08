@@ -20,6 +20,7 @@ pub const PROGRAMMES: &str = "data/curated/programmes/programmes-2026.json";
 pub mod pages;
 pub mod programmes_data;
 pub mod requirements_data;
+pub mod site;
 /// Fixes to the community dataset, each backed by the official PDF.
 pub const CORRECTIONS: &str = "data/corrections/cutoffs-2025-2026.json";
 

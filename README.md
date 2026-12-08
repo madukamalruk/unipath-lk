@@ -1,13 +1,48 @@
 # UniPath LK
 
-Find the post-A/L routes that fit a Sri Lankan student's Z-score, district and budget: state university cut-offs, alternative routes, and month-by-month cost.
+Find the post-A/L routes that fit a Sri Lankan student's Z-score, district and budget: state university cut-offs, other routes (SLIATE, NVQ, Open University, external and private degrees), and month-by-month cost.
 
-Live: https://unipath-lk.madukz.workers.dev
+**Live: https://unipath-lk.madukz.workers.dev**
 
-Status: early development. See [docs/plan.md](docs/plan.md).
+| Desktop | Phone (375 px) |
+| --- | --- |
+| ![Checker results on desktop: 122 courses open to Biological Science in Kandy, grouped by whether the Z-score meets last intake's minimum](docs/screenshots/desktop.jpg) | ![The same results on a 375 px phone screen](docs/screenshots/mobile-375.jpg) |
 
-## Stack
-Rust, Leptos (runs in the browser as WebAssembly), Trunk, Cloudflare Workers static assets.
+## What it does
+- **Z-score checker:** compares your Z-score with the 2025/26 minimum for every course in your district, checks A/L subject rules, and shows which intake each figure comes from.
+- **Course pages:** one static page per course (260), with every district's minimum, the subject rule and its source.
+- **Other routes:** direct entries and multi-step paths whose entry rules come from each provider's own page.
+- **Cost and cash flow:** your own fee and income figures, month by month. Unknown costs stay unknown, never zero.
+- **Shortlist and plan:** save up to three courses or routes, compare them, print, or share a link.
+- **Works offline** once opened, and installs as an app.
+- **[Data changelog](https://unipath-lk.madukz.workers.dev/changelog/)**, and a "Report an error" link on every page.
+
+There is no AI and no server code: everything is worked out by deterministic Rust in your browser.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  raw["data/raw<br/>official files, never edited"] --> tools["unipath-tools<br/>import · validate"]
+  tools --> curated["data/curated<br/>versioned JSON, source_url + checked_on"]
+  curated --> app["crates/app<br/>Leptos UI (WASM)"]
+  core["crates/core<br/>pure rules: eligibility, routes, cash flow"] --> app
+  core --> pages
+  curated --> pages["unipath-tools pages<br/>course pages, changelog, sitemap,<br/>CSP header, service worker"]
+  app --> dist["dist/"]
+  pages --> dist
+  dist --> cf["Cloudflare Workers<br/>static assets"]
+```
+
+- `crates/core` has no I/O, clock or UI types, so every rule is unit-tested natively.
+- The app ships its data inside the WASM; the first load is about 286 KB gzip (budget 400 KB).
+- After `trunk build`, `unipath-tools pages` writes the static pages, hashes Trunk's inline loader into the `Content-Security-Policy` (no `unsafe-inline`), and writes `sw.js`. The worker's cache name comes from a hash of every file, so a new deploy replaces the old cache instead of mixing versions.
+
+## Privacy
+- Your stream, district, Z-score and subjects never leave your browser. There are no cookies, analytics or third-party requests; the CSP allows only this site.
+- Stored on your device: the colour theme, and your shortlist only if you tick "Keep my shortlist on this device". "Clear my data" empties both.
+- A share link carries your details after the `#`, which browsers never send to a server. Anyone you give it to can see them.
+- "Report an error" opens a GitHub issue with only the page name filled in.
 
 ## Develop
 ```sh
@@ -15,17 +50,15 @@ cargo test --workspace
 cargo run -p unipath-tools -- validate
 cd crates/app && trunk serve
 ```
-Release build: `trunk build --release` in `crates/app` (needs `wasm-opt` version 134 on PATH, or Trunk downloads it).
-
-## Privacy
-The checker runs entirely in the browser. Your stream, district and Z-score are never sent anywhere; the only thing stored on your device is the colour theme you pick.
+Release build: `trunk build --release --offline` in `crates/app`, then `cargo run -p unipath-tools -- pages crates/app/dist` from the root. `npx wrangler dev` serves `dist` with the real headers.
 
 ## Data
 - Cut-offs: the University Grants Commission's official 2025/2026 minimum Z-score publication (31 July 2026), transcribed from the
   [Sri Lanka university cut-off marks dataset](https://github.com/HiranthaSandaruwan/sri-lanka-university-cutoff-marks)
   by Hirantha Sandaruwan Lakshan, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   Changes: values converted to exact ten-thousandths, every cell checked against the official PDF, aptitude-test flag corrected on 4 courses.
-- Which A/L streams may apply to each course, and the A/L subject rules: the UGC Student Handbook 2025/26, sections 2.1 and 2.2 (page per course in the app).
-- Sources, dates and SHA-256 hashes: [`data/sources.json`](data/sources.json).
+- Which A/L streams may apply to each course, and the A/L subject rules: the UGC Student Handbook 2025/26, sections 2.1 and 2.2.
+- Other routes: each provider's official page or document, linked with the date it was checked.
+- Sources, dates and SHA-256 hashes: [`data/sources.json`](data/sources.json). What changed and when: [`data/changelog.json`](data/changelog.json).
 
 Cut-offs are historical facts for one intake. They do not predict or guarantee future selection.

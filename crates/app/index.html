@@ -9,13 +9,14 @@
       content="Compare your A/L Z-score with last intake's minimum for every university course open to your stream, by district. Historical UGC data, not a prediction."
     />
     <meta name="referrer" content="no-referrer" />
-    <!-- Apply the saved theme before first paint so dark mode does not flash. -->
-    <script>
-      try {
-        var t = localStorage.getItem("unipath-theme");
-        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    </script>
+    <meta name="theme-color" content="#0f4d3a" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <!-- Theme before first paint and the offline worker; external for the CSP. -->
+    <script src="/boot.js"></script>
+    <link data-trunk rel="copy-file" href="boot.js" />
+    <link data-trunk rel="copy-file" href="manifest.webmanifest" />
+    <link data-trunk rel="copy-file" href="icon.svg" />
     <link data-trunk rel="css" href="style/tokens.css" />
     <link data-trunk rel="css" href="style/app.css" />
     <!-- Security headers for Cloudflare static assets. -->

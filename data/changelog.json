@@ -1,0 +1,17 @@
+[
+  {
+    "date": "2026-12-05",
+    "change": "Added 34 programmes outside the UGC intake (SLIATE, NVQ, Open University, external and private degrees) and 7 progressions their providers state, each with its source page and checked date.",
+    "source_url": "https://github.com/madukamalruk/unipath-lk/blob/main/data/curated/programmes/programmes-2026.json"
+  },
+  {
+    "date": "2026-12-05",
+    "change": "Added A/L subject rules for 125 courses from the UGC Student Handbook 2025/26: 99 encoded and checked, 26 shown as text and not checked.",
+    "source_url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf"
+  },
+  {
+    "date": "2026-12-05",
+    "change": "Published the 2025/26 minimum Z-scores (UGC, 31 July 2026) for every course and district, checked cell by cell against the official PDF; aptitude-test flag corrected on 4 courses.",
+    "source_url": "https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf"
+  }
+]

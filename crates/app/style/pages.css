@@ -34,3 +34,7 @@
 @media (min-width: 48rem) {
   .facts { grid-template-columns: repeat(2, 1fr); }
 }
+/* Data changelog: dated entries, newest first. */
+.changelog { display: grid; gap: var(--space-4); max-width: var(--measure); padding: 0; list-style: none; }
+.changelog li { display: grid; gap: var(--space-1); }
+.changelog time { font-size: var(--text-sm); color: var(--color-ink-muted); }

@@ -1,0 +1,13 @@
+{
+  "name": "UniPath LK: post-A/L route finder",
+  "short_name": "UniPath LK",
+  "description": "Compare your A/L Z-score with last intake's minimums, find other routes and plan the cost. Works offline; nothing you enter leaves your device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eef3ef",
+  "theme_color": "#0f4d3a",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

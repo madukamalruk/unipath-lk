@@ -3,19 +3,23 @@
 use std::path::Path;
 use std::process::ExitCode;
 
+use sha2::{Digest, Sha256};
 use unipath_tools::{
     CORRECTIONS, COURSE_STREAMS, CURATED_CUTOFFS, CourseStreams, CuratedCutoffs, FileCheck,
     PROGRAMMES, RAW_CUTOFFS, REQUIREMENTS, SOURCES, apply_corrections, import_dataset, pages,
-    requirements_data, to_curated_json, ugc_published_on, ugc_source_url, validate_course_streams,
-    validate_cutoffs, validate_programmes, validate_requirements, validate_sources,
+    requirements_data, site, to_curated_json, ugc_published_on, ugc_source_url,
+    validate_course_streams, validate_cutoffs, validate_programmes, validate_requirements,
+    validate_sources,
 };
+
+const CHANGELOG: &str = "data/changelog.json";
 
 const USAGE: &str = "Usage: unipath-tools <command>
 
 Commands:
   import     data/raw dataset + data/corrections -> data/curated/cutoffs-2025-2026.json
   validate   check data/sources.json, raw file hashes, cut-offs, stream map, requirements and programmes
-  pages DIR  write static course pages, sitemap.xml and robots.txt into DIR (after trunk build)";
+  pages DIR  after trunk build: course pages, changelog, sitemap, robots.txt, CSP in _headers, sw.js";
 
 fn main() -> ExitCode {
     let root = Path::new(".");
@@ -132,6 +136,11 @@ fn validate(root: &Path) -> Result<(), Vec<String>> {
         "ok    {PROGRAMMES}: {} programmes ({} A/L rules encoded, {} not encoded), {} stated progressions",
         p.programmes, p.encoded, p.unencoded, p.progressions
     );
+    let log = site::parse_changelog(&read(root, CHANGELOG)?)?;
+    println!(
+        "ok    {CHANGELOG}: {} entries, dated, newest first",
+        log.len()
+    );
     Ok(())
 }
 
@@ -156,7 +165,10 @@ fn write_pages(root: &Path, out: &Path) -> Result<(), Vec<String>> {
         requirements: &requirements,
         ugc_published_on: &published,
     };
-    let built = pages::build_pages(&site)?;
+    let mut built = pages::build_pages(&site)?;
+    let course_pages = built.len() - 1;
+    let changelog = site::parse_changelog(&read(root, CHANGELOG)?)?;
+    built.push(pages::changelog_page(&site, &changelog));
     for page in &built {
         let path = out.join(&page.path);
         if let Some(dir) = path.parent() {
@@ -185,11 +197,55 @@ fn write_pages(root: &Path, out: &Path) -> Result<(), Vec<String>> {
         ),
     )
     .map_err(err)?;
+    // Trunk's module loader is inline and changes every build: hash it now.
+    let shell = std::fs::read_to_string(out.join("index.html")).map_err(err)?;
+    let hashes: Vec<String> = site::inline_scripts(&shell)
+        .iter()
+        .map(|s| site::csp_hash(s))
+        .collect();
+    let base = std::fs::read_to_string(out.join("_headers")).map_err(err)?;
+    std::fs::write(
+        out.join("_headers"),
+        site::headers_with_csp(&base, &hashes).map_err(|e| vec![e])?,
+    )
+    .map_err(err)?;
+    let mut files = Vec::new();
+    list_files(out, out, &mut files).map_err(err)?;
+    files.sort();
+    let precache = site::precache_list(&files);
+    // The worker's own code counts too, so changing it starts a fresh cache.
+    let mut hasher = Sha256::new();
+    hasher.update(site::service_worker("", &precache).as_bytes());
+    for f in &files {
+        if f != "sw.js" {
+            hasher.update(f.as_bytes());
+            hasher.update(std::fs::read(out.join(f)).map_err(err)?);
+        }
+    }
+    let version: String = hasher.finalize()[..6]
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
+    std::fs::write(out.join("sw.js"), site::service_worker(&version, &precache)).map_err(err)?;
     println!(
-        "wrote {} course pages + index, sitemap.xml and robots.txt into {} ({} rows in {CURATED_CUTOFFS})",
-        built.len() - 1,
+        "wrote {course_pages} course pages + index + changelog, sitemap.xml, robots.txt, _headers (CSP, {} inline hashes) and sw.js ({} files, version {version}) into {} ({} rows in {CURATED_CUTOFFS})",
+        hashes.len(),
+        precache.len(),
         out.display(),
         cutoffs.courses.len()
     );
+    Ok(())
+}
+
+/// Every file under `dir`, as a `/`-separated path relative to `base`.
+fn list_files(base: &Path, dir: &Path, out: &mut Vec<String>) -> std::io::Result<()> {
+    for entry in std::fs::read_dir(dir)? {
+        let path = entry?.path();
+        if path.is_dir() {
+            list_files(base, &path, out)?;
+        } else if let Ok(rel) = path.strip_prefix(base) {
+            out.push(rel.to_string_lossy().replace('\\', "/"));
+        }
+    }
     Ok(())
 }

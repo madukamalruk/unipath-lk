@@ -63,8 +63,22 @@ fn g11_one_page_per_row_plus_index() {
     for p in &course_pages {
         assert!(p.path.starts_with("courses/") && p.path.ends_with("/index.html"));
         // Readable with JavaScript off: no app bundle, all content in the HTML.
-        assert!(!p.html.contains("<script src"), "{}", p.path);
+        // The one script is the external theme and offline loader (CSP: no
+        // inline script).
+        assert_eq!(p.html.matches("<script").count(), 1, "{}", p.path);
+        assert!(
+            p.html.contains("<script src=\"/boot.js\"></script>"),
+            "{}",
+            p.path
+        );
         assert!(!p.html.contains(".wasm"), "{}", p.path);
+        // Each page reports errors about itself.
+        assert!(
+            p.html.contains("issues/new?title=Data%20error%3A%20"),
+            "{}",
+            p.path
+        );
+        assert!(p.html.contains("href=\"/changelog/\""), "{}", p.path);
         assert_eq!(
             p.html.matches("<th scope=\"row\">").count(),
             25,

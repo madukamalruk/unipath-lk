@@ -930,6 +930,11 @@ fn Footer() -> impl IntoView {
             </p>
             <p>"Other routes: entry rules and next steps from each provider's official page or document, linked on every step with the date it was checked."</p>
             <p>"UniPath LK shows historical cut-offs. It does not predict or guarantee selection."</p>
+            <p class="no-print">
+                <a href=unipath_core::text::report_url("Z-score checker") rel="noopener">"Report an error"</a>
+                " (opens GitHub; do not include your results) · "
+                <a href="/changelog/">"Data changelog"</a>
+            </p>
         </footer>
     }
 }

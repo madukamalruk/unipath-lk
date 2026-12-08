@@ -91,12 +91,12 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - If built: `crates/worker`, input limits, rate limiting, ID-only structured output, secret entered by you.
   - Verify: app works with the Worker off; tests for rejected IDs and over-limit requests.
 
-- [ ] **11. Flagship polish** (M)
+- [x] **11. Flagship polish** (M), live 2026-12-08 as version d3cf6ae1
   - README (live link, screenshots, architecture), LICENSE, data changelog page, report-an-error link, PWA offline, accessibility and performance audit, security review.
   - Verify: audit reports with measured numbers; CI green.
   - Done locally 2026-12-08, not yet pushed or deployed: CSP with build-time hash (no `unsafe-inline`), HSTS/COOP/CORP; `boot.js`, manifest, SVG icon, generated `sw.js` (275 files precached); `/changelog/` page from `data/changelog.json`; report-an-error links on the app and every static page; README rewritten (screenshots in `docs/screenshots/`, architecture diagram, privacy). LICENSE (Apache-2.0) already present.
   - Measured with `npx wrangler dev`: every header present, 0 CSP violations in the console through a full check; app and `/changelog/` load with the server stopped; a new `sw.js` replaced the old cache (`92ee41aefe00` → `f18961d7ea8a`); 286.0 KB gzip first load; at 375 px no horizontal scroll; no unlabelled controls, images without alt or unnamed buttons. fmt, clippy (native and wasm), 157 tests, validate, token_lint, contrast all pass. Security review: inline (CSP, worker scope, report link content, changelog link scheme, which is now https-only).
-  - Left: push, CI green, deploy, recheck headers and offline on the live site.
+  - Live: CI green on 8e58b67; deployed version d3cf6ae1. On the live site every header above is served, the console shows no errors through a full check, `/changelog/` returns 200, and the worker activated with all 275 files cached (`unipath-f18961d7ea8a`, the same build hash as the local offline test).
 
 ## Later ideas
 Preference order helper, retake decision aid (with monthly income forgone as its own optional line), several years of cut-offs, IFSLS loan calculator, Sinhala and Tamil UI.
@@ -119,4 +119,4 @@ Preference order helper, retake decision aid (with monthly income forgone as its
 - **Open:** none at the moment.
 
 ## Next up
-Step 11: push, CI, deploy, then recheck headers and offline on the live site and tick it.
+First release complete (steps 1–11). Next: watch for the A/L 2026 results date and pick from "After the first release".

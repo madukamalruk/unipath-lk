@@ -16,6 +16,7 @@ use unipath_core::text::long_date;
 use crate::Icon;
 use crate::programmes_data::{self, ProgrammeCatalog};
 use crate::share::{SaveButton, Saved, State};
+use crate::workspace::Tab;
 
 const PROGRAMMES_JSON: &str = include_str!("../../../data/curated/programmes/programmes-2026.json");
 
@@ -272,6 +273,14 @@ pub fn focus(id: &str) {
     }
 }
 
+/// Switches to `tab` first if needed, then focuses `id` on the next microtask.
+pub fn focus_tab(tab: Tab, id: &str) {
+    if let Some(active) = use_context::<RwSignal<Tab>>() {
+        active.set(tab);
+    }
+    focus(id);
+}
+
 /// Whole-route badge: the worst step decides.
 fn route_badge(status: StepStatus) -> (&'static str, &'static str, &'static str) {
     match status {
@@ -480,11 +489,16 @@ pub fn RoutesPanel(
                                     .into_iter()
                                     .map(|(m, n)| {
                                         let (text, target, button) = prompt(m, n);
+                                        let dest_tab = if target == "ol-maths" {
+                                            Tab::Routes
+                                        } else {
+                                            Tab::Checker
+                                        };
                                         view! {
                                             <li>
                                                 <Icon name="i-info" />
                                                 <span>{text}</span>
-                                                <button type="button" class="button button--quiet" on:click=move |_| focus(target)>
+                                                <button type="button" class="button button--quiet" on:click=move |_| focus_tab(dest_tab, target)>
                                                     {button}
                                                 </button>
                                             </li>
@@ -509,6 +523,24 @@ pub fn RoutesPanel(
                     <strong>"Entry rules only."</strong>
                     " Fees and application dates are not collected yet. O/L Mathematics and English are checked where the provider states a grade; other O/L conditions, tests and interviews are not. A next step is shown only where the provider states it. Check with the provider before you apply."
                 </p>
+            </div>
+            <div class="photo-strip">
+                <figure class="leaf photo-card">
+                    <img class="card-photo" src="/assets/state-campus.webp" width="816" height="500" loading="lazy" decoding="async" alt="University of Peradeniya campus grounds at sunset" />
+                    <figcaption class="photo-card__body">
+                        <strong>"State & open pathways"</strong>
+                        <span class="hint">"University of Peradeniya campus grounds. "</span>
+                        <a href="/photography/">"Photography credits"</a>
+                    </figcaption>
+                </figure>
+                <figure class="leaf photo-card">
+                    <img class="card-photo" src="/assets/private-campus.webp" width="816" height="500" loading="lazy" decoding="async" alt="Aerial view of the NSBM Green University campus in Sri Lanka" />
+                    <figcaption class="photo-card__body">
+                        <strong>"Non-state & technical pathways"</strong>
+                        <span class="hint">"NSBM Green University campus. "</span>
+                        <a href="/photography/">"Photography credits"</a>
+                    </figcaption>
+                </figure>
             </div>
         </section>
     }

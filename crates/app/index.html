@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Check your Z-score · UniPath LK</title>
+    <title>Plan your next step after A/L · UniPath LK</title>
     <meta
       name="description"
-      content="Compare your A/L Z-score with last intake's minimum for every university course open to your stream, by district. Historical UGC data, not a prediction."
+      content="Compare your A/L Z-score with last intake's minimum for every university course open to your stream, explore alternative routes, and plan your monthly budget. Historical UGC data, not a prediction."
     />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#0f4d3a" />
+    <meta name="theme-color" content="#123f32" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <!-- Theme before first paint and the offline worker; external for the CSP. -->
@@ -17,6 +17,7 @@
     <link data-trunk rel="copy-file" href="boot.js" />
     <link data-trunk rel="copy-file" href="manifest.webmanifest" />
     <link data-trunk rel="copy-file" href="icon.svg" />
+    <link data-trunk rel="copy-dir" href="assets" />
     <link data-trunk rel="css" href="style/tokens.css" />
     <link data-trunk rel="css" href="style/app.css" />
     <!-- Security headers for Cloudflare static assets. -->
@@ -32,14 +33,55 @@
     />
   </head>
   <body>
-    <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
-      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></symbol>
-      <symbol id="i-test" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2" /><path d="M9 4.5h6v3H9zM9 12h6M9 16h4" /></symbol>
-      <symbol id="i-nqc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3.2 3" /></symbol>
-      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></symbol>
-      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></symbol>
-      <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" /></symbol>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+      <!-- Legacy IDs preserved for existing components + static pages -->
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v9m-3-3 3 3 3-3" /></symbol>
+      <symbol id="i-test" viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M9 4V3h6v3H9zM8 11h8m-8 4h4" /><path d="m14 16 1.5 1.5 3-3" /></symbol>
+      <symbol id="i-nqc" viewBox="0 0 24 24"><path d="M5 7h14v13H5zM3 4h18v3H3zm6 9h6" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><path d="m12 2 2.6 2.2 3.4-.1 1 3.2 2.7 2-1 3.3 1 3.2-2.7 2-1 3.2-3.4-.1L12 23l-2.6-2.1-3.4.1-1-3.2-2.7-2 1-3.2-1-3.3 2.7-2 1-3.2 3.4.1z" /><path d="m8.5 12.5 2.3 2.3 4.7-5" /></symbol>
+      <symbol id="i-theme" viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-10-10 7 7 0 0 0 10 10zM17 3v6m-3-3h6" /></symbol>
+
+      <!-- Full 38-symbol workspace icon set -->
+      <symbol id="icon-zscore" viewBox="0 0 24 24"><path d="M3 3v18h18M6 16l4-4 3 2 6-7m-4 0h4v4" /></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></symbol>
+      <symbol id="icon-below" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v9m-3-3 3 3 3-3" /></symbol>
+      <symbol id="icon-aptitude" viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M9 4V3h6v3H9zM8 11h8m-8 4h4" /><path d="m14 16 1.5 1.5 3-3" /></symbol>
+      <symbol id="icon-nqc" viewBox="0 0 24 24"><path d="M5 7h14v13H5zM3 4h18v3H3zm6 9h6" /></symbol>
+      <symbol id="icon-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5m0 3h.01" /></symbol>
+      <symbol id="icon-verified" viewBox="0 0 24 24"><path d="m12 2 2.6 2.2 3.4-.1 1 3.2 2.7 2-1 3.3 1 3.2-2.7 2-1 3.2-3.4-.1L12 23l-2.6-2.1-3.4.1-1-3.2-2.7-2 1-3.2-1-3.3 2.7-2 1-3.2 3.4.1z" /><path d="m8.5 12.5 2.3 2.3 4.7-5" /></symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7-9 9m8 0v7H4V5h7" /></symbol>
+      <symbol id="icon-state" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5v2H3zm2 11h14M3 21h18M7 10v9m5-9v9m5-9v9" /></symbol>
+      <symbol id="icon-private" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5h10v16m0-11h4v11M9 9h2m-2 4h2m-2 4h2" /></symbol>
+      <symbol id="icon-vocational" viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6L3.5 16.5a2.8 2.8 0 0 0 4 4L12 16a5 5 0 0 0 6-6l-3 3-3-3 3-3z" /><path d="M5.5 18.5h.01" /></symbol>
+      <symbol id="icon-pathway" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" /><path d="M7 12h3c3 0 2-6 6-6h4m-3-3 3 3-3 3M10 12c3 0 2 6 6 6h4m-3-3 3 3-3 3" /></symbol>
+      <symbol id="icon-ol" viewBox="0 0 24 24"><path d="M4 17V5h5c2 0 3 1 3 2 0-1 1-2 3-2h5v12h-5c-2 0-3 1-3 2 0-1-1-2-3-2zm8-10v12M7 9h2m-2 4h2m6-4h2m-2 4h2" /></symbol>
+      <symbol id="icon-full-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5h5" /></symbol>
+      <symbol id="icon-part-time" viewBox="0 0 24 24"><path d="M12 3v18a9 9 0 1 1 0-18zm4 1 1 .5m3 3 .5 1m.5 3.5v1m-1 3.5-.5 1m-2.5 2-1 .5" /></symbol>
+      <symbol id="icon-distance" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8m-4-4v4m-4-9a6 6 0 0 1 8 0m-6 2a3 3 0 0 1 4 0" /></symbol>
+      <symbol id="icon-blended" viewBox="0 0 24 24"><rect x="3" y="4" width="12" height="7" rx="1" /><path d="M6 14h6m-3-3v3m3 2h9v5h-9zm3-3h3" /></symbol>
+      <symbol id="icon-travel" viewBox="0 0 24 24"><path d="M19 9c0 5-7 11-7 11S5 14 5 9a7 7 0 1 1 14 0Z" /><circle cx="12" cy="9" r="2" /></symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M19 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h15v9a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3V7m18 6h-5a2 2 0 0 0 0 4h5" /></symbol>
+      <symbol id="icon-shortfall" viewBox="0 0 24 24"><path d="M10.3 4.5 3 17a2 2 0 0 0 1.7 3h14.6a2 2 0 0 0 1.7-3L13.7 4.5a2 2 0 0 0-3.4 0ZM12 9v4m0 3h.01" /></symbol>
+      <symbol id="icon-stress" viewBox="0 0 24 24"><path d="M3 13h4l2-5 3 9 3-11 2 7h4M3 4v16h18" /></symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 3c0 5 4 9 9 9-5 0-9 4-9 9 0-5-4-9-9-9 5 0 9-4 9-9zM19 3v4m-2-2h4" /></symbol>
+      <symbol id="icon-retake" viewBox="0 0 24 24"><path d="M4 6h16v14H4zm0 4h16M8 4v4m8-4v4m-6 6H8v-2m0 2a4 4 0 0 1 6-1 3 3 0 0 1 0 4" /></symbol>
+      <symbol id="icon-preference" viewBox="0 0 24 24"><path d="M10 5h10m-10 7h10m-10 7h10M4 8V4l-1 1m0 6h2v2l-2 1v1h2m-2 3h2v4H3m0-2h2" /></symbol>
+      <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z" /></symbol>
+      <symbol id="icon-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M12 4v16M6 9h3m6 0h3M6 13h3m6 0h3" /></symbol>
+      <symbol id="icon-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3m-10-3h10v7H7zm10-3h.01" /></symbol>
+      <symbol id="icon-share" viewBox="0 0 24 24"><path d="m9 15 6-6m-5 8-1.5 1.5a3.5 3.5 0 0 1-5-5L8 9a3.5 3.5 0 0 1 5 0m1-2 1.5-1.5a3.5 3.5 0 0 1 5 5L16 15a3.5 3.5 0 0 1-5 0" /></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 5 5" /></symbol>
+      <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z" /></symbol>
+      <symbol id="icon-theme" viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-10-10 7 7 0 0 0 10 10zM17 3v6m-3-3h6" /></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6" /></symbol>
+      <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6" /></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></symbol>
     </svg>
     <noscript>
       <p>UniPath LK needs JavaScript to compare your Z-score. Nothing you enter leaves your device.</p>

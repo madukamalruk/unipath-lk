@@ -6,6 +6,7 @@ use leptos::prelude::*;
 use unipath_core::eligibility::{Cutoff, Outcome, check, format_ten_thousandths};
 use unipath_core::text::{course_history_path, course_slug, course_title};
 
+use crate::artwork::EmptyShortlistArt;
 use crate::programmes_data::ProgrammeCatalog;
 use crate::results::Catalog;
 use crate::routes::{self, Known};
@@ -200,7 +201,12 @@ pub fn PlanPanel(
                 {move || {
                     let saved = st.saved.get();
                     if saved.is_empty() {
-                        return view! { <p class="empty">"Nothing saved yet."</p> }.into_any();
+                        return view! {
+                            <div class="leaf empty-panel">
+                                <EmptyShortlistArt />
+                                <p class="empty">"Nothing saved yet. Save up to three courses or alternative routes to compare them side by side."</p>
+                            </div>
+                        }.into_any();
                     }
                     let p = profile.get();
                     let known = student.get();
@@ -227,10 +233,12 @@ pub fn PlanPanel(
             </ol>
             <div class="plan__actions no-print">
                 <button class="button" type="button" on:click=move |_| { let _ = window().print(); }>
-                    "Print or save as PDF"
+                    <Icon name="icon-print" />
+                    " Print or save as PDF"
                 </button>
                 <button class="button button--quiet" type="button" on:click=make_link>
-                    "Make a share link"
+                    <Icon name="icon-share" />
+                    " Make a share link"
                 </button>
             </div>
             {move || (!link.get().is_empty()).then(|| view! {

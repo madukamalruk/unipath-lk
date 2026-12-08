@@ -6,38 +6,38 @@ Pairs: 33 x 2 themes. Failures: 0.
 
 | Use | Tokens | Minimum | Light | Dark |
 |-----|--------|---------|-------|------|
-| Body text on page ground | `ink` on `ground` | text 4.5:1 | 14.85:1 pass | 15.45:1 pass |
-| Body text on leaves (rows, form) | `ink` on `surface` | text 4.5:1 | 16.00:1 pass | 14.25:1 pass |
-| Text in sunken areas (table head) | `ink` on `surface-sunken` | text 4.5:1 | 13.75:1 pass | 16.02:1 pass |
-| Secondary text on ground | `ink-muted` on `ground` | text 4.5:1 | 7.19:1 pass | 8.94:1 pass |
-| Secondary text (university names) | `ink-muted` on `surface` | text 4.5:1 | 7.75:1 pass | 8.24:1 pass |
-| Meta text, hints | `ink-faint` on `surface` | text 4.5:1 | 5.45:1 pass | 6.44:1 pass |
-| Meta text on ground (footer) | `ink-faint` on `ground` | text 4.5:1 | 5.06:1 pass | 6.98:1 pass |
-| Wordmark and nav on cover band | `on-shell` on `shell` | text 4.5:1 | 8.73:1 pass | 11.22:1 pass |
-| Secondary nav on cover band | `on-shell-muted` on `shell` | text 4.5:1 | 6.20:1 pass | 6.83:1 pass |
-| Primary button label | `on-action` on `action` | text 4.5:1 | 9.80:1 pass | 9.48:1 pass |
-| Primary button label, hover | `on-action` on `action-hover` | text 4.5:1 | 12.20:1 pass | 11.16:1 pass |
-| Links on leaves | `link` on `surface` | text 4.5:1 | 7.88:1 pass | 9.75:1 pass |
-| Links on ground | `link` on `ground` | text 4.5:1 | 7.31:1 pass | 10.57:1 pass |
-| Source stamp text on leaves | `stamp` on `surface` | text 4.5:1 | 7.57:1 pass | 8.66:1 pass |
-| Source stamp text on stamp tint | `stamp` on `stamp-bg` | text 4.5:1 | 6.69:1 pass | 8.10:1 pass |
-| Badge: Meets last intake's minimum | `meets` on `meets-bg` | text 4.5:1 | 5.58:1 pass | 7.71:1 pass |
-| Margin figure (+0.0052) | `meets` on `surface` | text 4.5:1 | 6.32:1 pass | 9.60:1 pass |
-| Badge: Below by X.XXXX | `below` on `below-bg` | text 4.5:1 | 6.52:1 pass | 7.54:1 pass |
-| Gap figure (-0.0152) | `below` on `surface` | text 4.5:1 | 7.48:1 pass | 8.78:1 pass |
-| Badge: Conditional on aptitude test | `conditional` on `conditional-bg` | text 4.5:1 | 6.61:1 pass | 8.60:1 pass |
-| Aptitude note on leaves | `conditional` on `surface` | text 4.5:1 | 7.47:1 pass | 10.23:1 pass |
-| Badge: No cut-off published (NQC) | `nqc` on `nqc-bg` | text 4.5:1 | 6.66:1 pass | 7.48:1 pass |
-| NQC figure on leaves | `nqc` on `surface` | text 4.5:1 | 7.75:1 pass | 8.83:1 pass |
-| Badge: Sample data | `sample` on `sample-bg` | text 4.5:1 | 6.61:1 pass | 8.60:1 pass |
-| Ledger credit figure | `credit` on `surface` | text 4.5:1 | 6.32:1 pass | 9.60:1 pass |
-| Ledger debit figure | `debit` on `surface` | text 4.5:1 | 7.48:1 pass | 8.78:1 pass |
-| Ledger shortfall balance | `balance-negative` on `balance-negative-bg` | text 4.5:1 | 6.52:1 pass | 7.54:1 pass |
-| Input outline on leaves | `border-control` on `surface` | non-text 3.0:1 | 4.05:1 pass | 4.35:1 pass |
-| Input outline on ground | `border-control` on `ground` | non-text 3.0:1 | 3.76:1 pass | 4.71:1 pass |
-| Primary button edge on leaves | `action` on `surface` | non-text 3.0:1 | 9.41:1 pass | 9.75:1 pass |
-| Focus ring on leaves | `focus` on `surface` | non-text 3.0:1 | 7.57:1 pass | 8.66:1 pass |
-| Focus ring on ground | `focus` on `ground` | non-text 3.0:1 | 7.02:1 pass | 9.39:1 pass |
-| Focus ring on cover band (uses on-shell) | `on-shell` on `shell` | non-text 3.0:1 | 8.73:1 pass | 11.22:1 pass |
+| Body text on page ground | `ink` on `ground` | text 4.5:1 | 14.63:1 pass | 15.82:1 pass |
+| Body text on leaves (rows, form) | `ink` on `surface` | text 4.5:1 | 15.91:1 pass | 14.13:1 pass |
+| Text in sunken areas (table head) | `ink` on `surface-sunken` | text 4.5:1 | 13.90:1 pass | 11.88:1 pass |
+| Secondary text on ground | `ink-muted` on `ground` | text 4.5:1 | 6.17:1 pass | 9.69:1 pass |
+| Secondary text (university names) | `ink-muted` on `surface` | text 4.5:1 | 6.71:1 pass | 8.65:1 pass |
+| Meta text, hints | `ink-faint` on `surface` | text 4.5:1 | 6.71:1 pass | 8.65:1 pass |
+| Meta text on ground (footer) | `ink-faint` on `ground` | text 4.5:1 | 6.17:1 pass | 9.69:1 pass |
+| Wordmark and nav on cover band | `on-shell` on `shell` | text 4.5:1 | 11.53:1 pass | 11.53:1 pass |
+| Secondary nav on cover band | `on-shell-muted` on `shell` | text 4.5:1 | 9.20:1 pass | 9.20:1 pass |
+| Primary button label | `on-action` on `action` | text 4.5:1 | 9.80:1 pass | 9.54:1 pass |
+| Primary button label, hover | `on-action` on `action-hover` | text 4.5:1 | 12.20:1 pass | 8.68:1 pass |
+| Links on leaves | `link` on `surface` | text 4.5:1 | 9.00:1 pass | 10.98:1 pass |
+| Links on ground | `link` on `ground` | text 4.5:1 | 8.27:1 pass | 12.29:1 pass |
+| Source stamp text on leaves | `stamp` on `surface` | text 4.5:1 | 8.71:1 pass | 10.55:1 pass |
+| Source stamp text on stamp tint | `stamp` on `stamp-bg` | text 4.5:1 | 7.18:1 pass | 8.48:1 pass |
+| Badge: Meets last intake's minimum | `meets` on `meets-bg` | text 4.5:1 | 8.40:1 pass | 9.26:1 pass |
+| Margin figure (+0.0052) | `meets` on `surface` | text 4.5:1 | 9.64:1 pass | 12.73:1 pass |
+| Badge: Below by X.XXXX | `below` on `below-bg` | text 4.5:1 | 7.26:1 pass | 8.17:1 pass |
+| Gap figure (-0.0152) | `below` on `surface` | text 4.5:1 | 8.61:1 pass | 10.24:1 pass |
+| Badge: Conditional on aptitude test | `conditional` on `conditional-bg` | text 4.5:1 | 7.59:1 pass | 8.96:1 pass |
+| Aptitude note on leaves | `conditional` on `surface` | text 4.5:1 | 8.90:1 pass | 12.23:1 pass |
+| Badge: No cut-off published (NQC) | `nqc` on `nqc-bg` | text 4.5:1 | 7.78:1 pass | 9.15:1 pass |
+| NQC figure on leaves | `nqc` on `surface` | text 4.5:1 | 9.45:1 pass | 11.37:1 pass |
+| Badge: Sample data | `sample` on `sample-bg` | text 4.5:1 | 7.71:1 pass | 8.84:1 pass |
+| Ledger credit figure | `credit` on `surface` | text 4.5:1 | 5.55:1 pass | 9.11:1 pass |
+| Ledger debit figure | `debit` on `surface` | text 4.5:1 | 8.61:1 pass | 8.67:1 pass |
+| Ledger shortfall balance | `balance-negative` on `balance-negative-bg` | text 4.5:1 | 7.26:1 pass | 6.92:1 pass |
+| Input outline on leaves | `border-control` on `surface` | non-text 3.0:1 | 4.03:1 pass | 5.19:1 pass |
+| Input outline on ground | `border-control` on `ground` | non-text 3.0:1 | 3.70:1 pass | 5.81:1 pass |
+| Primary button edge on leaves | `action` on `surface` | non-text 3.0:1 | 9.80:1 pass | 11.87:1 pass |
+| Focus ring on leaves | `focus` on `surface` | non-text 3.0:1 | 7.30:1 pass | 11.75:1 pass |
+| Focus ring on ground | `focus` on `ground` | non-text 3.0:1 | 6.71:1 pass | 13.16:1 pass |
+| Focus ring on cover band (uses on-shell) | `on-shell` on `shell` | non-text 3.0:1 | 11.53:1 pass | 11.53:1 pass |
 
 `--color-rule` (hairlines) is decorative: rows are also separated by spacing and every control has a `--color-border-control` outline.

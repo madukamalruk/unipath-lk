@@ -111,8 +111,26 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Live: CI green on be6368a; deployed version 330ecb94. Checked with the server directly: the new CSP hash (no `unsafe-inline`) and every other header, `sw.js` version `unipath-b48f5ba9f505` (the same build as the local test), `/changelog/` lists the past-intakes entry. In the browser: the Engineering (Moratuwa) `#history` table with 11 columns and 25 rows, sticky district column, NQC as a word; Sports Science (Kelaniya) says it is in no past intake; the checker (Commerce, Galle, 1.2) shows 66 "Past intakes" links, all to `/courses/<slug>/#history`, 44 px high; footer credit; 0 console errors; a fresh worker install cached all 275 files. The old-to-new worker upgrade was not cleanly observed live (a cache I deleted during the check interrupted it); it was checked locally several times in this step.
   - Dataset follow-up: the UGC also publishes 2021/22 after re-scrutiny (`cutoff_2022/COP_2021_2022-ENGLISH_AR_FINAL_A4.pdf`); the dataset uses the earlier list, so we label it "before re-scrutiny".
 
+## After v1.1 (Steps 13–16: Design Upgrade, Private Providers, Retake & Preference Helpers)
+
+- [x] **13. Design system upgrade, 6-panel workspace & motion** (M) — done locally 2026-12-08 (not yet pushed or deployed)
+  - Goal: transform the plain Passbook layout into an editorial Passbook workspace using the approved ChatGPT Design Handoff (`tokens.css`, 38 SVG icons, 3 editorial SVG illustrations, 4 self-hosted WebP photos, CSS-only motion, sticky 6-tab navigation), while keeping all 169 tests, strict CSP, `token_lint` (0 raw values), WCAG 2.2 AA contrast, and `< 400 KB` gzip initial load intact.
+  - Files: `crates/app/assets/`, `crates/app/style/{tokens,app,pages}.css`, `crates/app/index.html`, `crates/app/src/{main,artwork,workspace,results,routes,cashflow,plan}.rs`, `crates/tools/src/{pages,main}.rs`, `crates/tools/tests/site.rs`.
+  - Verify: `contrast_check.py` (33 pairs × 2 themes, 0 failures), `token_lint.py` (0 raw values), `fmt`, `clippy -D warnings` (native + wasm), `cargo test --workspace`, `validate`, `trunk build --release`, `wrangler dev` browser check at 375 px and 1280 px (light & dark, 0 CSP errors, 0 horizontal overflow, single `<select>` chevron, `/photography/` and course pages verified).
+
+- [ ] **14. Expanded private universities & institutes directory** (L)
+  - Goal: add sourced programmes, entry rules, campuses, recognition notes, and published LKR fees (explicitly `Unknown` where unpublished) for SLIIT, NIBM, ICBT, IIT, NSBM, APIIT, CINEC, Horizon, plus existing OUSL, SLIATE, UoVT; add searchable/filterable provider directory UI (`state`, `public technical/vocational`, `non-state`) with `state-campus.webp` and `private-campus.webp`.
+  - Verify: official `source_url` + `checked_on` on every record in `data/sources.json`, strict TDD in `core`/`tools`, zero invented fees.
+
+- [ ] **15. Retake decision aid (PRD F9)** (M)
+  - Goal: pure `crates/core/src/retake.rs` (TDD first) comparing "Start a route now" vs "Wait & retake A/L", tracking preparation months, costs, **monthly income forgone** separately (never double-counted), official UGC sitting-limit rules, and backup route reminder, wired into the `#retake` panel with `retake.svg`.
+  - Verify: TDD core tests (negative/zero/positive monthly income difference, incomplete attempt history, separate cost lines), browser check at 375 px and 1280 px.
+
+- [ ] **16. Preference order helper (PRD F10) & flagship release** (M)
+  - Goal: verify official UGC handbook preference rules, build pure `crates/core/src/preferences.rs` (TDD first — Uni-Code/course ranking, aptitude deadlines, all-island vs district warnings), wire accessible ordered list (`Move up` / `Move down` + `aria-live` + focus retention + draft save/print), full security/a11y/PWA audit, and live `wrangler deploy`.
+
 ## Later ideas
-Preference order helper, retake decision aid (with monthly income forgone as its own optional line), IFSLS loan calculator, Sinhala and Tamil UI.
+IFSLS loan calculator, Sinhala and Tamil UI.
 
 ## Candidate project skills (create only after the pattern repeats twice)
 - `add-data-source`: download, hash, import, validate, attribute.

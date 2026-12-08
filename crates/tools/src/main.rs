@@ -207,6 +207,7 @@ fn write_pages(root: &Path, out: &Path) -> Result<(), Vec<String>> {
     let course_pages = built.len() - 1;
     let changelog = site::parse_changelog(&read(root, CHANGELOG)?)?;
     built.push(pages::changelog_page(&site, &changelog));
+    built.push(pages::photography_page(&site));
     for page in &built {
         let path = out.join(&page.path);
         if let Some(dir) = path.parent() {

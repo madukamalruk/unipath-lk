@@ -150,10 +150,12 @@ fn head(title: &str, description: &str, canonical: &str) -> String {
 </svg>
 <header class="shell">
 <div class="shell__inner">
-<a class="wordmark" href="/">UniPath <span>LK</span></a>
+<a class="wordmark" href="/"><img src="/assets/mark.svg" width="32" height="32" alt="">UniPath <span>LK</span></a>
 <nav class="nav" aria-label="Main">
 <a href="/">Z-score checker</a>
 <a href="/courses/"{current}>Course pages</a>
+<a href="/photography/"{photo_current}>Photography</a>
+<a href="/changelog/"{changelog_current}>Changelog</a>
 </nav>
 </div>
 </header>
@@ -162,6 +164,16 @@ fn head(title: &str, description: &str, canonical: &str) -> String {
         description = esc(description),
         canonical = esc(canonical),
         current = if canonical == "/courses/" {
+            r#" aria-current="page""#
+        } else {
+            ""
+        },
+        photo_current = if canonical == "/photography/" {
+            r#" aria-current="page""#
+        } else {
+            ""
+        },
+        changelog_current = if canonical == "/changelog/" {
             r#" aria-current="page""#
         } else {
             ""
@@ -180,7 +192,7 @@ fn footer(site: &SiteData, about: &str) -> String {
 <p>Cut-off data: <a href="{DATASET_URL}" rel="noopener">Sri Lanka university cut-off marks</a> by Hirantha Sandaruwan Lakshan, licensed under <a href="{LICENCE_URL}" rel="noopener">CC BY 4.0</a>. Changes: converted to exact figures, checked cell by cell against the <a href="{ugc}" rel="noopener">official UGC PDF</a>, aptitude-test marks corrected on 4 courses. Which streams may apply and A/L subject rules: <a href="{handbook}" rel="noopener">UGC Student Handbook 2025/26</a>.</p>
 <p>Past intakes (2016/17 to 2024/25): <a href="{HISTORY_DATASET_URL}" rel="noopener">Sri Lanka UGC cut-offs dataset</a> (MIT), extracted from the official UGC PDFs and spot-checked, not checked cell by cell.</p>
 <p>UniPath LK shows historical cut-offs. It does not predict or guarantee selection.</p>
-<p><a href="{report}" rel="noopener">Report an error on this page</a> (opens GitHub; do not include your results) · <a href="/changelog/">Data changelog</a></p>
+<p><a href="{report}" rel="noopener">Report an error on this page</a> (opens GitHub; do not include your results) · <a href="/changelog/">Data changelog</a> · <a href="/photography/">Photography credits</a></p>
 </footer>
 </body>
 </html>
@@ -222,6 +234,65 @@ pub fn changelog_page(site: &SiteData, entries: &[ChangeEntry]) -> Page {
     html.push_str(&footer(site, "Data changelog"));
     Page {
         path: "changelog/index.html".to_string(),
+        html,
+    }
+}
+
+/// `photography/index.html`: photographers, source links and licences for
+/// every self-hosted WebP photograph. Required for CC BY-SA 4.0 attribution.
+pub fn photography_page(site: &SiteData) -> Page {
+    let mut html = head(
+        "Photography credits · UniPath LK",
+        "Photographers, original sources, and licences for the images used by UniPath LK.",
+        "/photography/",
+    );
+    html.push_str(
+        r#"<main class="page course-index" id="main">
+<div>
+<h1 class="page-title">Photography credits</h1>
+<p class="lede">Photographers, original sources, and licences for the self-hosted images used by UniPath LK. Adapted files remain under their stated licences.</p>
+</div>
+<div class="photo-grid">
+<article class="leaf photo-card">
+<img class="card-photo" src="/assets/hero-students.webp" width="960" height="640" loading="lazy" decoding="async" alt="Three students working together outdoors with a laptop and books">
+<div class="photo-card__body">
+<h2>Students studying outdoors</h2>
+<p>Illustrative photo taken in India. Photograph by <a href="https://www.pexels.com/photo/indian-students-doing-homework-in-campus-meadow-4622108/" rel="noopener">Kiran Pokuri Photography</a>.</p>
+<p class="hint"><a href="https://www.pexels.com/license/" rel="noopener">Pexels License</a>. Resized and converted to WebP.</p>
+</div>
+</article>
+<article class="leaf photo-card">
+<img class="card-photo" src="/assets/state-campus.webp" width="816" height="500" loading="lazy" decoding="async" alt="University of Peradeniya campus grounds at sunset">
+<div class="photo-card__body">
+<h2>University of Peradeniya</h2>
+<p>Campus grounds at sunset. Photograph by <a href="https://commons.wikimedia.org/wiki/File:Peradeniya_campus.jpg" rel="noopener">Ruwan 14</a>.</p>
+<p class="hint"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Cropped, resized, and converted to WebP. The adapted photo is available under the same licence.</p>
+</div>
+</article>
+<article class="leaf photo-card">
+<img class="card-photo" src="/assets/private-campus.webp" width="816" height="500" loading="lazy" decoding="async" alt="Aerial view of the NSBM Green University campus in Sri Lanka">
+<div class="photo-card__body">
+<h2>NSBM Green University</h2>
+<p>An aerial photograph of the campus. Photograph by <a href="https://commons.wikimedia.org/wiki/File:NSBM_Green_University_Sri_Lanka.jpg" rel="noopener">Osanda97</a>.</p>
+<p class="hint"><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Cropped, resized, and converted to WebP. The adapted photo is available under the same licence.</p>
+</div>
+</article>
+<article class="leaf photo-card">
+<img class="card-photo" src="/assets/planning-desk.webp" width="720" height="432" loading="lazy" decoding="async" alt="A calculator, pen, and financial report on a wooden desk">
+<div class="photo-card__body">
+<h2>Budget planning</h2>
+<p>An illustrative desk setup. Photograph by <a href="https://www.pexels.com/photo/office-desk-with-calculator-and-financial-report-33175669/" rel="noopener">Bia Limova</a>.</p>
+<p class="hint"><a href="https://www.pexels.com/license/" rel="noopener">Pexels License</a>. Cropped, resized, and converted to WebP.</p>
+</div>
+</article>
+</div>
+<p><a href="/">Return to planner</a></p>
+</main>
+"#,
+    );
+    html.push_str(&footer(site, "Photography credits"));
+    Page {
+        path: "photography/index.html".to_string(),
         html,
     }
 }

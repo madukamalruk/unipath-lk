@@ -4,6 +4,7 @@
 #[path = "../../tools/src/requirements_data.rs"]
 mod requirements_data;
 // Same sharing as above, for the programmes and progressions file.
+mod artwork;
 mod cashflow;
 mod plan;
 #[allow(dead_code)]
@@ -13,8 +14,9 @@ mod results;
 mod routes;
 mod search;
 mod share;
+mod workspace;
 
-use leptos::ev::SubmitEvent;
+use leptos::ev::{KeyboardEvent, SubmitEvent};
 use leptos::prelude::*;
 use unipath_core::eligibility::{Cutoff, District, Outcome, ZScore, ZScoreError};
 use unipath_core::requirements::{
@@ -24,6 +26,7 @@ use unipath_core::streams::Stream;
 
 use results::{Catalog, Groups, Row, grouped_with};
 use unipath_core::text::{course_history_path, course_slug, course_title, long_date};
+use workspace::Tab;
 
 /// Publication date of the UGC cut-off PDF (see data/sources.json).
 const UGC_PUBLISHED: &str = "31 Jul 2026";
@@ -41,7 +44,8 @@ fn main() {
 fn App() -> impl IntoView {
     // A share link's fragment wins; otherwise a shortlist the student chose
     // to keep on this device.
-    let mut shared = share::decode(&window().location().hash().unwrap_or_default());
+    let hash = window().location().hash().unwrap_or_default();
+    let mut shared = share::decode(&hash);
     let kept = share::load();
     if shared.saved.is_empty() {
         shared.saved = kept.clone().unwrap_or_default();
@@ -49,6 +53,8 @@ fn App() -> impl IntoView {
     let state = share::State::new(&shared);
     state.keep.set(kept.is_some());
     provide_context(state);
+    let active_tab = RwSignal::new(Tab::from_hash(&hash).unwrap_or(Tab::Checker));
+    provide_context(active_tab);
     let body = match Catalog::embedded() {
         // The catalogue lives as long as the page; leaking gives the
         // closures below a plain `&'static` to read from.
@@ -58,7 +64,7 @@ fn App() -> impl IntoView {
         })
         .into_any(),
         Err(e) => view! {
-            <main class="page">
+            <main class="page" id="main">
                 <div class="notice" role="alert">
                     <p><strong>"The cut-off data could not be read."</strong>" "{e}</p>
                 </div>
@@ -67,7 +73,10 @@ fn App() -> impl IntoView {
         .into_any(),
     };
     view! {
+        <a class="skip-link" href="#main">"Skip to planning tools"</a>
         <Shell />
+        <Hero />
+        <TabRail />
         {body}
         <Footer />
     }
@@ -111,18 +120,134 @@ fn Shell() -> impl IntoView {
     view! {
         <header class="shell">
             <div class="shell__inner">
-                <a class="wordmark" href="/">"UniPath "<span>"LK"</span></a>
+                <a class="wordmark" href="/">
+                    <img src="/assets/mark.svg" width="32" height="32" alt="" />
+                    <span>"UniPath "<em>"LK"</em></span>
+                </a>
                 <nav class="nav" aria-label="Main">
-                    <a href="/" aria-current="page">"Z-score checker"</a>
+                    <a href="/" aria-current="page">"Planner"</a>
                     <a href="/courses/">"Course pages"</a>
+                    <a href="/photography/">"Photography"</a>
+                    <a href="/changelog/">"Changelog"</a>
                 </nav>
                 <button class="theme-toggle" type="button" on:click=next>
-                    <svg class="icon" aria-hidden="true"><use href="#i-theme"></use></svg>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-theme"></use></svg>
                     <span class="visually-hidden">"Colour theme: "</span>
                     {label}
                 </button>
             </div>
         </header>
+    }
+}
+
+#[component]
+fn Hero() -> impl IntoView {
+    view! {
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__inner">
+                <div class="hero__copy">
+                    <h1 id="hero-title">"Plan your next step after A/L."</h1>
+                    <p class="hero__lede">
+                        "Compare your Z-score against last intake's minimums across 260 university choices, check alternative routes, and map out your monthly costs."
+                    </p>
+                    <div class="hero__actions">
+                        <button
+                            type="button"
+                            class="button hero__cta"
+                            on:click=move |_| routes::focus_tab(Tab::Checker, "stream")
+                        >
+                            <Icon name="icon-zscore" />
+                            <span>"Check my Z-score"</span>
+                        </button>
+                        <a class="hero__link" href="/courses/">"Browse 260 course pages"</a>
+                    </div>
+                </div>
+                <div class="hero__visual">
+                    <artwork::PathwaysArt />
+                    <figure class="hero__photo">
+                        <img
+                            src="/assets/hero-students.webp"
+                            width="960"
+                            height="640"
+                            decoding="async"
+                            alt="Students working together outdoors with a laptop and notebooks"
+                        />
+                        <figcaption>
+                            <span>"Illustrative photo · "</span>
+                            <a href="/photography/">"Credits"</a>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    }
+}
+
+#[component]
+fn TabRail() -> impl IntoView {
+    let active_tab = expect_context::<RwSignal<Tab>>();
+    let st = expect_context::<share::State>();
+    let pill = move || {
+        let stream = Stream::from_id(&st.stream.get()).map(|s| s.name());
+        let district = st.district.get();
+        let z = st.z.get();
+        match (stream, district.is_empty(), z.trim().is_empty()) {
+            (Some(s), false, false) => format!("{s} · {district} · Z {}", minus(z.trim())),
+            (Some(s), false, true) => format!("{s} · {district}"),
+            _ => "Set up your A/L profile".to_string(),
+        }
+    };
+    let on_key = move |ev: KeyboardEvent, idx: usize| {
+        let next_idx = match ev.key().as_str() {
+            "ArrowRight" => (idx + 1) % Tab::ALL.len(),
+            "ArrowLeft" => (idx + Tab::ALL.len() - 1) % Tab::ALL.len(),
+            "Home" => 0,
+            "End" => Tab::ALL.len() - 1,
+            _ => return,
+        };
+        ev.prevent_default();
+        let tab = Tab::ALL[next_idx];
+        active_tab.set(tab);
+        routes::focus(&format!("tab-{}", tab.id()));
+    };
+    view! {
+        <div class="tabrail">
+            <div class="tabrail__inner">
+                <div class="workspace-tabs" role="tablist" aria-label="Planning tools">
+                    {Tab::ALL
+                        .into_iter()
+                        .enumerate()
+                        .map(|(idx, tab)| {
+                            let is_active = move || active_tab.get() == tab;
+                            view! {
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    id=format!("tab-{}", tab.id())
+                                    class="workspace-tab"
+                                    aria-selected=move || is_active().to_string()
+                                    aria-controls=format!("panel-{}", tab.id())
+                                    tabindex=move || if is_active() { "0" } else { "-1" }
+                                    on:click=move |_| active_tab.set(tab)
+                                    on:keydown=move |ev| on_key(ev, idx)
+                                >
+                                    <Icon name=tab.icon() />
+                                    <span>{tab.label()}</span>
+                                </button>
+                            }
+                        })
+                        .collect_view()}
+                </div>
+                <button
+                    type="button"
+                    class="button button--quiet profile-pill"
+                    on:click=move |_| routes::focus_tab(Tab::Checker, "stream")
+                >
+                    <Icon name="icon-ol" />
+                    <span>{pill}</span>
+                </button>
+            </div>
+        </div>
     }
 }
 
@@ -244,11 +369,19 @@ fn Checker(
         apply();
     }
 
+    let active_tab = expect_context::<RwSignal<Tab>>();
     view! {
         <main class="page" id="main">
-            <div class="layout-split">
-                <div class="sticky">
-                    <h1 class="page-title">"Check your Z-score"</h1>
+            <div
+                id="panel-checker"
+                class="panel"
+                role="tabpanel"
+                aria-labelledby="tab-checker"
+                hidden=move || active_tab.get() != Tab::Checker
+            >
+                <div class="layout-split">
+                    <div class="sticky">
+                        <h2 class="page-title" id="checker-title">"Check your Z-score"</h2>
                     <form class="leaf form" aria-label="Your details" novalidate on:submit=on_submit>
                         <div class="field">
                             <label for="stream">"Stream"</label>
@@ -397,12 +530,140 @@ fn Checker(
                             " Some courses are not taught in all three languages. You may not be selected for such a course at some universities even if you reach the minimum Z-score."
                         </p>
                     </div>
-                    {routes_view}
-                    <cashflow::CashFlowPanel />
                 </section>
+                </div>
             </div>
-            <plan::PlanPanel catalog programmes=progs profile=profile.into() student />
+            <div
+                id="panel-routes"
+                class="panel"
+                role="tabpanel"
+                aria-labelledby="tab-routes"
+                hidden=move || active_tab.get() != Tab::Routes
+            >
+                {routes_view}
+            </div>
+            <div
+                id="panel-budget"
+                class="panel"
+                role="tabpanel"
+                aria-labelledby="tab-budget"
+                hidden=move || active_tab.get() != Tab::Budget
+            >
+                <cashflow::CashFlowPanel />
+            </div>
+            <div
+                id="panel-plan"
+                class="panel panel--plan"
+                role="tabpanel"
+                aria-labelledby="tab-plan"
+                hidden=move || active_tab.get() != Tab::Plan
+            >
+                <plan::PlanPanel catalog programmes=progs profile=profile.into() student />
+            </div>
+            <div
+                id="panel-retake"
+                class="panel"
+                role="tabpanel"
+                aria-labelledby="tab-retake"
+                hidden=move || active_tab.get() != Tab::Retake
+            >
+                <RetakePreview />
+            </div>
+            <div
+                id="panel-preferences"
+                class="panel"
+                role="tabpanel"
+                aria-labelledby="tab-preferences"
+                hidden=move || active_tab.get() != Tab::Preferences
+            >
+                <PreferencesPreview />
+            </div>
         </main>
+    }
+}
+
+#[component]
+fn RetakePreview() -> impl IntoView {
+    let active_tab = expect_context::<RwSignal<Tab>>();
+    view! {
+        <section class="preview-panel" aria-labelledby="retake-title">
+            <h2 class="section-title" id="retake-title">"Retake decision aid"</h2>
+            <p class="group__note">
+                "Compare starting an alternative route now against waiting to retake your G.C.E. A/L, including preparation costs and monthly income forgone."
+            </p>
+            <div class="leaf preview-card">
+                <div class="art-frame">
+                    <artwork::RetakeArt />
+                </div>
+                <div class="preview-card__body">
+                    <span class="badge badge--unknown">
+                        <Icon name="icon-retake" />
+                        "Scheduled in Step 15"
+                    </span>
+                    <p>
+                        "The full side-by-side retake calculator (preparation months, tuition cost, separate monthly income forgone, and UGC sitting-limit facts) is the next release step."
+                    </p>
+                    <div class="plan__actions">
+                        <button type="button" class="button" on:click=move |_| active_tab.set(Tab::Routes)>
+                            <Icon name="icon-pathway" />
+                            " Explore routes you can start now"
+                        </button>
+                        <button type="button" class="button button--quiet" on:click=move |_| active_tab.set(Tab::Budget)>
+                            <Icon name="icon-wallet" />
+                            " Check monthly budget"
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    }
+}
+
+#[component]
+fn PreferencesPreview() -> impl IntoView {
+    let active_tab = expect_context::<RwSignal<Tab>>();
+    let st = expect_context::<share::State>();
+    let count = move || {
+        st.saved
+            .get()
+            .iter()
+            .filter(|item| matches!(item, Saved::Course(_)))
+            .count()
+    };
+    view! {
+        <section class="preview-panel" aria-labelledby="preferences-title">
+            <h2 class="section-title" id="preferences-title">"Preference order helper"</h2>
+            <p class="group__note">
+                "Build a ranked draft of your UGC course choices, inspect aptitude-test deadlines, and check all-island vs district quota warnings before submitting."
+            </p>
+            <div class="leaf preview-card">
+                <div class="art-frame art-frame--compact">
+                    <artwork::EmptyShortlistArt />
+                </div>
+                <div class="preview-card__body">
+                    <span class="badge badge--unknown">
+                        <Icon name="icon-preference" />
+                        "Scheduled in Step 16"
+                    </span>
+                    <p>
+                        {move || format!(
+                            "You currently have {} university course(s) saved in your shortlist. Shortlist your top courses in the Z-score checker now so they are ready to rank.",
+                            count()
+                        )}
+                    </p>
+                    <div class="plan__actions">
+                        <button type="button" class="button" on:click=move |_| routes::focus_tab(Tab::Checker, "stream")>
+                            <Icon name="icon-zscore" />
+                            " Go to Z-score checker"
+                        </button>
+                        <button type="button" class="button button--quiet" on:click=move |_| active_tab.set(Tab::Plan)>
+                            <Icon name="icon-compare" />
+                            " View shortlist"
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
     }
 }
 
@@ -553,7 +814,7 @@ fn GapRoutes(open: Signal<Vec<(String, String, usize)>>) -> impl IntoView {
                 <p class="gap">
                     <Icon name="i-info" />
                     " No other route meets every checked rule with your details yet. "
-                    <button type="button" class="link-button" on:click=move |_| routes::focus("routes-title")>
+                    <button type="button" class="link-button" on:click=move |_| routes::focus_tab(Tab::Routes, "routes-title")>
                         "See other routes"
                     </button>
                     " for ones that may open with O/L grades, a study mode or travel range."
@@ -576,7 +837,7 @@ fn GapRoutes(open: Signal<Vec<(String, String, usize)>>) -> impl IntoView {
                                     class="link-button"
                                     on:click=move |_| {
                                         st.area.set(id.clone());
-                                        routes::focus("routes-title");
+                                        routes::focus_tab(Tab::Routes, "routes-title");
                                     }
                                 >
                                     {format!("{name} ({n})")}
@@ -947,6 +1208,8 @@ fn Footer() -> impl IntoView {
                 <a href=unipath_core::text::report_url("Z-score checker") rel="noopener">"Report an error"</a>
                 " (opens GitHub; do not include your results) · "
                 <a href="/changelog/">"Data changelog"</a>
+                " · "
+                <a href="/photography/">"Photography credits"</a>
             </p>
         </footer>
     }

@@ -272,6 +272,14 @@ pub fn CashFlowPanel() -> impl IntoView {
     };
 
     view! {
+        <figure class="leaf photo-card photo-card--inline">
+            <img class="card-photo" src="/assets/planning-desk.webp" width="720" height="432" loading="lazy" decoding="async" alt="A calculator, pen, and financial report on a wooden desk" />
+            <figcaption class="photo-card__body">
+                <strong>"Monthly cash-flow passbook"</strong>
+                <span class="hint">"Track upfront deposits, monthly living, and travel separately to spot shortfalls before you commit. "</span>
+                <a href="/photography/">"Photography credits"</a>
+            </figcaption>
+        </figure>
         <section class="cashflow" aria-labelledby="cashflow-title">
             <h2 class="section-title" id="cashflow-title">"Can you afford it?"</h2>
             <p class="group__note">

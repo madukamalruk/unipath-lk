@@ -3,6 +3,7 @@
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
+use unipath_tools::history_data::{CutoffHistory, HISTORY};
 use unipath_tools::pages::{self, Page, SITE_URL, SiteData};
 use unipath_tools::requirements_data::{self, RequirementsCatalog};
 use unipath_tools::{
@@ -21,6 +22,7 @@ struct Real {
     cutoffs: CuratedCutoffs,
     streams: CourseStreams,
     requirements: RequirementsCatalog,
+    history: CutoffHistory,
 }
 
 fn real() -> Real {
@@ -28,6 +30,7 @@ fn real() -> Real {
         cutoffs: serde_json::from_str(&read(CURATED_CUTOFFS)).expect("cutoffs"),
         streams: serde_json::from_str(&read(COURSE_STREAMS)).expect("streams"),
         requirements: requirements_data::parse(&read(REQUIREMENTS)).expect("requirements"),
+        history: serde_json::from_str(&read(HISTORY)).expect("history"),
     }
 }
 
@@ -37,6 +40,7 @@ fn site(r: &Real) -> SiteData<'_> {
         streams: &r.streams,
         requirements: &r.requirements,
         ugc_published_on: "2026-07-31",
+        history: &r.history,
     }
 }
 
@@ -85,6 +89,8 @@ fn g11_one_page_per_row_plus_index() {
             "{}",
             p.path
         );
+        // Past intakes: a keyboard-scrollable region that "Past intakes" links to.
+        assert!(p.html.contains("id=\"history\""), "{}", p.path);
     }
 }
 
@@ -190,4 +196,132 @@ fn g11_published_date_comes_from_sources() {
         unipath_tools::ugc_published_on(&read(SOURCES)).expect("date"),
         "2026-07-31"
     );
+}
+
+// Case G14: past intakes on the course pages (build time only; never in the WASM).
+
+fn history_section(html: &str) -> &str {
+    let start = html.find("id=\"history\"").expect("history section");
+    let end = html[start..].find("</section>").expect("section end");
+    &html[start..start + end]
+}
+
+#[test]
+fn g14_past_intakes_table_newest_first_with_sticky_districts() {
+    let r = real();
+    let pages = pages::build_pages(&site(&r)).expect("pages");
+    let p = page(&pages, "courses/medicine-university-of-colombo/index.html");
+    let h = history_section(&p.html);
+    // Scrolls inside a focusable, labelled region instead of widening the page.
+    assert!(h.contains(
+        "<div class=\"history-scroll\" role=\"region\" aria-labelledby=\"history-title\" tabindex=\"0\">"
+    ));
+    // The caption names the table for screen readers; a caption is as wide as
+    // the table, so the visible hint sits outside the scrolling box.
+    assert!(h.contains("<caption class=\"visually-hidden\">Minimum Z-score by district"));
+    assert!(h.contains("<p class=\"history-hint\">"));
+    let order: Vec<usize> = [
+        "2025/26",
+        "2024/25",
+        "2023/24",
+        "2022/23",
+        "2021/22",
+        "2020/21 New",
+        "2019/20 New",
+        "2019/20 Old",
+        "2018/19",
+        "2016/17",
+    ]
+    .iter()
+    .map(|l| {
+        h.find(&format!("<th scope=\"col\" class=\"num\">{l}</th>"))
+            .unwrap_or_else(|| panic!("no column {l}"))
+    })
+    .collect();
+    assert!(order.windows(2).all(|w| w[0] < w[1]), "newest first");
+    assert_eq!(
+        h.matches("<th scope=\"row\" class=\"history__district\">")
+            .count(),
+        25
+    );
+    // 2024/25 Colombo, spot-checked against the UGC PDF.
+    assert!(h.contains(
+        "<th scope=\"row\" class=\"history__district\">Colombo</th><td class=\"num figure\">"
+    ));
+    let colombo = &h[h.find(">Colombo</th>").expect("Colombo row")..];
+    let colombo = &colombo[..colombo.find("</tr>").expect("row end")];
+    assert_eq!(colombo.matches("<td").count(), 10);
+    assert!(colombo.contains("<td class=\"num figure\">2.3517</td>"));
+}
+
+#[test]
+fn g14_nqc_and_not_listed_are_words_never_numbers() {
+    let r = real();
+    let pages = pages::build_pages(&site(&r)).expect("pages");
+    let p = page(
+        &pages,
+        "courses/engineering-university-of-moratuwa/index.html",
+    );
+    let h = history_section(&p.html);
+    let mannar = &h[h.find(">Mannar</th>").expect("Mannar row")..];
+    let mannar = &mannar[..mannar.find("</tr>").expect("row end")];
+    // 2025/26 and 2024/25 have no qualified candidate from Mannar.
+    assert!(mannar.contains(
+        "<td class=\"num history__word\"><abbr title=\"No Qualified Candidates\">NQC</abbr></td>"
+    ));
+    assert!(!mannar.contains(">0.0000<"));
+    // A legend explains both words with an icon and text, not colour.
+    assert!(h.contains("<dl class=\"legend\">"));
+    assert!(h.contains("Not listed"));
+    assert!(h.contains("No Qualified Candidates"));
+    assert!(h.contains("#i-nqc"));
+    // A course missing from an intake shows "Not listed" in every district.
+    let p = page(&pages, "courses/medicine-university-of-colombo/index.html");
+    assert!(!history_section(&p.html).contains("history__none"));
+    let gis = page(
+        &pages,
+        "courses/geographical-information-systems-university-of-ruhuna/index.html",
+    );
+    let h = history_section(&gis.html);
+    assert!(h.contains("not in any past intake"));
+    assert!(!h.contains("history-scroll"), "no table of dashes");
+    let (slug, rows) = r
+        .history
+        .courses
+        .iter()
+        .find(|(_, rows)| rows[8].is_none() && rows[0].is_some())
+        .expect("a course not listed in 2016/17");
+    let missing = rows.iter().filter(|r| r.is_none()).count();
+    let h = history_section(&page(&pages, &format!("courses/{slug}/index.html")).html);
+    let none = "<td class=\"num history__none\"><span aria-hidden=\"true\">–</span><span class=\"visually-hidden\">Not listed</span></td>";
+    assert_eq!(h.matches(none).count(), 25 * missing, "{slug}");
+}
+
+#[test]
+fn g14_notes_sources_and_no_prediction() {
+    let r = real();
+    let pages = pages::build_pages(&site(&r)).expect("pages");
+    let p = page(&pages, "courses/medicine-university-of-colombo/index.html");
+    let h = history_section(&p.html);
+    assert!(h.contains("not a prediction"));
+    assert!(h.contains("2021/22 figures are from before re-scrutiny"));
+    assert!(h.contains("2017/18"));
+    assert!(h.contains("old-syllabus"));
+    assert!(
+        h.contains(
+            &r.history
+                .verification
+                .replace("docs/history-spot-check.md", "")[..40]
+        )
+    );
+    for i in &r.history.intakes {
+        assert!(
+            h.contains(&format!("href=\"{}\"", i.source_url)),
+            "{}",
+            i.label
+        );
+        assert!(h.contains(&i.exam), "{}", i.exam);
+    }
+    assert!(h.contains("madukamalruk/sri-lanka-ugc-cutoffs-dataset"));
+    assert!(h.contains("MIT"));
 }

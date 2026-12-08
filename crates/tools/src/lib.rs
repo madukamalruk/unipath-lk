@@ -17,6 +17,7 @@ pub const COURSE_STREAMS: &str = "data/curated/course-streams.json";
 pub const REQUIREMENTS: &str = "data/curated/requirements/requirements-2025-2026.json";
 pub const PROGRAMMES: &str = "data/curated/programmes/programmes-2026.json";
 
+pub mod history_data;
 pub mod pages;
 pub mod programmes_data;
 pub mod requirements_data;

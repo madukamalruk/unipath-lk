@@ -6,10 +6,10 @@ use std::process::ExitCode;
 use sha2::{Digest, Sha256};
 use unipath_tools::{
     CORRECTIONS, COURSE_STREAMS, CURATED_CUTOFFS, CourseStreams, CuratedCutoffs, FileCheck,
-    PROGRAMMES, RAW_CUTOFFS, REQUIREMENTS, SOURCES, apply_corrections, import_dataset, pages,
-    requirements_data, site, to_curated_json, ugc_published_on, ugc_source_url,
-    validate_course_streams, validate_cutoffs, validate_programmes, validate_requirements,
-    validate_sources,
+    PROGRAMMES, RAW_CUTOFFS, REQUIREMENTS, SOURCES, apply_corrections, history_data,
+    import_dataset, pages, requirements_data, site, to_curated_json, ugc_published_on,
+    ugc_source_url, validate_course_streams, validate_cutoffs, validate_programmes,
+    validate_requirements, validate_sources,
 };
 
 const CHANGELOG: &str = "data/changelog.json";
@@ -18,6 +18,7 @@ const USAGE: &str = "Usage: unipath-tools <command>
 
 Commands:
   import     data/raw dataset + data/corrections -> data/curated/cutoffs-2025-2026.json
+  import-history  data/raw/ugc-history -> data/curated/history/cutoffs-history.json (past intakes)
   validate   check data/sources.json, raw file hashes, cut-offs, stream map, requirements and programmes
   pages DIR  after trunk build: course pages, changelog, sitemap, robots.txt, CSP in _headers, sw.js";
 
@@ -29,6 +30,7 @@ fn main() -> ExitCode {
     }
     let result = match std::env::args().nth(1).as_deref() {
         Some("import") => import(root),
+        Some("import-history") => import_history(root),
         Some("validate") => validate(root),
         Some("pages") => match std::env::args().nth(2) {
             Some(dir) => write_pages(root, Path::new(&dir)),
@@ -77,6 +79,24 @@ fn import(root: &Path) -> Result<(), Vec<String>> {
     println!(
         "wrote {CURATED_CUTOFFS} ({} courses, {applied} corrections applied)",
         curated.courses.len()
+    );
+    Ok(())
+}
+
+fn import_history(root: &Path) -> Result<(), Vec<String>> {
+    let curated: CuratedCutoffs = serde_json::from_str(&read(root, CURATED_CUTOFFS)?)
+        .map_err(|e| vec![format!("{CURATED_CUTOFFS}: {e}")])?;
+    let h = history_data::build_history(root, &read(root, SOURCES)?, &curated)?;
+    let out = root.join(history_data::HISTORY);
+    if let Some(dir) = out.parent() {
+        std::fs::create_dir_all(dir).map_err(|e| vec![e.to_string()])?;
+    }
+    std::fs::write(&out, history_data::to_history_json(&h)).map_err(|e| vec![e.to_string()])?;
+    println!(
+        "wrote {} ({} past intakes, {} courses)",
+        history_data::HISTORY,
+        h.intakes.len(),
+        h.courses.len()
     );
     Ok(())
 }
@@ -136,6 +156,20 @@ fn validate(root: &Path) -> Result<(), Vec<String>> {
         "ok    {PROGRAMMES}: {} programmes ({} A/L rules encoded, {} not encoded), {} stated progressions",
         p.programmes, p.encoded, p.unencoded, p.progressions
     );
+    let h = history_data::validate_history(
+        root,
+        &read(root, SOURCES)?,
+        &curated,
+        &read(root, history_data::HISTORY)?,
+    )?;
+    println!(
+        "ok    {}: {} past intakes, {} courses, {} listed course-intakes; dataset 2025/26 = ours ({} cells)",
+        history_data::HISTORY,
+        h.intakes,
+        h.courses,
+        h.listed,
+        h.latest_cells_checked
+    );
     let log = site::parse_changelog(&read(root, CHANGELOG)?)?;
     println!(
         "ok    {CHANGELOG}: {} entries, dated, newest first",
@@ -159,11 +193,15 @@ fn write_pages(root: &Path, out: &Path) -> Result<(), Vec<String>> {
         .map_err(|e| vec![format!("{COURSE_STREAMS}: {e}")])?;
     let requirements = requirements_data::parse(&read(root, REQUIREMENTS)?)?;
     let published = ugc_published_on(&read(root, SOURCES)?).map_err(|e| vec![e])?;
+    let history: history_data::CutoffHistory =
+        serde_json::from_str(&read(root, history_data::HISTORY)?)
+            .map_err(|e| vec![format!("{}: {e}", history_data::HISTORY)])?;
     let site = pages::SiteData {
         cutoffs: &cutoffs,
         streams: &streams,
         requirements: &requirements,
         ugc_published_on: &published,
+        history: &history,
     };
     let mut built = pages::build_pages(&site)?;
     let course_pages = built.len() - 1;

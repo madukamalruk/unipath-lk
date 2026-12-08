@@ -98,8 +98,20 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Measured with `npx wrangler dev`: every header present, 0 CSP violations in the console through a full check; app and `/changelog/` load with the server stopped; a new `sw.js` replaced the old cache (`92ee41aefe00` → `f18961d7ea8a`); 286.0 KB gzip first load; at 375 px no horizontal scroll; no unlabelled controls, images without alt or unnamed buttons. fmt, clippy (native and wasm), 157 tests, validate, token_lint, contrast all pass. Security review: inline (CSP, worker scope, report link content, changelog link scheme, which is now https-only).
   - Live: CI green on 8e58b67; deployed version d3cf6ae1. On the live site every header above is served, the console shows no errors through a full check, `/changelog/` returns 200, and the worker activated with all 275 files cached (`unipath-f18961d7ea8a`, the same build hash as the local offline test).
 
+- [ ] **12. Multi-year cut-offs (F13)** (M)
+  - Goal: past intakes 2016/17–2024/25 per district on every course page, honest about gaps, with no change to the checker's first load.
+  - [x] 12a. Sources: official UGC URL per past PDF where the SHA-256 matches, else the pinned dataset permalink; entries in `data/sources.json`.
+  - [x] 12b. Import: raw `by_year` files in `data/raw/ugc-history/`; `import-history` → `data/curated/history/cutoffs-history.json`; `validate` rebuilds it, checks hashes, districts, intake order, no zero for NQC, every intake sourced, and the dataset's 2025/26 equal to our curated file. Tools tests first.
+  - [x] 12c. Spot-check: 20 cells per past intake against the PDFs, recorded in `docs/history-spot-check.md`.
+  - [x] 12d. Core `history.rs`: `HistoryCell` (Minimum, NQC, Not listed) and intake labels. Tests first.
+  - [x] 12e. Course pages: a "Past intakes" table (`#history`) under the 2025/26 table, with 2025/26 and the past intakes side by side, sticky district column, keyboard-focusable scroll region at 375 px, legend, intake notes (2019/20 New and Old, 2020/21 New only and after re-scrutiny, 2021/22 before re-scrutiny, 2017/18 not available), "historical, not a prediction".
+  - [x] 12f. App: "Past intakes" link on result rows and compare cards to `/courses/<slug>/#history`. Credit in footer and README; changelog entry.
+  - Verify: fmt, clippy (native and wasm), tests, validate, token_lint, contrast; browser at 375 px and desktop; 0 CSP violations; first load unchanged (286 KB gzip); offline cache size measured.
+  - Measured: all 9 intakes' UGC URLs match the dataset's PDF SHA-256, so no fallback permalinks were needed. `validate`: 9 past intakes, 260 courses, 1963 listed course-intakes, dataset 2025/26 equal to ours in all 6500 cells. Spot-check: 180 of 180 cells match (35 of them NQC), `docs/history-spot-check.md`. fmt, clippy (native and wasm), 169 tests, validate, token_lint (0), contrast all pass. With `npx wrangler dev`: 0 console errors through a check and on course pages; same CSP, no `unsafe-inline`; at 375 px no page overflow, the table scrolls inside a focusable region (Tab, focus ring, arrow keys) with the district column pinned; "Past intakes" links are 44 px targets and land on `#history`; a course with no past listing says so instead of showing a table. First load 289.1 KB gzip (was 286.0: the link and its CSS; WASM data unchanged). Offline cache: 275 files, 8.0 MB raw / 1.5 MB gzip (was about 3.0 MB / 1.0 MB), because each course page grew from about 8 KB to 25 KB.
+  - Dataset follow-up: the UGC also publishes 2021/22 after re-scrutiny (`cutoff_2022/COP_2021_2022-ENGLISH_AR_FINAL_A4.pdf`); the dataset uses the earlier list, so we label it "before re-scrutiny".
+
 ## Later ideas
-Preference order helper, retake decision aid (with monthly income forgone as its own optional line), several years of cut-offs, IFSLS loan calculator, Sinhala and Tamil UI.
+Preference order helper, retake decision aid (with monthly income forgone as its own optional line), IFSLS loan calculator, Sinhala and Tamil UI.
 
 ## Candidate project skills (create only after the pattern repeats twice)
 - `add-data-source`: download, hash, import, validate, attribute.
@@ -119,4 +131,4 @@ Preference order helper, retake decision aid (with monthly income forgone as its
 - **Open:** none at the moment.
 
 ## Next up
-First release complete (steps 1–11). Next: watch for the A/L 2026 results date and pick from "After the first release".
+Step 12 is built and committed locally; push and deploy wait for the owner's yes.

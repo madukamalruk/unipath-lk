@@ -4,7 +4,7 @@
 
 use leptos::prelude::*;
 use unipath_core::eligibility::{Cutoff, Outcome, check, format_ten_thousandths};
-use unipath_core::text::{course_slug, course_title};
+use unipath_core::text::{course_history_path, course_slug, course_title};
 
 use crate::programmes_data::ProgrammeCatalog;
 use crate::results::Catalog;
@@ -93,6 +93,12 @@ fn SavedCourse(catalog: &'static Catalog, slug: String, profile: Option<Profile>
             <h3><a href=format!("/courses/{slug}/")>{title.clone()}</a></h3>
             <p class="route__sub">{c.university().to_string()}</p>
             {facts}
+            <p class="compare__history">
+                <a href=course_history_path(c.course(), c.university())>
+                    "Past intakes"
+                    <span class="visually-hidden">{format!(", {title}")}</span>
+                </a>
+            </p>
             <SaveButton item name=title />
         </article>
     }

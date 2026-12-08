@@ -10,7 +10,7 @@ Find the post-A/L routes that fit a Sri Lankan student's Z-score, district and b
 
 ## What it does
 - **Z-score checker:** compares your Z-score with the 2025/26 minimum for every course in your district, checks A/L subject rules, and shows which intake each figure comes from.
-- **Course pages:** one static page per course (260), with every district's minimum, the subject rule and its source.
+- **Course pages:** one static page per course (260), with every district's minimum, the subject rule and its source, plus past intakes back to 2016/17 ("Past intakes" on each result). Past figures live only on these pages, so the checker still loads one intake.
 - **Other routes:** direct entries and multi-step paths whose entry rules come from each provider's own page.
 - **Cost and cash flow:** your own fee and income figures, month by month. Unknown costs stay unknown, never zero.
 - **Shortlist and plan:** save up to three courses or routes, compare them, print, or share a link.
@@ -57,6 +57,7 @@ Release build: `trunk build --release --offline` in `crates/app`, then `cargo ru
   [Sri Lanka university cut-off marks dataset](https://github.com/HiranthaSandaruwan/sri-lanka-university-cutoff-marks)
   by Hirantha Sandaruwan Lakshan, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   Changes: values converted to exact ten-thousandths, every cell checked against the official PDF, aptitude-test flag corrected on 4 courses.
+- Past intakes (2016/17 to 2024/25): the [Sri Lanka UGC cut-offs dataset](https://github.com/madukamalruk/sri-lanka-ugc-cutoffs-dataset) (MIT), pinned to one commit, each year linked to its official UGC PDF (SHA-256 matched). Extracted from the PDFs and spot-checked, 20 cells per intake ([`docs/history-spot-check.md`](docs/history-spot-check.md)), not checked cell by cell. 2021/22 is the list from before re-scrutiny; 2017/18 and the 2020/21 old-syllabus list are not included.
 - Which A/L streams may apply to each course, and the A/L subject rules: the UGC Student Handbook 2025/26, sections 2.1 and 2.2.
 - Other routes: each provider's official page or document, linked with the date it was checked.
 - Sources, dates and SHA-256 hashes: [`data/sources.json`](data/sources.json). What changed and when: [`data/changelog.json`](data/changelog.json).

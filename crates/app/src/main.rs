@@ -23,7 +23,7 @@ use unipath_core::requirements::{
 use unipath_core::streams::Stream;
 
 use results::{Catalog, Groups, Row, grouped_with};
-use unipath_core::text::{course_slug, course_title, long_date};
+use unipath_core::text::{course_history_path, course_slug, course_title, long_date};
 
 /// Publication date of the UGC cut-off PDF (see data/sources.json).
 const UGC_PUBLISHED: &str = "31 Jul 2026";
@@ -728,6 +728,12 @@ fn ledger_row(catalog: &'static Catalog, r: Row) -> impl IntoView {
             <td class="course">
                 <a class="course__name" href=format!("/courses/{}/", course_slug(&r.course, &r.university))>{course_title(&r.course)}</a>
                 <span class="uni">{r.university.clone()}{merit}</span>
+                <a class="course__history" href=course_history_path(&r.course, &r.university)>
+                    "Past intakes"
+                    <span class="visually-hidden">
+                        {format!(", {}, {}", course_title(&r.course), r.university)}
+                    </span>
+                </a>
                 <SaveButton
                     item=Saved::Course(course_slug(&r.course, &r.university))
                     name=course_title(&r.course)
@@ -927,6 +933,13 @@ fn Footer() -> impl IntoView {
                     "UGC Student Handbook 2025/26"
                 </a>
                 "."
+            </p>
+            <p>
+                "Past intakes (2016/17 to 2024/25, on each course page): "
+                <a href="https://github.com/madukamalruk/sri-lanka-ugc-cutoffs-dataset" rel="noopener">
+                    "Sri Lanka UGC cut-offs dataset"
+                </a>
+                " (MIT), extracted from the official UGC PDFs and spot-checked, not checked cell by cell."
             </p>
             <p>"Other routes: entry rules and next steps from each provider's official page or document, linked on every step with the date it was checked."</p>
             <p>"UniPath LK shows historical cut-offs. It does not predict or guarantee selection."</p>

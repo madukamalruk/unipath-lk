@@ -50,6 +50,7 @@ UniPath LK is a from-scratch Rust rebuild of a one-day hackathon prototype writt
 | F10 | Preference order helper | Could | Only after the handbook's preference rules are verified. |
 | F11 | AI explain | Could | Not in v1 (decided 2026-12-08, see `docs/decisions.md`). If ever reopened: only with a provider whose terms allow this audience. The app passes all Must criteria with AI switched off. AI output may only select from known IDs; facts and links come from our data. |
 | F12 | Offline (PWA) | Could | After one visit, the checker works with the network off. |
+| F13 | Multi-year cut-offs | Should | Each course page shows past intakes (2016/17, 2018/19, 2019/20 New and Old, 2020/21 New, 2021/22–2024/25) beside 2025/26, per district, with no change to the checker's first load. A course is matched to a past intake only by the exact UGC course name and university; otherwise the cell reads "Not listed", never 0, NQC or a guess. NQC stays "NQC". The page names each intake as the UGC printed it (syllabus, before or after re-scrutiny), says 2017/18 and 2020/21 Old are not available, and says the figures are historical, not a prediction. Past years are labelled "extracted from the official UGC PDF, spot-checked" with 20 cells per year checked by hand. Results and compare cards link to the course page's history. |
 
 ## 6. User flows
 
@@ -75,7 +76,7 @@ UniPath LK is a from-scratch Rust rebuild of a one-day hackathon prototype writt
 
 ## 9. Integrations
 
-- Build time only: UGC cut-off PDF and handbook; community dataset by Hirantha Sandaruwan Lakshan (CC BY 4.0, credit, licence link and note of changes required); provider web pages.
+- Build time only: UGC cut-off PDF and handbook; community dataset by Hirantha Sandaruwan Lakshan (CC BY 4.0, credit, licence link and note of changes required); past intakes from the Sri Lanka UGC cut-offs dataset (madukamalruk/sri-lanka-ugc-cutoffs-dataset, MIT code, values from UGC PDFs, pinned commit); provider web pages.
 - Hosting: Cloudflare Workers static assets.
 - Runtime: none in v1.
 

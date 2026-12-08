@@ -38,3 +38,33 @@
 .changelog { display: grid; gap: var(--space-4); max-width: var(--measure); padding: 0; list-style: none; }
 .changelog li { display: grid; gap: var(--space-1); }
 .changelog time { font-size: var(--text-sm); color: var(--color-ink-muted); }
+/* Past intakes (#history): a wide table that scrolls inside its own
+   focusable region, with the district column pinned so each row stays named. */
+.history { display: grid; gap: var(--space-3); }
+.history-scroll {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: var(--border-hairline) solid var(--color-rule);
+  border-radius: var(--radius-lg);
+}
+.history__table th, .history__table td { white-space: nowrap; }
+.history-hint { font-size: var(--text-sm); color: var(--color-ink-muted); }
+.history__table .history__district {
+  position: sticky; left: 0; z-index: 1;
+  background: var(--color-surface);
+  border-right: var(--border-hairline) solid var(--color-rule);
+}
+.history__table thead .history__district { background: var(--color-surface-sunken); }
+.history__word, .history__none { color: var(--color-ink-muted); }
+.history__word abbr, .legend abbr { text-decoration: none; }
+.legend { display: grid; gap: var(--space-2); margin: 0; font-size: var(--text-sm); max-width: var(--measure); }
+.legend div { display: grid; gap: var(--space-1); }
+.legend dt { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-bold); }
+.legend dd { margin: 0; color: var(--color-ink-muted); }
+.legend__mark { display: inline-block; width: var(--icon-size); text-align: center; }
+.history-notes, .history-sources {
+  margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1);
+  font-size: var(--text-sm); color: var(--color-ink-muted); max-width: var(--measure);
+}
+.history-sources__title { font-size: var(--text-base); font-weight: var(--weight-bold); }
+.history-credit { font-size: var(--text-sm); color: var(--color-ink-muted); max-width: var(--measure); }

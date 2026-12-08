@@ -7,12 +7,14 @@
 
 use std::collections::HashSet;
 
-use unipath_core::eligibility::format_ten_thousandths;
+use unipath_core::eligibility::{District, format_ten_thousandths};
+use unipath_core::history::{HistoryCell, history_cell};
 use unipath_core::requirements::{Rule, describe};
 use unipath_core::text::{course_slug, course_title, long_date, report_url};
 
 use crate::site::ChangeEntry;
 
+use crate::history_data::{CutoffHistory, DATASET_COMMIT};
 use crate::requirements_data::RequirementsCatalog;
 use crate::{CourseStreams, CuratedCourse, CuratedCutoffs};
 
@@ -25,6 +27,7 @@ const INDEX_PATH: &str = "courses/index.html";
 const HANDBOOK_PAGE_OFFSET: u16 = 7;
 const DATASET_URL: &str = "https://hirantha.me/updates/university-cutoff-marks";
 const LICENCE_URL: &str = "https://creativecommons.org/licenses/by/4.0/";
+const HISTORY_DATASET_URL: &str = "https://github.com/madukamalruk/sri-lanka-ugc-cutoffs-dataset";
 
 pub struct SiteData<'a> {
     pub cutoffs: &'a CuratedCutoffs,
@@ -32,6 +35,8 @@ pub struct SiteData<'a> {
     pub requirements: &'a RequirementsCatalog,
     /// `published_on` of the UGC cut-off PDF, YYYY-MM-DD.
     pub ugc_published_on: &'a str,
+    /// Past intakes, shown on the course pages only (never in the app bundle).
+    pub history: &'a CutoffHistory,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -83,10 +88,10 @@ pub fn build_pages(site: &SiteData) -> Result<Vec<Page>, Vec<String>> {
             ));
             continue;
         }
-        pages.push(Page {
-            html: course_page(site, c, &path),
-            path,
-        });
+        match course_page(site, c, &path) {
+            Ok(html) => pages.push(Page { html, path }),
+            Err(e) => problems.push(format!("{path}: {e}")),
+        }
     }
     if !problems.is_empty() {
         return Err(problems);
@@ -173,6 +178,7 @@ fn footer(site: &SiteData, about: &str) -> String {
     format!(
         r#"<footer class="footer">
 <p>Cut-off data: <a href="{DATASET_URL}" rel="noopener">Sri Lanka university cut-off marks</a> by Hirantha Sandaruwan Lakshan, licensed under <a href="{LICENCE_URL}" rel="noopener">CC BY 4.0</a>. Changes: converted to exact figures, checked cell by cell against the <a href="{ugc}" rel="noopener">official UGC PDF</a>, aptitude-test marks corrected on 4 courses. Which streams may apply and A/L subject rules: <a href="{handbook}" rel="noopener">UGC Student Handbook 2025/26</a>.</p>
+<p>Past intakes (2016/17 to 2024/25): <a href="{HISTORY_DATASET_URL}" rel="noopener">Sri Lanka UGC cut-offs dataset</a> (MIT), extracted from the official UGC PDFs and spot-checked, not checked cell by cell.</p>
 <p>UniPath LK shows historical cut-offs. It does not predict or guarantee selection.</p>
 <p><a href="{report}" rel="noopener">Report an error on this page</a> (opens GitHub; do not include your results) · <a href="/changelog/">Data changelog</a></p>
 </footer>
@@ -230,7 +236,7 @@ fn stamp(site: &SiteData) -> String {
     )
 }
 
-fn course_page(site: &SiteData, c: &CuratedCourse, path: &str) -> String {
+fn course_page(site: &SiteData, c: &CuratedCourse, path: &str) -> Result<String, String> {
     let title = course_title(&c.course);
     let url = url_path(path);
     let basis = if c.all_island_merit {
@@ -353,6 +359,7 @@ fn course_page(site: &SiteData, c: &CuratedCourse, path: &str) -> String {
         },
     ));
 
+    html.push_str(&history_section(site, c)?);
     html.push_str(&subject_section(site, &c.course));
     html.push_str(&format!(
         r#"<div class="notice" role="note">{}<p><strong>Language of teaching.</strong> Some courses are not taught in all three languages. You may not be selected for such a course at some universities even if you reach the minimum Z-score.</p></div>
@@ -363,7 +370,123 @@ fn course_page(site: &SiteData, c: &CuratedCourse, path: &str) -> String {
         esc(&site.cutoffs.source_url),
     ));
     html.push_str(&footer(site, &format!("{title}, {}", c.university)));
-    html
+    Ok(html)
+}
+
+fn history_td(cell: HistoryCell) -> String {
+    match cell {
+        HistoryCell::Minimum(v) => format!(
+            r#"<td class="num figure">{}</td>"#,
+            esc(&format_ten_thousandths(v).replace('-', "−"))
+        ),
+        HistoryCell::Nqc => {
+            r#"<td class="num history__word"><abbr title="No Qualified Candidates">NQC</abbr></td>"#
+                .to_string()
+        }
+        HistoryCell::NotListed => r#"<td class="num history__none"><span aria-hidden="true">–</span><span class="visually-hidden">Not listed</span></td>"#.to_string(),
+    }
+}
+
+/// `#history`: every district's minimum in each past intake, newest first,
+/// beside 2025/26. Historical facts only: no trend line, no estimate.
+fn history_section(site: &SiteData, c: &CuratedCourse) -> Result<String, String> {
+    let h = site.history;
+    let slug = course_slug(&c.course, &c.university);
+    let rows = h.courses.get(&slug);
+    let listed = rows.is_some_and(|r| r.iter().any(Option::is_some));
+    let mut out = String::from(
+        r#"<section class="history" id="history" aria-labelledby="history-title">
+<h2 class="section-title" id="history-title">Past intakes</h2>
+"#,
+    );
+    out.push_str(&format!(
+        r#"<div class="notice" role="note">{}<p><strong>Past facts, not a prediction.</strong> Each column is the minimum Z-score the UGC published for one intake. Minimums move from year to year, so no past figure tells you this year's.</p></div>
+"#,
+        icon("i-info")
+    ));
+    if !listed {
+        out.push_str(&format!(
+            "<p class=\"narrow\">This course at {} is not in any past intake in the dataset ({} to {}) under this name, so there is nothing to compare.</p>\n",
+            esc(&c.university),
+            esc(h.intakes.last().map_or("", |i| i.label.as_str())),
+            esc(h.intakes.first().map_or("", |i| i.label.as_str())),
+        ));
+    } else {
+        let mut head = String::from(
+            r#"<th scope="col" class="history__district">District</th><th scope="col" class="num">2025/26</th>"#,
+        );
+        for i in &h.intakes {
+            head.push_str(&format!(
+                r#"<th scope="col" class="num">{}</th>"#,
+                esc(&i.label)
+            ));
+        }
+        let mut body = String::new();
+        for (d, (district, latest)) in District::ALL
+            .iter()
+            .zip(site.cutoffs.districts.iter().zip(&c.minimum_z))
+        {
+            body.push_str(&format!(
+                r#"<tr><th scope="row" class="history__district">{}</th>"#,
+                esc(district)
+            ));
+            body.push_str(&history_td(match latest {
+                Some(v) => HistoryCell::Minimum(*v),
+                None => HistoryCell::Nqc,
+            }));
+            for (n, intake) in h.intakes.iter().enumerate() {
+                let row = rows.and_then(|r| r.get(n)).and_then(|r| r.as_deref());
+                let cell = history_cell(row, *d)
+                    .map_err(|e| format!("{} row has {} cells", intake.label, e.len))?;
+                body.push_str(&history_td(cell));
+            }
+            body.push_str("</tr>\n");
+        }
+        out.push_str(&format!(
+            r#"<p class="history-hint">Newest first. On a narrow screen, scroll the table sideways for older intakes.</p>
+<div class="history-scroll" role="region" aria-labelledby="history-title" tabindex="0">
+<table class="districts history__table">
+<caption class="visually-hidden">Minimum Z-score by district in each intake, newest first.</caption>
+<thead><tr>{head}</tr></thead>
+<tbody>
+{body}</tbody>
+</table>
+</div>
+<dl class="legend">
+<div><dt>{nqc}<abbr title="No Qualified Candidates">NQC</abbr></dt><dd>No Qualified Candidates: no student from that district was selected. Not a score, not zero, not a pass or fail.</dd></div>
+<div><dt><span class="legend__mark" aria-hidden="true">–</span>Not listed</dt><dd>The course was not in that intake's list under this name at this university. It may have had another name, or not been offered.</dd></div>
+</dl>
+"#,
+            nqc = icon("i-nqc"),
+        ));
+    }
+    out.push_str(
+        r#"<ul class="history-notes">
+<li>2019/20 had two separate lists: New (new A/L syllabus) and Old (old syllabus).</li>
+<li>2020/21 shows the new-syllabus list only. The old-syllabus list for that intake, and the 2017/18 intake, are not in the dataset, so they are not shown.</li>
+<li>2021/22 figures are from before re-scrutiny: the first list the UGC published for that intake.</li>
+</ul>
+<h3 class="history-sources__title">Sources</h3>
+<ul class="history-sources">
+"#,
+    );
+    for i in &h.intakes {
+        out.push_str(&format!(
+            "<li>{}: {} · <a href=\"{}\" rel=\"noopener\">UGC PDF</a></li>\n",
+            esc(&i.label),
+            esc(&i.exam),
+            esc(&i.source_url)
+        ));
+    }
+    out.push_str(&format!(
+        r#"</ul>
+<p class="history-credit">{} Data from the <a href="{HISTORY_DATASET_URL}" rel="noopener">Sri Lanka UGC cut-offs dataset</a> (madukamalruk/sri-lanka-ugc-cutoffs-dataset, MIT), commit {}. 2025/26 comes from the checked table above.</p>
+</section>
+"#,
+        esc(&h.verification),
+        esc(&DATASET_COMMIT[..7]),
+    ));
+    Ok(out)
 }
 
 fn subject_section(site: &SiteData, course: &str) -> String {

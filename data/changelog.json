@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-08",
+    "change": "Added past intakes 2016/17 to 2024/25 (nine UGC lists, including 2019/20 New and Old) to every course page, from the Sri Lanka UGC cut-offs dataset (MIT). Extracted from the official UGC PDFs, spot-checked (180 of 180 sampled cells match), not checked cell by cell. 2021/22 is before re-scrutiny.",
+    "source_url": "https://github.com/madukamalruk/sri-lanka-ugc-cutoffs-dataset"
+  },
+  {
     "date": "2026-12-05",
     "change": "Added 34 programmes outside the UGC intake (SLIATE, NVQ, Open University, external and private degrees) and 7 progressions their providers state, each with its source page and checked date.",
     "source_url": "https://github.com/madukamalruk/unipath-lk/blob/main/data/curated/programmes/programmes-2026.json"

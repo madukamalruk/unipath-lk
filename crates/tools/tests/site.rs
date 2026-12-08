@@ -121,11 +121,14 @@ fn changelog_entries_are_dated_newest_first_and_render() {
     let cutoffs = serde_json::from_str(&read(CURATED_CUTOFFS)).expect("cutoffs");
     let streams = serde_json::from_str(&read(COURSE_STREAMS)).expect("streams");
     let requirements = requirements_data::parse(&read(REQUIREMENTS)).expect("requirements");
+    let history =
+        serde_json::from_str(&read(unipath_tools::history_data::HISTORY)).expect("history");
     let site = SiteData {
         cutoffs: &cutoffs,
         streams: &streams,
         requirements: &requirements,
         ugc_published_on: "2026-07-31",
+        history: &history,
     };
     let page = changelog_page(&site, &entries);
     assert_eq!(page.path, "changelog/index.html");

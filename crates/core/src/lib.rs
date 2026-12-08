@@ -3,6 +3,7 @@
 pub mod cashflow;
 pub mod change;
 pub mod eligibility;
+pub mod history;
 pub mod places;
 pub mod requirements;
 pub mod routes;

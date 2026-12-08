@@ -50,6 +50,12 @@ fn capitalise_parts(word: &str) -> String {
     out
 }
 
+/// The "Past intakes" section of a course's static page. Past cut-offs live
+/// only there, so the app bundle carries one intake.
+pub fn course_history_path(course: &str, university: &str) -> String {
+    format!("/courses/{}/#history", course_slug(course, university))
+}
+
 /// URL path segment for one course–university row, for example
 /// "engineering-university-of-moratuwa". ASCII letters and digits only, words
 /// joined by single hyphens, so it never needs escaping.
@@ -177,6 +183,14 @@ mod tests {
         assert_eq!(
             course_slug("APPLIED SCIENCES (BIO.SC)", "U"),
             "applied-sciences-bio-sc-u"
+        );
+    }
+
+    #[test]
+    fn t4_past_intakes_link_to_the_course_page_section() {
+        assert_eq!(
+            course_history_path("ENGINEERING", "University of Moratuwa"),
+            "/courses/engineering-university-of-moratuwa/#history"
         );
     }
 

@@ -308,6 +308,10 @@ details.why--fail summary { color: var(--color-below); }
 .search-hits a { font-weight: var(--weight-bold); }
 .search-hits .uni { display: block; color: var(--color-ink-muted); font-size: var(--text-sm); }
 .ledger a.course__name { color: var(--color-ink); }
+.ledger .course__history, .compare__history a {
+  display: inline-flex; align-items: center; min-height: var(--tap-min);
+  font-size: var(--text-sm); margin-right: var(--space-2);
+}
 @media (min-width: 48rem) {
   .course-search { margin-top: 0; }
 }

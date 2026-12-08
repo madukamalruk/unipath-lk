@@ -463,6 +463,8 @@ details.why--fail summary { color: var(--color-below); }
 /* Other routes & photos */
 .routes, .preview-panel { display: grid; gap: var(--space-4); }
 .routes__area { max-width: var(--measure); }
+.routes__toolbar { display: grid; gap: var(--space-3); }
+.routes__filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .prefs { padding: var(--space-4); display: grid; gap: var(--space-3); margin: 0; min-width: 0; }
 .prefs legend, .prefs__label {
   font-size: var(--text-sm); font-weight: var(--weight-bold);
@@ -604,7 +606,7 @@ details.why--fail summary { color: var(--color-below); }
     align-items: start;
   }
   .sticky { position: sticky; top: var(--sticky-offset); display: grid; gap: var(--space-4); }
-  .photo-strip, .photo-grid, .preview-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-strip, .photo-grid, .preview-card, .routes__toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ledger thead { display: table-header-group; }
   .ledger thead th {
     text-align: left; font-size: var(--text-sm); font-weight: var(--weight-medium);

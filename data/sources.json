@@ -489,6 +489,206 @@
       "attribution": "Past intakes from the Sri Lanka UGC cut-offs dataset (github.com/madukamalruk/sri-lanka-ugc-cutoffs-dataset), MIT. Extracted from the official UGC PDFs; spot-checked, not checked cell by cell. Changes: values converted to integer ten-thousandths and matched to courses by exact UGC course name and university.",
       "authority": "ugc-cutoffs-2025-2026",
       "role": "transcription"
+    },
+    {
+      "id": "nsbm-bsc-se",
+      "kind": "web_page",
+      "title": "BSc (Hons) in Software Engineering",
+      "publisher": "NSBM Green University",
+      "source_url": "https://www.nsbm.ac.lk/course/bsc-hons-software-engineering/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "nsbm-bsc-cs",
+      "kind": "web_page",
+      "title": "BSc (Hons) Computer Science",
+      "publisher": "NSBM Green University",
+      "source_url": "https://www.nsbm.ac.lk/course/bsc-hons-computer-science/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "nsbm-beng-ece",
+      "kind": "web_page",
+      "title": "BEng (Hons) Electronic and Computer Engineering",
+      "publisher": "NSBM Green University",
+      "source_url": "https://www.nsbm.ac.lk/course/beng-hons-electronic-and-computer-engineering/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "nsbm-bachelor-business",
+      "kind": "web_page",
+      "title": "Bachelor of Business",
+      "publisher": "NSBM Green University",
+      "source_url": "https://www.nsbm.ac.lk/course/bachelor-of-business/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "nsbm-llb-law",
+      "kind": "web_page",
+      "title": "LLB (Hons) Law (University of Plymouth, UK)",
+      "publisher": "NSBM Green University",
+      "source_url": "https://www.nsbm.ac.lk/course/llb-hons-law-university-of-plymouth-uk/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "nsbm-foundation",
+      "kind": "web_page",
+      "title": "Foundation Programme for Bachelor's Degree",
+      "publisher": "NSBM Green University",
+      "source_url": "https://www.nsbm.ac.lk/course/foundation-programme-for-bachelors-degree/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "iit-beng-se",
+      "kind": "web_page",
+      "title": "BEng (Hons) Software Engineering",
+      "publisher": "Informatics Institute of Technology (IIT)",
+      "source_url": "https://www.iit.ac.lk/course/beng-software-engineering/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "iit-bsc-cs",
+      "kind": "web_page",
+      "title": "BSc (Hons) Computer Science",
+      "publisher": "Informatics Institute of Technology (IIT)",
+      "source_url": "https://www.iit.ac.lk/course/bsc-computer-science/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "iit-ba-business",
+      "kind": "web_page",
+      "title": "BA (Hons) Business Management",
+      "publisher": "Informatics Institute of Technology (IIT)",
+      "source_url": "https://www.iit.ac.lk/course/ba-business-management/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "iit-foundation",
+      "kind": "web_page",
+      "title": "IIT Foundation Certificate in Higher Education",
+      "publisher": "Informatics Institute of Technology (IIT)",
+      "source_url": "https://www.iit.ac.lk/foundation/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "icbt-bsc-se",
+      "kind": "web_page",
+      "title": "Bachelor of Science (Honours) in Software Engineering (4 Years)",
+      "publisher": "ICBT Campus",
+      "source_url": "https://icbt.lk/courses/bachelor-of-science-honours-in-software-engineering-4-years/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "icbt-bbm-hons",
+      "kind": "web_page",
+      "title": "Bachelor of Business Management (Hons)",
+      "publisher": "ICBT Campus",
+      "source_url": "https://icbt.lk/courses/bachelor-of-business-management-hons/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "icbt-bsc-civil-topup",
+      "kind": "web_page",
+      "title": "BSc (Hons) Civil Engineering (Top-up)",
+      "publisher": "ICBT Campus",
+      "source_url": "https://icbt.lk/courses/bsc-hons-civil-engineering/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "apiit-beng-se",
+      "kind": "web_page",
+      "title": "BEng (Hons) Software Engineering",
+      "publisher": "APIIT Sri Lanka",
+      "source_url": "https://apiit.lk/programmes/undergraduate-programmes/computing-undergraduate-programmes/beng-hons-software-engineering",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "apiit-bsc-cs",
+      "kind": "web_page",
+      "title": "BSc (Hons) Computer Science",
+      "publisher": "APIIT Sri Lanka",
+      "source_url": "https://apiit.lk/programmes/undergraduate-programmes/computing-undergraduate-programmes/bsc-hons-computer-science",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "apiit-bsc-business",
+      "kind": "web_page",
+      "title": "BSc (Hons) Business Management",
+      "publisher": "APIIT Sri Lanka",
+      "source_url": "https://apiit.lk/programmes/undergraduate-programmes/business-undergraduate-programmes/bsc-hons-business-management",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "apiit-llb-law",
+      "kind": "web_page",
+      "title": "LLB (Hons) Law Degree Programme",
+      "publisher": "APIIT Sri Lanka",
+      "source_url": "https://apiit.lk/programmes/undergraduate-programmes/law-undergraduate-programmes/llb-hons-law",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "apiit-computing-foundation",
+      "kind": "web_page",
+      "title": "APIIT Computing Foundation Programme",
+      "publisher": "APIIT Sri Lanka",
+      "source_url": "https://apiit.lk/programmes/foundation-programmes/computing-foundation-programmes/computing-foundation",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "cinec-engineering",
+      "kind": "web_page",
+      "title": "Faculty of Engineering Undergraduate Programmes",
+      "publisher": "CINEC Campus",
+      "source_url": "https://www.cinec.edu/faculties/faculty-of-engineering/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
+    },
+    {
+      "id": "cinec-management",
+      "kind": "web_page",
+      "title": "Faculty of Management and Social Sciences Undergraduate Programmes",
+      "publisher": "CINEC Campus",
+      "source_url": "https://www.cinec.edu/faculties/faculty-of-business-and-management-sciences/",
+      "checked_on": "2026-12-08",
+      "licence": "Official web page. Facts summarised with a link; page text not copied.",
+      "role": "authority"
     }
   ]
 }

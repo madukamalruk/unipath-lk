@@ -11,6 +11,7 @@ mod plan;
 #[path = "../../tools/src/programmes_data.rs"]
 mod programmes_data;
 mod results;
+mod retake;
 mod routes;
 mod search;
 mod share;
@@ -567,7 +568,7 @@ fn Checker(
                 aria-labelledby="tab-retake"
                 hidden=move || active_tab.get() != Tab::Retake
             >
-                <RetakePreview />
+                <retake::RetakePanel handbook_url=catalog.handbook_url.clone() />
             </div>
             <div
                 id="panel-preferences"
@@ -579,43 +580,6 @@ fn Checker(
                 <PreferencesPreview />
             </div>
         </main>
-    }
-}
-
-#[component]
-fn RetakePreview() -> impl IntoView {
-    let active_tab = expect_context::<RwSignal<Tab>>();
-    view! {
-        <section class="preview-panel" aria-labelledby="retake-title">
-            <h2 class="section-title" id="retake-title">"Retake decision aid"</h2>
-            <p class="group__note">
-                "Compare starting an alternative route now against waiting to retake your G.C.E. A/L, including preparation costs and monthly income forgone."
-            </p>
-            <div class="leaf preview-card">
-                <div class="art-frame">
-                    <artwork::RetakeArt />
-                </div>
-                <div class="preview-card__body">
-                    <span class="badge badge--unknown">
-                        <Icon name="icon-retake" />
-                        "Scheduled in Step 15"
-                    </span>
-                    <p>
-                        "The full side-by-side retake calculator (preparation months, tuition cost, separate monthly income forgone, and UGC sitting-limit facts) is the next release step."
-                    </p>
-                    <div class="plan__actions">
-                        <button type="button" class="button" on:click=move |_| active_tab.set(Tab::Routes)>
-                            <Icon name="icon-pathway" />
-                            " Explore routes you can start now"
-                        </button>
-                        <button type="button" class="button button--quiet" on:click=move |_| active_tab.set(Tab::Budget)>
-                            <Icon name="icon-wallet" />
-                            " Check monthly budget"
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
     }
 }
 

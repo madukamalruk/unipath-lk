@@ -18,7 +18,7 @@ const NOT_A_NUMBER: &str = "Enter whole rupees, for example 24,000.";
 const TOO_BIG: &str = "That is more than Rs 100,000,000.";
 
 /// Blank is `None` (not known), never zero. Commas, spaces and "Rs" are allowed.
-fn parse_lkr(text: &str) -> Result<Option<u32>, &'static str> {
+pub(crate) fn parse_lkr(text: &str) -> Result<Option<u32>, &'static str> {
     let t = text.trim();
     let t = t
         .strip_prefix("Rs.")
@@ -37,7 +37,7 @@ fn parse_lkr(text: &str) -> Result<Option<u32>, &'static str> {
     }
 }
 
-fn parse_months(text: &str) -> Result<Option<u32>, &'static str> {
+pub(crate) fn parse_months(text: &str) -> Result<Option<u32>, &'static str> {
     let t = text.trim();
     if t.is_empty() {
         return Ok(None);
@@ -50,7 +50,7 @@ fn parse_months(text: &str) -> Result<Option<u32>, &'static str> {
 }
 
 /// "24,000", "−6,000" (with a true minus sign).
-fn fmt_lkr(n: i64) -> String {
+pub(crate) fn fmt_lkr(n: i64) -> String {
     let digits = n.unsigned_abs().to_string();
     let mut out = String::new();
     for (i, c) in digits.chars().enumerate() {

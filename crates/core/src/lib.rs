@@ -6,6 +6,7 @@ pub mod eligibility;
 pub mod history;
 pub mod places;
 pub mod requirements;
+pub mod retake;
 pub mod routes;
 pub mod streams;
 pub mod text;

@@ -586,6 +586,16 @@ details.why--fail summary { color: var(--color-below); }
 .check input { width: var(--space-5); height: var(--space-5); accent-color: var(--color-action); }
 #share-link { width: 100%; }
 
+/* Retake decision aid */
+.retake__form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.retake__quick-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.retake__results { display: grid; gap: var(--space-4); align-content: start; }
+.retake__grid { display: grid; gap: var(--space-4); }
+.retake__card { padding: var(--space-4); display: grid; gap: var(--space-3); align-content: start; }
+.retake__card-head { display: grid; gap: var(--space-2); justify-items: start; }
+.retake__card-head h3 { font-family: var(--font-serif); font-size: var(--text-lg); font-weight: var(--weight-regular); margin: 0; }
+.retake__card .badge, .preview-card__body .badge { white-space: normal; text-align: left; }
+
 /* Wider screens */
 @media (min-width: 48rem) {
   .nav { order: 0; width: auto; }
@@ -606,7 +616,7 @@ details.why--fail summary { color: var(--color-below); }
     align-items: start;
   }
   .sticky { position: sticky; top: var(--sticky-offset); display: grid; gap: var(--space-4); }
-  .photo-strip, .photo-grid, .preview-card, .routes__toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-strip, .photo-grid, .preview-card, .routes__toolbar, .retake__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ledger thead { display: table-header-group; }
   .ledger thead th {
     text-align: left; font-size: var(--text-sm); font-weight: var(--weight-medium);

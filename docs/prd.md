@@ -48,7 +48,7 @@ UniPath LK is a from-scratch Rust rebuild of a one-day hackathon prototype writt
 | F8 | Gap view | Should | For courses below cut-off, shows the difference and lists other routes open with the current profile. |
 | F9 | Retake decision aid | Could | Shows time, cost and sitting-limit facts with sources. Never predicts a grade. Monthly income forgone while preparing is an optional student-entered figure, shown as its own line and never mixed into course costs. |
 | F10 | Preference order helper | Could | Only after the handbook's preference rules are verified. |
-| F11 | AI explain | Could | Blocked until a provider whose terms allow this audience is chosen (see Open questions). The app passes all Must criteria with AI switched off. AI output may only select from known IDs; facts and links come from our data. |
+| F11 | AI explain | Could | Not in v1 (decided 2026-12-08, see `docs/decisions.md`). If ever reopened: only with a provider whose terms allow this audience. The app passes all Must criteria with AI switched off. AI output may only select from known IDs; facts and links come from our data. |
 | F12 | Offline (PWA) | Could | After one visit, the checker works with the network off. |
 
 ## 6. User flows
@@ -88,7 +88,7 @@ UniPath LK is a from-scratch Rust rebuild of a one-day hackathon prototype writt
 
 ## 11. Open questions
 
-- [ ] AI: the Gemini API terms (effective 2026-03-23, read 2026-12-05) require users to be 18+ and forbid apps likely to be accessed by under-18s. Choose later: Cloudflare Workers AI (age terms not yet checked), no-LLM search, or no AI.
+- [x] AI: decided 2026-12-08, no AI for v1. Background: the Gemini API terms (effective 2026-03-23, read 2026-12-05) require users to be 18+ and forbid apps likely to be accessed by under-18s. Choose later: Cloudflare Workers AI (age terms not yet checked), no-LLM search, or no AI.
 - [x] unipath.lk: not owned, no domain purchase planned. Use `*.workers.dev`. (2026-12-05)
 - [x] Repository: `unipath-lk`, public at first release. (2026-12-05)
 - [x] Code licence: Apache-2.0. (2026-12-05)

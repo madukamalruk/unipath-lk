@@ -1,0 +1,1308 @@
+{
+  "source_id": "ugc-handbook-2025-2026",
+  "source_url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf",
+  "checked_on": "2026-12-08",
+  "note": "Official 2025/26 Uni-Codes from UGC Student Handbook pages 142-148. Five cut-off rows divided by A/L stream share their single official Uni-Code.",
+  "courses": [
+    {
+      "course": "MEDICINE",
+      "university": "University of Colombo",
+      "uni_code": "001A"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "University of Peradeniya",
+      "uni_code": "001B"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "001C"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "University of Kelaniya",
+      "uni_code": "001D"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "University of Jaffna",
+      "uni_code": "001E"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "University of Ruhuna",
+      "uni_code": "001F"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "University of Moratuwa",
+      "uni_code": "001G"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "001H"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "001K"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "001L"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "Wayamba University of Sri Lanka",
+      "uni_code": "001M"
+    },
+    {
+      "course": "MEDICINE",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "001U"
+    },
+    {
+      "course": "DENTAL SURGERY",
+      "university": "University of Peradeniya",
+      "uni_code": "002B"
+    },
+    {
+      "course": "DENTAL SURGERY",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "002C"
+    },
+    {
+      "course": "VETERINARY SCIENCE",
+      "university": "University of Peradeniya",
+      "uni_code": "003B"
+    },
+    {
+      "course": "BIOCHEMISTRY & MOLECULAR BIOLOGY",
+      "university": "University of Colombo",
+      "uni_code": "058A"
+    },
+    {
+      "course": "AGRICULTURAL TECHNOLOGY & MANAGEMENT",
+      "university": "University of Peradeniya",
+      "uni_code": "039B"
+    },
+    {
+      "course": "AGRICULTURE",
+      "university": "University of Jaffna",
+      "uni_code": "004E"
+    },
+    {
+      "course": "AGRICULTURE",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "004H"
+    },
+    {
+      "course": "AGRICULTURE",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "004K"
+    },
+    {
+      "course": "AGRICULTURE",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "004L"
+    },
+    {
+      "course": "AGRICULTURE",
+      "university": "Wayamba University of Sri Lanka",
+      "uni_code": "004M"
+    },
+    {
+      "course": "FOOD SCIENCE & NUTRITION",
+      "university": "Wayamba University of Sri Lanka",
+      "uni_code": "005M"
+    },
+    {
+      "course": "FOOD SCIENCE & TECHNOLOGY",
+      "university": "University of Peradeniya",
+      "uni_code": "035B"
+    },
+    {
+      "course": "FOOD SCIENCE & TECHNOLOGY",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "035C"
+    },
+    {
+      "course": "FOOD SCIENCE & TECHNOLOGY",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "035L"
+    },
+    {
+      "course": "BIOLOGICAL SCIENCE",
+      "university": "University of Colombo",
+      "uni_code": "006A"
+    },
+    {
+      "course": "BIOLOGICAL SCIENCE",
+      "university": "University of Peradeniya",
+      "uni_code": "006B"
+    },
+    {
+      "course": "BIOLOGICAL SCIENCE",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "006C"
+    },
+    {
+      "course": "BIOLOGICAL SCIENCE",
+      "university": "University of Kelaniya",
+      "uni_code": "006D"
+    },
+    {
+      "course": "BIOLOGICAL SCIENCE",
+      "university": "University of Jaffna",
+      "uni_code": "006E"
+    },
+    {
+      "course": "BIOLOGICAL SCIENCE",
+      "university": "University of Ruhuna",
+      "uni_code": "006F"
+    },
+    {
+      "course": "BIOLOGICAL SCIENCE",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "006H"
+    },
+    {
+      "course": "BIOLOGICAL SCIENCE",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "006J"
+    },
+    {
+      "course": "APPLIED SCIENCES (BIO.SC)",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "007K"
+    },
+    {
+      "course": "APPLIED SCIENCES (BIO.SC)",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "007L"
+    },
+    {
+      "course": "APPLIED SCIENCES (BIO.SC)",
+      "university": "University of Vavuniya, Sri Lanka",
+      "uni_code": "007R"
+    },
+    {
+      "course": "ENGINEERING",
+      "university": "University of Peradeniya",
+      "uni_code": "008B"
+    },
+    {
+      "course": "ENGINEERING",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "008C"
+    },
+    {
+      "course": "ENGINEERING",
+      "university": "University of Jaffna",
+      "uni_code": "008E"
+    },
+    {
+      "course": "ENGINEERING",
+      "university": "University of Ruhuna",
+      "uni_code": "008F"
+    },
+    {
+      "course": "ENGINEERING",
+      "university": "University of Moratuwa",
+      "uni_code": "008G"
+    },
+    {
+      "course": "ENGINEERING",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "008J"
+    },
+    {
+      "course": "ENGINEERING (EM)",
+      "university": "University of Moratuwa",
+      "uni_code": "009G"
+    },
+    {
+      "course": "ENGINEERING (TM)",
+      "university": "University of Moratuwa",
+      "uni_code": "010G"
+    },
+    {
+      "course": "QUANTITY SURVEYING",
+      "university": "University of Moratuwa",
+      "uni_code": "011G"
+    },
+    {
+      "course": "COMPUTER SCIENCE",
+      "university": "University of Colombo School of Computing",
+      "uni_code": "012T"
+    },
+    {
+      "course": "COMPUTER SCIENCE",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "012C"
+    },
+    {
+      "course": "COMPUTER SCIENCE",
+      "university": "University of Kelaniya",
+      "uni_code": "012D"
+    },
+    {
+      "course": "COMPUTER SCIENCE",
+      "university": "University of Jaffna",
+      "uni_code": "012E"
+    },
+    {
+      "course": "COMPUTER SCIENCE",
+      "university": "University of Ruhuna",
+      "uni_code": "012F"
+    },
+    {
+      "course": "COMPUTER SCIENCE",
+      "university": "Trincomalee Campus, Eastern University, Sri Lanka",
+      "uni_code": "012W"
+    },
+    {
+      "course": "PHYSICAL SCIENCE",
+      "university": "University of Colombo",
+      "uni_code": "013A"
+    },
+    {
+      "course": "PHYSICAL SCIENCE",
+      "university": "University of Peradeniya",
+      "uni_code": "013B"
+    },
+    {
+      "course": "PHYSICAL SCIENCE",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "013C"
+    },
+    {
+      "course": "PHYSICAL SCIENCE",
+      "university": "University of Kelaniya",
+      "uni_code": "013D"
+    },
+    {
+      "course": "PHYSICAL SCIENCE",
+      "university": "University of Jaffna",
+      "uni_code": "013E"
+    },
+    {
+      "course": "PHYSICAL SCIENCE",
+      "university": "University of Ruhuna",
+      "uni_code": "013F"
+    },
+    {
+      "course": "PHYSICAL SCIENCE",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "013H"
+    },
+    {
+      "course": "PHYSICAL SCIENCE",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "013J"
+    },
+    {
+      "course": "SURVEYING SCIENCE",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "014L"
+    },
+    {
+      "course": "APPLIED SCIENCES (PHY.SC)",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "015K"
+    },
+    {
+      "course": "APPLIED SCIENCES (PHY.SC)",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "015L"
+    },
+    {
+      "course": "APPLIED SCIENCES (PHY.SC)",
+      "university": "Wayamba University of Sri Lanka",
+      "uni_code": "015M"
+    },
+    {
+      "course": "APPLIED SCIENCES (PHY.SC)",
+      "university": "University of Vavuniya, Sri Lanka",
+      "uni_code": "015R"
+    },
+    {
+      "course": "APPLIED SCIENCES (PHY.SC)",
+      "university": "Trincomalee Campus, Eastern University, Sri Lanka",
+      "uni_code": "015W"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "University of Colombo",
+      "uni_code": "016A"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "University of Peradeniya",
+      "uni_code": "016B"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "016C"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "University of Kelaniya",
+      "uni_code": "016D"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "University of Jaffna",
+      "uni_code": "016E"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "University of Ruhuna",
+      "uni_code": "016F"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "016H"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "016J"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "016K"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "016L"
+    },
+    {
+      "course": "MANAGEMENT",
+      "university": "Wayamba University of Sri Lanka",
+      "uni_code": "016M"
+    },
+    {
+      "course": "REAL ESTATE MANAGEMENT & VALUATION",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "017C"
+    },
+    {
+      "course": "COMMERCE",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "018C"
+    },
+    {
+      "course": "COMMERCE",
+      "university": "University of Kelaniya",
+      "uni_code": "018D"
+    },
+    {
+      "course": "COMMERCE",
+      "university": "University of Jaffna",
+      "uni_code": "018E"
+    },
+    {
+      "course": "COMMERCE",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "018H"
+    },
+    {
+      "course": "COMMERCE",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "018J"
+    },
+    {
+      "course": "MANAGEMENT AND PUBLIC POLICY",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "028C"
+    },
+    {
+      "course": "BUSINESS INFORMATION SYSTEMS (HONOURS) (BIS)",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "077C"
+    },
+    {
+      "course": "FINANCIAL ENGINEERING",
+      "university": "University of Kelaniya",
+      "uni_code": "110D"
+    },
+    {
+      "course": "BANKING & INSURANCE",
+      "university": "University of Vavuniya, Sri Lanka",
+      "uni_code": "133R"
+    },
+    {
+      "course": "LAW",
+      "university": "University of Colombo",
+      "uni_code": "025A"
+    },
+    {
+      "course": "LAW",
+      "university": "University of Peradeniya",
+      "uni_code": "025B"
+    },
+    {
+      "course": "LAW",
+      "university": "University of Jaffna",
+      "uni_code": "025E"
+    },
+    {
+      "course": "ARTS",
+      "university": "University of Colombo",
+      "uni_code": "019A"
+    },
+    {
+      "course": "ARTS",
+      "university": "University of Peradeniya",
+      "uni_code": "019B"
+    },
+    {
+      "course": "ARTS",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "019C"
+    },
+    {
+      "course": "ARTS",
+      "university": "University of Kelaniya",
+      "uni_code": "019D"
+    },
+    {
+      "course": "ARTS",
+      "university": "University of Jaffna",
+      "uni_code": "019E"
+    },
+    {
+      "course": "ARTS",
+      "university": "University of Ruhuna",
+      "uni_code": "019F"
+    },
+    {
+      "course": "ARTS",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "019H"
+    },
+    {
+      "course": "ARTS",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "019J"
+    },
+    {
+      "course": "ARTS",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "019K"
+    },
+    {
+      "course": "ARTS (SP) / MASS MEDIA",
+      "university": "University of Colombo - Sri Palee Campus",
+      "uni_code": "020S"
+    },
+    {
+      "course": "ARTS (SP) / PERFORMING ARTS",
+      "university": "University of Colombo - Sri Palee Campus",
+      "uni_code": "041S"
+    },
+    {
+      "course": "ARTS (SAB) - A [Arts Stream]",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "021L"
+    },
+    {
+      "course": "ARTS (SAB) - B [Commerce Stream]",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "021L"
+    },
+    {
+      "course": "ARTS-INFORMATION TECHNOLOGY",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "128C"
+    },
+    {
+      "course": "AQUATIC BIORESOURCES",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "129C"
+    },
+    {
+      "course": "URBAN BIORESOURCES",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "130C"
+    },
+    {
+      "course": "SOCIAL WORK",
+      "university": "University of Peradeniya",
+      "uni_code": "112B"
+    },
+    {
+      "course": "SOCIAL WORK",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "112C"
+    },
+    {
+      "course": "HUMAN RESOURCE DEVELOPMENT",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "114U"
+    },
+    {
+      "course": "PRIMARY EDUCATION",
+      "university": "University of Colombo",
+      "uni_code": "137A"
+    },
+    {
+      "course": "MANAGEMENT STUDIES (TV) - A [Commerce Stream]",
+      "university": "University of Vavuniya, Sri Lanka",
+      "uni_code": "022R"
+    },
+    {
+      "course": "MANAGEMENT STUDIES (TV) - A [Commerce Stream]",
+      "university": "Trincomalee Campus, Eastern University, Sri Lanka",
+      "uni_code": "022W"
+    },
+    {
+      "course": "MANAGEMENT STUDIES (TV) - B [Any subject combination]",
+      "university": "University of Vavuniya, Sri Lanka",
+      "uni_code": "022R"
+    },
+    {
+      "course": "MANAGEMENT STUDIES (TV) - B [Any subject combination]",
+      "university": "Trincomalee Campus, Eastern University, Sri Lanka",
+      "uni_code": "022W"
+    },
+    {
+      "course": "COMMUNICATION STUDIES",
+      "university": "Trincomalee Campus, Eastern University, Sri Lanka",
+      "uni_code": "029W"
+    },
+    {
+      "course": "FINANCIAL ECONOMICS",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "131C"
+    },
+    {
+      "course": "CREATIVE MUSIC TECHNOLOGY & PRODUCTION",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "134C"
+    },
+    {
+      "course": "PEACE & CONFLICT RESOLUTION",
+      "university": "University of Kelaniya",
+      "uni_code": "031D"
+    },
+    {
+      "course": "ISLAMIC STUDIES",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "063J"
+    },
+    {
+      "course": "ARABIC LANGUAGE",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "084J"
+    },
+    {
+      "course": "ARCHITECTURE",
+      "university": "University of Moratuwa",
+      "uni_code": "023G"
+    },
+    {
+      "course": "DESIGN",
+      "university": "University of Moratuwa",
+      "uni_code": "024G"
+    },
+    {
+      "course": "LANDSCAPE ARCHITECTURE",
+      "university": "University of Moratuwa",
+      "uni_code": "097G"
+    },
+    {
+      "course": "URBAN INFORMATICS AND PLANNING",
+      "university": "University of Moratuwa",
+      "uni_code": "030G"
+    },
+    {
+      "course": "FASHION DESIGN & PRODUCT DEVELOPMENT",
+      "university": "University of Moratuwa",
+      "uni_code": "034G"
+    },
+    {
+      "course": "ARTIFICIAL INTELLIGENCE",
+      "university": "University of Moratuwa",
+      "uni_code": "117G"
+    },
+    {
+      "course": "Electronic and Intelligent Systems Engineering",
+      "university": "University of Peradeniya",
+      "uni_code": "143B"
+    },
+    {
+      "course": "INFORMATION TECHNOLOGY (IT)",
+      "university": "University of Moratuwa",
+      "uni_code": "026G"
+    },
+    {
+      "course": "INFORMATION TECHNOLOGY & MANAGEMENT",
+      "university": "University of Moratuwa",
+      "uni_code": "091G"
+    },
+    {
+      "course": "FACILITIES MANAGEMENT",
+      "university": "University of Moratuwa",
+      "uni_code": "056G"
+    },
+    {
+      "course": "TRANSPORT MANAGEMENT & LOGISTICS ENGINEERING (TMLE)",
+      "university": "University of Moratuwa",
+      "uni_code": "057G"
+    },
+    {
+      "course": "BUSINESS SCIENCE",
+      "university": "University of Moratuwa",
+      "uni_code": "109G"
+    },
+    {
+      "course": "MANAGEMENT AND INFORMATION TECHNOLOGY (MIT) (BIO SCIENCE STREAM)",
+      "university": "University of Kelaniya",
+      "uni_code": "027D"
+    },
+    {
+      "course": "MANAGEMENT AND INFORMATION TECHNOLOGY (MIT) (OTHER STREAM)",
+      "university": "University of Kelaniya",
+      "uni_code": "027D"
+    },
+    {
+      "course": "INDUSTRIAL STATISTICS & MATHEMATICAL FINANCE",
+      "university": "University of Colombo",
+      "uni_code": "059A"
+    },
+    {
+      "course": "FINANCIAL MATHEMATICS AND INDUSTRIAL STATISTICS",
+      "university": "University of Ruhuna",
+      "uni_code": "113F"
+    },
+    {
+      "course": "STATISTICS & OPERATIONS RESEARCH",
+      "university": "University of Peradeniya",
+      "uni_code": "060B"
+    },
+    {
+      "course": "GEOGRAPHICAL INFORMATION SCIENCE",
+      "university": "University of Peradeniya",
+      "uni_code": "111B"
+    },
+    {
+      "course": "GEOGRAPHICAL INFORMATION SYSTEMS",
+      "university": "University of Ruhuna",
+      "uni_code": "142F"
+    },
+    {
+      "course": "INFORMATION AND COMMUNICATION TECHNOLOGY (ICT)",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "038K"
+    },
+    {
+      "course": "INFORMATION AND COMMUNICATION TECHNOLOGY (ICT)",
+      "university": "University of Vavuniya, Sri Lanka",
+      "uni_code": "038R"
+    },
+    {
+      "course": "INFORMATION SYSTEMS",
+      "university": "University of Colombo School of Computing",
+      "uni_code": "096T"
+    },
+    {
+      "course": "INFORMATION SYSTEMS",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "096C"
+    },
+    {
+      "course": "INFORMATION SYSTEMS",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "096L"
+    },
+    {
+      "course": "SOFTWARE ENGINEERING",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "099C"
+    },
+    {
+      "course": "SOFTWARE ENGINEERING",
+      "university": "University of Kelaniya",
+      "uni_code": "099D"
+    },
+    {
+      "course": "SOFTWARE ENGINEERING",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "099L"
+    },
+    {
+      "course": "AYURVEDA MEDICINE & SURGERY",
+      "university": "University of Colombo",
+      "uni_code": "032A"
+    },
+    {
+      "course": "AYURVEDA MEDICINE & SURGERY",
+      "university": "Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka",
+      "uni_code": "032P"
+    },
+    {
+      "course": "UNANI MEDICINE & SURGERY",
+      "university": "University of Colombo",
+      "uni_code": "033A"
+    },
+    {
+      "course": "SIDDHA MEDICINE & SURGERY",
+      "university": "University of Jaffna",
+      "uni_code": "036E"
+    },
+    {
+      "course": "SIDDHA MEDICINE & SURGERY",
+      "university": "Trincomalee Campus, Eastern University, Sri Lanka",
+      "uni_code": "036W"
+    },
+    {
+      "course": "HEALTH PROMOTION",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "050K"
+    },
+    {
+      "course": "NURSING",
+      "university": "University of Colombo",
+      "uni_code": "037A"
+    },
+    {
+      "course": "NURSING",
+      "university": "University of Peradeniya",
+      "uni_code": "037B"
+    },
+    {
+      "course": "NURSING",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "037C"
+    },
+    {
+      "course": "NURSING",
+      "university": "University of Jaffna",
+      "uni_code": "037E"
+    },
+    {
+      "course": "NURSING",
+      "university": "University of Ruhuna",
+      "uni_code": "037F"
+    },
+    {
+      "course": "NURSING",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "037H"
+    },
+    {
+      "course": "PHARMACY",
+      "university": "University of Peradeniya",
+      "uni_code": "051B"
+    },
+    {
+      "course": "PHARMACY",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "051C"
+    },
+    {
+      "course": "PHARMACY",
+      "university": "University of Jaffna",
+      "uni_code": "051E"
+    },
+    {
+      "course": "PHARMACY",
+      "university": "University of Ruhuna",
+      "uni_code": "051F"
+    },
+    {
+      "course": "MEDICAL LABORATORY SCIENCES",
+      "university": "University of Peradeniya",
+      "uni_code": "052B"
+    },
+    {
+      "course": "MEDICAL LABORATORY SCIENCES",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "052C"
+    },
+    {
+      "course": "MEDICAL LABORATORY SCIENCES",
+      "university": "University of Jaffna",
+      "uni_code": "052E"
+    },
+    {
+      "course": "MEDICAL LABORATORY SCIENCES",
+      "university": "University of Ruhuna",
+      "uni_code": "052F"
+    },
+    {
+      "course": "RADIOGRAPHY",
+      "university": "University of Peradeniya",
+      "uni_code": "053B"
+    },
+    {
+      "course": "MEDICAL IMAGING TECHNOLOGY",
+      "university": "University of Colombo",
+      "uni_code": "138A"
+    },
+    {
+      "course": "PHYSIOTHERAPY",
+      "university": "University of Colombo",
+      "uni_code": "054A"
+    },
+    {
+      "course": "PHYSIOTHERAPY",
+      "university": "University of Peradeniya",
+      "uni_code": "054B"
+    },
+    {
+      "course": "OCCUPATIONAL THERAPY",
+      "university": "University of Kelaniya",
+      "uni_code": "115D"
+    },
+    {
+      "course": "OPTOMETRY",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "116C"
+    },
+    {
+      "course": "ENVIRONMENTAL CONSERVATION & MANAGEMENT",
+      "university": "University of Kelaniya",
+      "uni_code": "055D"
+    },
+    {
+      "course": "APPLIED CHEMISTRY",
+      "university": "University of Kelaniya",
+      "uni_code": "118D"
+    },
+    {
+      "course": "ELECTRONICS AND COMPUTER SCIENCE",
+      "university": "University of Kelaniya",
+      "uni_code": "119D"
+    },
+    {
+      "course": "ACCOUNTING INFORMATION SYSTEMS",
+      "university": "University of Kelaniya",
+      "uni_code": "127D"
+    },
+    {
+      "course": "FISHERIES & MARINE SCIENCES",
+      "university": "University of Ruhuna",
+      "uni_code": "062F"
+    },
+    {
+      "course": "MARINE AND FRESHWATER SCIENCES",
+      "university": "University of Ruhuna",
+      "uni_code": "106F"
+    },
+    {
+      "course": "ANIMAL SCIENCE & FISHERIES",
+      "university": "University of Peradeniya",
+      "uni_code": "086B"
+    },
+    {
+      "course": "FOOD PRODUCTION & TECHNOLOGY MANAGEMENT",
+      "university": "Wayamba University of Sri Lanka",
+      "uni_code": "087M"
+    },
+    {
+      "course": "FOOD BUSINESS MANAGEMENT [Biological / Physical Science Stream]",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "107L"
+    },
+    {
+      "course": "FOOD BUSINESS MANAGEMENT [Commerce Stream]",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "107L"
+    },
+    {
+      "course": "MANAGEMENT AND INFORMATION TECHNOLOGY (SEUSL)",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "079J"
+    },
+    {
+      "course": "DATA SCIENCE",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "136L"
+    },
+    {
+      "course": "PHYSICAL EDUCATION",
+      "university": "University of Jaffna",
+      "uni_code": "081E"
+    },
+    {
+      "course": "PHYSICAL EDUCATION",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "081L"
+    },
+    {
+      "course": "SPORTS SCIENCE & MANAGEMENT",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "082C"
+    },
+    {
+      "course": "SPORTS SCIENCE & MANAGEMENT",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "082L"
+    },
+    {
+      "course": "SPORTS SCIENCE",
+      "university": "University of Kelaniya",
+      "uni_code": "141D"
+    },
+    {
+      "course": "SPEECH AND HEARING SCIENCES",
+      "university": "University of Kelaniya",
+      "uni_code": "083D"
+    },
+    {
+      "course": "TOURISM & HOSPITALITY MANAGEMENT",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "092K"
+    },
+    {
+      "course": "TOURISM & HOSPITALITY MANAGEMENT",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "092L"
+    },
+    {
+      "course": "AGRICULTURAL RESOURCE MANAGEMENT AND TECHNOLOGY",
+      "university": "University of Ruhuna",
+      "uni_code": "093F"
+    },
+    {
+      "course": "AGRI BUSINESS MANAGEMENT",
+      "university": "University of Ruhuna",
+      "uni_code": "094F"
+    },
+    {
+      "course": "GREEN TECHNOLOGY",
+      "university": "University of Ruhuna",
+      "uni_code": "095F"
+    },
+    {
+      "course": "SCIENCE AND TECHNOLOGY",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "064U"
+    },
+    {
+      "course": "COMPUTER SCIENCE & TECHNOLOGY",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "065U"
+    },
+    {
+      "course": "ENTREPRENEURSHIP AND MANAGEMENT",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "066U"
+    },
+    {
+      "course": "ANIMAL PRODUCTION AND FOOD TECHNOLOGY",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "067U"
+    },
+    {
+      "course": "EXPORT AGRICULTURE",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "073U"
+    },
+    {
+      "course": "INDUSTRIAL INFORMATION TECHNOLOGY",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "075U"
+    },
+    {
+      "course": "MINERAL RESOURCES AND TECHNOLOGY",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "076U"
+    },
+    {
+      "course": "AQUATIC RESOURCES TECHNOLOGY",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "088U"
+    },
+    {
+      "course": "HOSPITALITY, TOURISM AND EVENTS MANAGEMENT",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "090U"
+    },
+    {
+      "course": "ENGLISH LANGUAGE & APPLIED LINGUISTICS",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "132U"
+    },
+    {
+      "course": "PLANTATION MANAGEMENT AND TECHNOLOGY",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "135U"
+    },
+    {
+      "course": "POLYMER SCIENCE AND INDUSTRIAL MANAGEMENT",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "139C"
+    },
+    {
+      "course": "ENGINEERING TECHNOLOGY (ET)",
+      "university": "University of Colombo",
+      "uni_code": "102A"
+    },
+    {
+      "course": "ENGINEERING TECHNOLOGY (ET)",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "102C"
+    },
+    {
+      "course": "ENGINEERING TECHNOLOGY (ET)",
+      "university": "University of Kelaniya",
+      "uni_code": "102D"
+    },
+    {
+      "course": "ENGINEERING TECHNOLOGY (ET)",
+      "university": "University of Jaffna",
+      "uni_code": "102E"
+    },
+    {
+      "course": "ENGINEERING TECHNOLOGY (ET)",
+      "university": "University of Ruhuna",
+      "uni_code": "102F"
+    },
+    {
+      "course": "ENGINEERING TECHNOLOGY (ET)",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "102K"
+    },
+    {
+      "course": "ENGINEERING TECHNOLOGY (ET)",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "102L"
+    },
+    {
+      "course": "ENGINEERING TECHNOLOGY (ET)",
+      "university": "Wayamba University of Sri Lanka",
+      "uni_code": "102M"
+    },
+    {
+      "course": "ENGINEERING TECHNOLOGY (ET)",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "102U"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "University of Colombo",
+      "uni_code": "103A"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "103C"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "University of Kelaniya",
+      "uni_code": "103D"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "University of Jaffna",
+      "uni_code": "103E"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "University of Ruhuna",
+      "uni_code": "103F"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "103H"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "103J"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "103K"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "103L"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "Wayamba University of Sri Lanka",
+      "uni_code": "103M"
+    },
+    {
+      "course": "BIOSYSTEMS TECHNOLOGY (BST)",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "103U"
+    },
+    {
+      "course": "INFORMATION COMMUNICATION TECHNOLOGY",
+      "university": "University of Colombo",
+      "uni_code": "104A"
+    },
+    {
+      "course": "INFORMATION COMMUNICATION TECHNOLOGY",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "104C"
+    },
+    {
+      "course": "INFORMATION COMMUNICATION TECHNOLOGY",
+      "university": "University of Kelaniya",
+      "uni_code": "104D"
+    },
+    {
+      "course": "INFORMATION COMMUNICATION TECHNOLOGY",
+      "university": "University of Ruhuna",
+      "uni_code": "104F"
+    },
+    {
+      "course": "INFORMATION COMMUNICATION TECHNOLOGY",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "104H"
+    },
+    {
+      "course": "INFORMATION COMMUNICATION TECHNOLOGY",
+      "university": "South Eastern University of Sri Lanka",
+      "uni_code": "104J"
+    },
+    {
+      "course": "INFORMATION COMMUNICATION TECHNOLOGY",
+      "university": "Rajarata University of Sri Lanka",
+      "uni_code": "104K"
+    },
+    {
+      "course": "INFORMATION COMMUNICATION TECHNOLOGY",
+      "university": "University of Vavuniya, Sri Lanka",
+      "uni_code": "104R"
+    },
+    {
+      "course": "INFORMATION COMMUNICATION TECHNOLOGY",
+      "university": "Uva Wellassa University of Sri Lanka",
+      "uni_code": "104U"
+    },
+    {
+      "course": "PHYSICAL SCIENCE -ICT",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "108C"
+    },
+    {
+      "course": "PHYSICAL SCIENCE -ICT",
+      "university": "University of Kelaniya",
+      "uni_code": "108D"
+    },
+    {
+      "course": "TRANSLATION STUDIES",
+      "university": "University of Kelaniya",
+      "uni_code": "098D"
+    },
+    {
+      "course": "TRANSLATION STUDIES",
+      "university": "University of Jaffna",
+      "uni_code": "098E"
+    },
+    {
+      "course": "TRANSLATION STUDIES",
+      "university": "Eastern University, Sri Lanka",
+      "uni_code": "098H"
+    },
+    {
+      "course": "TRANSLATION STUDIES",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "098L"
+    },
+    {
+      "course": "FILM & TELEVISION STUDIES",
+      "university": "University of Kelaniya",
+      "uni_code": "100D"
+    },
+    {
+      "course": "PROJECT MANAGEMENT",
+      "university": "University of Vavuniya, Sri Lanka",
+      "uni_code": "101R"
+    },
+    {
+      "course": "TEACHING ENGLISH AS A SECOND LANGUAGE (TESL)",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "105C"
+    },
+    {
+      "course": "TEACHING ENGLISH AS A SECOND LANGUAGE (TESL)",
+      "university": "University of Kelaniya",
+      "uni_code": "105D"
+    },
+    {
+      "course": "TEACHING ENGLISH AS A SECOND LANGUAGE (TESL)",
+      "university": "Sabaragamuwa University of Sri Lanka",
+      "uni_code": "105L"
+    },
+    {
+      "course": "VISUAL ARTS",
+      "university": "University of the Visual & Performing Arts",
+      "uni_code": "085Z"
+    },
+    {
+      "course": "MUSIC",
+      "university": "University of Sri Jayewardenepura",
+      "uni_code": "068C"
+    },
+    {
+      "course": "MUSIC",
+      "university": "University of the Visual & Performing Arts",
+      "uni_code": "068Z"
+    },
+    {
+      "course": "DANCE",
+      "university": "University of the Visual & Performing Arts",
+      "uni_code": "069Z"
+    },
+    {
+      "course": "DRAMA & THEATRE",
+      "university": "University of the Visual & Performing Arts",
+      "uni_code": "071Z"
+    },
+    {
+      "course": "ART & DESIGN",
+      "university": "University of Jaffna",
+      "uni_code": "070E"
+    },
+    {
+      "course": "MUSIC",
+      "university": "University of Jaffna",
+      "uni_code": "068E"
+    },
+    {
+      "course": "DANCE",
+      "university": "University of Jaffna",
+      "uni_code": "069E"
+    },
+    {
+      "course": "VISUAL & TECHNOLOGICAL ARTS",
+      "university": "Swami Vipulananda Institute of Aesthetic Studies",
+      "uni_code": "072Y"
+    },
+    {
+      "course": "MUSIC",
+      "university": "Swami Vipulananda Institute of Aesthetic Studies",
+      "uni_code": "068Y"
+    },
+    {
+      "course": "DANCE",
+      "university": "Swami Vipulananda Institute of Aesthetic Studies",
+      "uni_code": "069Y"
+    },
+    {
+      "course": "DRAMA & THEATRE",
+      "university": "Swami Vipulananda Institute of Aesthetic Studies",
+      "uni_code": "071Y"
+    }
+  ]
+}

@@ -231,6 +231,24 @@ fn g12_real_file_has_25_sourced_programmes_and_progressions() {
         assert!(p.source_url.starts_with("https://"), "{p:?}");
         assert_eq!(p.checked_on.len(), 10, "{p:?}");
     }
+    let private_count = cat
+        .info
+        .iter()
+        .filter(|p| p.provider_kind == "private")
+        .count();
+    assert!(private_count >= 20, "private count: {private_count}");
+    assert!(
+        cat.info.iter().any(|p| p.fee_summary.is_some()),
+        "verified fees should be present"
+    );
+}
+
+#[test]
+fn g12_fee_and_recognition_must_not_be_blank() {
+    let blank_fee = programme("a", &format!(r#"{ANY_THREE},"fee_summary":"  ""#));
+    assert_problem(&file(&[blank_fee], &[]), "\"a\": blank fee_summary");
+    let blank_rec = programme("a", &format!(r#"{ANY_THREE},"recognition":" ""#));
+    assert_problem(&file(&[blank_rec], &[]), "\"a\": blank recognition");
 }
 
 fn al(r: [(&str, Grade); 3]) -> AlResults {

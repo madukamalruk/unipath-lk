@@ -62,6 +62,12 @@ struct RawProgramme {
     /// Page of the source listing the districts.
     #[serde(default)]
     districts_page: Option<u16>,
+    /// Verified published fee summary; `None` means fees are not published/verified.
+    #[serde(default)]
+    fee_summary: Option<String>,
+    /// Verified awarding body / UGC recognition statement.
+    #[serde(default)]
+    recognition: Option<String>,
     #[serde(default)]
     source_id: String,
     #[serde(default)]
@@ -123,6 +129,8 @@ pub struct ProgrammeInfo {
     pub entry_text: String,
     pub also: Vec<String>,
     pub districts_page: Option<u16>,
+    pub fee_summary: Option<String>,
+    pub recognition: Option<String>,
     pub source_id: String,
     pub source_url: String,
     pub source_page: Option<u16>,
@@ -306,6 +314,16 @@ pub fn parse(json: &str) -> Result<ProgrammeCatalog, Vec<String>> {
         if !p.districts.is_empty() && p.districts_page.is_none() {
             problems.push(format!("{at}: districts need districts_page"));
         }
+        if let Some(f) = &p.fee_summary
+            && f.trim().is_empty()
+        {
+            problems.push(format!("{at}: blank fee_summary"));
+        }
+        if let Some(r) = &p.recognition
+            && r.trim().is_empty()
+        {
+            problems.push(format!("{at}: blank recognition"));
+        }
         programmes.push(Programme {
             id: p.id.clone(),
             areas: p.areas.clone(),
@@ -326,6 +344,8 @@ pub fn parse(json: &str) -> Result<ProgrammeCatalog, Vec<String>> {
             entry_text: p.entry_text.clone(),
             also: p.also.clone(),
             districts_page: p.districts_page,
+            fee_summary: p.fee_summary.clone(),
+            recognition: p.recognition.clone(),
             source_id: p.source_id.clone(),
             source_url: p.source_url.clone(),
             source_page: p.source_page,

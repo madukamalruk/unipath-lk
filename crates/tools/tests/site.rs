@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use unipath_tools::pages::{SiteData, changelog_page};
+use unipath_tools::pages::{SiteData, changelog_page, photography_page};
 use unipath_tools::requirements_data;
 use unipath_tools::site::{
     base64, csp_hash, headers_with_csp, inline_scripts, parse_changelog, precache_list,
@@ -155,4 +155,38 @@ fn changelog_entries_are_dated_newest_first_and_render() {
         )
         .is_err()
     );
+}
+
+#[test]
+fn photography_page_carries_cc_by_sa_and_pexels_credits() {
+    let cutoffs = serde_json::from_str(&read(CURATED_CUTOFFS)).expect("cutoffs");
+    let streams = serde_json::from_str(&read(COURSE_STREAMS)).expect("streams");
+    let requirements = requirements_data::parse(&read(REQUIREMENTS)).expect("requirements");
+    let history =
+        serde_json::from_str(&read(unipath_tools::history_data::HISTORY)).expect("history");
+    let site = SiteData {
+        cutoffs: &cutoffs,
+        streams: &streams,
+        requirements: &requirements,
+        ugc_published_on: "2026-07-31",
+        history: &history,
+    };
+    let page = photography_page(&site);
+    assert_eq!(page.path, "photography/index.html");
+    assert!(page.html.contains("<script src=\"/boot.js\"></script>"));
+    assert!(!page.html.contains("<script>"));
+    for required in [
+        "/assets/hero-students.webp",
+        "/assets/state-campus.webp",
+        "/assets/private-campus.webp",
+        "/assets/planning-desk.webp",
+        "Kiran Pokuri Photography",
+        "Ruwan 14",
+        "Osanda97",
+        "Bia Limova",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://www.pexels.com/license/",
+    ] {
+        assert!(page.html.contains(required), "missing {required}");
+    }
 }

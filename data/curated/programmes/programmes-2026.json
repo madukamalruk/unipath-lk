@@ -1,5 +1,5 @@
 {
-  "note": "Programmes outside the UGC intake and the progressions their providers state. Entry rules are summarised from the official source of each record; O/L conditions, tests and interviews are listed as text and not checked. Fees are not recorded here. A progression is listed only where an official source states it.",
+  "note": "Programmes outside the UGC intake and the progressions their providers state. Entry rules are summarised from the official source of each record; O/L conditions, tests and interviews are listed as text and not checked. Tuition fees are recorded only where published in an official fee schedule (e.g., SLIIT 2026 PDF, SLIATE free full-time state ATI); unlisted fees stay unknown. A progression is listed only where an official source states it.",
   "areas": [
     {
       "id": "it",
@@ -109,7 +109,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 9,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hnd-english",
@@ -168,7 +170,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 11,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hndm",
@@ -220,7 +224,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 12,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hndpm",
@@ -265,7 +271,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 13,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hndthm",
@@ -316,7 +324,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 13,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hndt-agriculture",
@@ -398,7 +408,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 14,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hndft",
@@ -446,7 +458,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 15,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hnde-civil",
@@ -507,7 +521,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 15,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hnde-electrical",
@@ -567,7 +583,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 15,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hnde-mechanical",
@@ -626,7 +644,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 15,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hndqs",
@@ -684,7 +704,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 15,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hndbse",
@@ -743,7 +765,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 15,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hndba",
@@ -792,7 +816,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 16,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hndbf",
@@ -841,7 +867,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 16,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "sliate-hnda",
@@ -908,7 +936,9 @@
       "source_id": "sliate-admission-2026",
       "source_url": "https://www.sliate.ac.lk/attachments/article/466/Guideline%20to%20apply%20for%20SLIATE%20programmes%202026%20(1).pdf",
       "source_page": 16,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Free of charge for full-time programmes (SLIATE guideline page 7)",
+      "recognition": "State higher technical education (SLIATE / Ministry of Education)"
     },
     {
       "id": "ucsc-bit",
@@ -946,7 +976,8 @@
       ],
       "source_id": "ucsc-bit-admission",
       "source_url": "https://www.bit.lk/registration/admission-requirements/",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State university external degree / foundation"
     },
     {
       "id": "ucsc-fit",
@@ -970,7 +1001,8 @@
       ],
       "source_id": "ucsc-bit-fit",
       "source_url": "https://www.bit.lk/student-services/fit/",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State university external degree / foundation"
     },
     {
       "id": "uom-bit",
@@ -1007,7 +1039,8 @@
       ],
       "source_id": "uom-bit",
       "source_url": "https://bit.uom.lk/bituom/",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State university external degree / foundation"
     },
     {
       "id": "ousl-acs",
@@ -1034,7 +1067,8 @@
       ],
       "source_id": "ousl-acs",
       "source_url": "https://ou.ac.lk/?p=1086",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State university established under the Universities Act (OUSL)"
     },
     {
       "id": "ousl-bsc",
@@ -1093,7 +1127,8 @@
       ],
       "source_id": "ousl-bsc",
       "source_url": "https://ou.ac.lk/?p=1005",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State university established under the Universities Act (OUSL)"
     },
     {
       "id": "ousl-bse",
@@ -1127,7 +1162,8 @@
       ],
       "source_id": "ousl-bse",
       "source_url": "https://ou.ac.lk/?p=4656",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State university established under the Universities Act (OUSL)"
     },
     {
       "id": "ousl-bsc-eng-computer",
@@ -1170,7 +1206,8 @@
       "also": [],
       "source_id": "ousl-bsc-eng-computer",
       "source_url": "https://ou.ac.lk/programme/bachelor-of-science-honours-in-engineering-computer-engineering/",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State university established under the Universities Act (OUSL)"
     },
     {
       "id": "ousl-bis-apparel",
@@ -1202,7 +1239,8 @@
       "also": [],
       "source_id": "ousl-bis-apparel",
       "source_url": "https://ou.ac.lk/programme/bachelor-of-industrial-studies-honours-apparel-production-and-management/",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State university established under the Universities Act (OUSL)"
     },
     {
       "id": "ousl-llb",
@@ -1236,7 +1274,8 @@
       ],
       "source_id": "ousl-llb",
       "source_url": "https://ou.ac.lk/programme/bachelor-of-laws-degree-programme-llb/",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State university established under the Universities Act (OUSL)"
     },
     {
       "id": "uovt-btech-software",
@@ -1257,7 +1296,8 @@
       ],
       "source_id": "uovt-btech-software",
       "source_url": "https://www.uovt.ac.lk/en/academics/courses/btech-software-and-intelligent-systems",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State vocational university (University of Vocational Technology)"
     },
     {
       "id": "uovt-btech-hotel",
@@ -1276,7 +1316,8 @@
       "also": [],
       "source_id": "uovt-btech-hotel",
       "source_url": "https://uovt.ac.lk/en/academics/courses/btech-hotel-management",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State vocational university (University of Vocational Technology)"
     },
     {
       "id": "uovt-btech-film",
@@ -1295,7 +1336,8 @@
       "also": [],
       "source_id": "uovt-btech-film",
       "source_url": "https://uovt.ac.lk/en/academics/courses/btech-film-and-television-production-technology",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State vocational university (University of Vocational Technology)"
     },
     {
       "id": "uovt-btech-food",
@@ -1314,7 +1356,8 @@
       "also": [],
       "source_id": "uovt-btech-food",
       "source_url": "https://www.uovt.ac.lk/academics/courses/btech-food-process-technology",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "recognition": "State vocational university (University of Vocational Technology)"
     },
     {
       "id": "sliit-bsc-it",
@@ -1322,7 +1365,7 @@
       "provider_kind": "private",
       "name": "BSc (Hons) Information Technology",
       "award": "Bachelor's degree (Honours)",
-      "duration": "Not stated in the entry table",
+      "duration": "4 years",
       "mode": "Full time",
       "modes": [
         "full_time"
@@ -1363,7 +1406,9 @@
       "source_id": "sliit-entry-2026",
       "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
       "source_page": 1,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Rs 350,000/semester (IT) or Rs 350,000-360,000/sem; approx. Rs 2,800,000-2,850,000 total (2026 fee schedule)",
+      "recognition": "UGC-recognised non-state degree-awarding institute (SLIIT)"
     },
     {
       "id": "sliit-bsc-cs",
@@ -1371,7 +1416,7 @@
       "provider_kind": "private",
       "name": "BSc (Hons) Computer Science",
       "award": "Bachelor's degree (Honours)",
-      "duration": "Not stated in the entry table",
+      "duration": "4 years",
       "mode": "Full time",
       "modes": [
         "full_time"
@@ -1412,7 +1457,9 @@
       "source_id": "sliit-entry-2026",
       "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
       "source_page": 1,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Rs 370,000/semester; approx. Rs 2,960,000 total (4 years, 2026 fee schedule)",
+      "recognition": "UGC-recognised non-state degree-awarding institute (SLIIT)"
     },
     {
       "id": "sliit-bsc-engineering",
@@ -1420,7 +1467,7 @@
       "provider_kind": "private",
       "name": "BSc (Hons) Engineering",
       "award": "Bachelor's degree (Honours)",
-      "duration": "Not stated in the entry table",
+      "duration": "4 years",
       "mode": "Full time",
       "modes": [
         "full_time"
@@ -1460,7 +1507,9 @@
       "source_id": "sliit-entry-2026",
       "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
       "source_page": 2,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Rs 435,000/semester; approx. Rs 3,480,000 total (4 years, 2026 fee schedule)",
+      "recognition": "UGC-recognised non-state degree-awarding institute (SLIIT)"
     },
     {
       "id": "sliit-business",
@@ -1468,7 +1517,7 @@
       "provider_kind": "private",
       "name": "SLIIT Business degrees (BBA)",
       "award": "Bachelor's degree (Honours)",
-      "duration": "Not stated in the entry table",
+      "duration": "4 years",
       "mode": "Full time",
       "modes": [
         "full_time"
@@ -1522,7 +1571,9 @@
       "source_id": "sliit-entry-2026",
       "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
       "source_page": 2,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Rs 350,000/semester (BBA); approx. Rs 2,800,000-2,850,000 total (4 years, 2026 fee schedule)",
+      "recognition": "UGC-recognised non-state degree-awarding institute (SLIIT)"
     },
     {
       "id": "sliit-bsc-qs",
@@ -1530,7 +1581,7 @@
       "provider_kind": "private",
       "name": "BSc (Hons) Quantity Surveying",
       "award": "Bachelor's degree (Honours)",
-      "duration": "Not stated in the entry table",
+      "duration": "4 years",
       "mode": "Full time",
       "modes": [
         "full_time"
@@ -1586,7 +1637,9 @@
       "source_id": "sliit-entry-2026",
       "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
       "source_page": 4,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Rs 340,000/semester; approx. Rs 2,720,000 total (4 years, SLIIT 2026 fee schedule)",
+      "recognition": "UGC-recognised non-state degree-awarding institute (SLIIT)"
     },
     {
       "id": "sliit-llb",
@@ -1594,7 +1647,7 @@
       "provider_kind": "private",
       "name": "Bachelor of Laws (Hons)",
       "award": "Bachelor's degree (Honours)",
-      "duration": "Not stated in the entry table",
+      "duration": "4 years",
       "mode": "Full time",
       "modes": [
         "full_time"
@@ -1625,7 +1678,723 @@
       "source_id": "sliit-entry-2026",
       "source_url": "https://webasset.sliit.lk/web/Fee-Structure-2026-V5_1786346429.pdf",
       "source_page": 4,
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-05",
+      "fee_summary": "Rs 320,000/semester; approx. Rs 2,560,000 total (4 years, SLIIT 2026 fee schedule)",
+      "recognition": "UGC-recognised non-state degree-awarding institute (SLIIT)"
+    },
+    {
+      "id": "nsbm-bsc-se",
+      "provider": "NSBM Green University",
+      "provider_kind": "private",
+      "name": "BSc (Hons) in Software Engineering",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "3 years",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "2026 intake",
+      "areas": [
+        "it"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Three A/L passes in a single attempt for core subjects (local or international equivalent), or completion of the NSBM foundation programme.",
+      "ol": {
+        "maths": "S",
+        "english": "S"
+      },
+      "also": [
+        "London AS Level exams are not recognised.",
+        "Preliminary interview may apply depending on entry qualification.",
+        "Student loans (BOC, NSB, NDB) noted on programme page."
+      ],
+      "recognition": "UGC-recognised / Awarded by University of Plymouth, UK (per course page)",
+      "source_id": "nsbm-bsc-se",
+      "source_url": "https://www.nsbm.ac.lk/course/bsc-hons-software-engineering/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "nsbm-bsc-cs",
+      "provider": "NSBM Green University",
+      "provider_kind": "private",
+      "name": "BSc (Hons) Computer Science",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "3 years",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "2026 intake",
+      "areas": [
+        "it"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Local or international A/L passes (or NSBM Foundation Pathway). Non-STEM background applicants must pass a selection test.",
+      "also": [
+        "Non-STEM background applicants require a selection test (not checked here)."
+      ],
+      "recognition": "Awarded by University of Plymouth, UK (at NSBM Homagama)",
+      "source_id": "nsbm-bsc-cs",
+      "source_url": "https://www.nsbm.ac.lk/course/bsc-hons-computer-science/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "nsbm-beng-ece",
+      "provider": "NSBM Green University",
+      "provider_kind": "private",
+      "name": "BEng (Hons) Electronic and Computer Engineering",
+      "award": "Bachelor of Engineering (Honours)",
+      "duration": "3 years + 6 months internship",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "2026 intake",
+      "areas": [
+        "engineering",
+        "it"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry": [
+        {
+          "streams": [
+            "physical_science",
+            "engineering_technology"
+          ],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Local or international A/L passes, or completion of the NSBM Foundation programme.",
+      "ol": {
+        "maths": "C"
+      },
+      "also": [
+        "Also requires at least a credit pass (C) in O/L Science (not checked here)."
+      ],
+      "recognition": "Awarded by University of Plymouth, UK (at NSBM Homagama)",
+      "source_id": "nsbm-beng-ece",
+      "source_url": "https://www.nsbm.ac.lk/course/beng-hons-electronic-and-computer-engineering/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "nsbm-bachelor-business",
+      "provider": "NSBM Green University",
+      "provider_kind": "private",
+      "name": "Bachelor of Business",
+      "award": "Bachelor's degree",
+      "duration": "3 years",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "2026 intake",
+      "areas": [
+        "business"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "3 simple passes for G.C.E. A/L in a single attempt for core subjects, or completion of the NSBM foundation programme.",
+      "also": [
+        "Confirm specific stream/English conditions with NSBM admissions."
+      ],
+      "recognition": "Awarded by Southern Cross University, Australia (at NSBM Homagama)",
+      "source_id": "nsbm-bachelor-business",
+      "source_url": "https://www.nsbm.ac.lk/course/bachelor-of-business/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "nsbm-llb-law",
+      "provider": "NSBM Green University",
+      "provider_kind": "private",
+      "name": "LLB (Hons) Law (University of Plymouth, UK)",
+      "award": "Bachelor of Laws (Honours)",
+      "duration": "3 years",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "2026 intake",
+      "areas": [
+        "law"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "3 passes for G.C.E. A/L in a single attempt for core subjects (or equivalent), or NSBM Foundation programme.",
+      "ol": {
+        "english": "C"
+      },
+      "also": [
+        "Local Sri Lanka Law College entry requires separate A/L 2C+1S and O/L language rules."
+      ],
+      "recognition": "Qualifying Law Degree (SRA/BSB England & Wales), awarded by University of Plymouth, UK",
+      "source_id": "nsbm-llb-law",
+      "source_url": "https://www.nsbm.ac.lk/course/llb-hons-law-university-of-plymouth-uk/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "nsbm-foundation",
+      "provider": "NSBM Green University",
+      "provider_kind": "private",
+      "name": "Foundation Programme for Bachelor's Degree",
+      "award": "Foundation certificate",
+      "duration": "1 year",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "2026 intake",
+      "areas": [
+        "it",
+        "business",
+        "law",
+        "engineering"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "G.C.E. O/L entry route (A/L results not required).",
+      "entry_text": "Pre-university foundation route for students entering from G.C.E. O/L or without direct A/L entry.",
+      "also": [
+        "Confirm O/L pass requirements with NSBM admissions."
+      ],
+      "recognition": "NSBM Green University foundation pathway",
+      "source_id": "nsbm-foundation",
+      "source_url": "https://www.nsbm.ac.lk/course/foundation-programme-for-bachelors-degree/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "iit-beng-se",
+      "provider": "Informatics Institute of Technology (IIT)",
+      "provider_kind": "private",
+      "name": "BEng (Hons) Software Engineering",
+      "award": "Bachelor of Engineering (Honours)",
+      "duration": "4 years (includes placement)",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "January / September",
+      "areas": [
+        "it"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "Direct A/L point criteria evaluated by IIT admissions, or IIT Foundation Certificate.",
+      "entry_text": "Local or international A/Ls meeting IIT point criteria, or IIT Foundation Certificate, plus mandatory admissions interview.",
+      "ol": {
+        "maths": "C",
+        "english": "C"
+      },
+      "also": [
+        "Mandatory admissions interview and 6 O/L passes with 3 credits (not all checked here)."
+      ],
+      "recognition": "Awarded by University of Westminster, UK; BCS accredited; UGC Sri Lanka recognised",
+      "source_id": "iit-beng-se",
+      "source_url": "https://www.iit.ac.lk/course/beng-software-engineering/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "iit-bsc-cs",
+      "provider": "Informatics Institute of Technology (IIT)",
+      "provider_kind": "private",
+      "name": "BSc (Hons) Computer Science",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "4 years (includes placement)",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "January / September",
+      "areas": [
+        "it"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "Direct A/L point criteria evaluated by IIT admissions, or IIT Foundation Certificate.",
+      "entry_text": "Local or international A/Ls meeting IIT point criteria, or IIT Foundation Certificate, plus mandatory admissions interview.",
+      "ol": {
+        "maths": "C",
+        "english": "C"
+      },
+      "also": [
+        "Mandatory admissions interview and 6 O/L passes with 3 credits (not all checked here)."
+      ],
+      "recognition": "Awarded by University of Westminster, UK; BCS accredited; UGC Sri Lanka recognised",
+      "source_id": "iit-bsc-cs",
+      "source_url": "https://www.iit.ac.lk/course/bsc-computer-science/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "iit-ba-business",
+      "provider": "Informatics Institute of Technology (IIT)",
+      "provider_kind": "private",
+      "name": "BA (Hons) Business Management",
+      "award": "Bachelor of Arts (Honours)",
+      "duration": "4 years (includes placement)",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "January / September",
+      "areas": [
+        "business"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "Direct A/L point criteria evaluated by IIT admissions, or IIT Foundation Certificate.",
+      "entry_text": "Local or international A/Ls meeting IIT point criteria, or IIT Foundation Certificate, plus mandatory admissions interview.",
+      "also": [
+        "Includes 12-month placement between year 2 and year 4."
+      ],
+      "recognition": "Awarded by University of Westminster, UK; UGC Sri Lanka recognised",
+      "source_id": "iit-ba-business",
+      "source_url": "https://www.iit.ac.lk/course/ba-business-management/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "iit-foundation",
+      "provider": "Informatics Institute of Technology (IIT)",
+      "provider_kind": "private",
+      "name": "IIT Foundation Certificate in Higher Education",
+      "award": "Foundation certificate",
+      "duration": "8 months to 1 year",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "January / September",
+      "areas": [
+        "it",
+        "business"
+      ],
+      "districts": [
+        "Colombo",
+        "Kurunegala",
+        "Galle"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "G.C.E. O/L entry route (6 Local O/L passes with 3 credits including Maths and English).",
+      "entry_text": "Minimum 6 Local O/L passes (or 5 London O/Ls) with at least 3 credits including Mathematics and English.",
+      "ol": {
+        "maths": "C",
+        "english": "C"
+      },
+      "also": [
+        "Bridges into Computing or Business undergraduate degrees at IIT."
+      ],
+      "recognition": "IIT Foundation Certificate (Computing & Business Technology pathways)",
+      "source_id": "iit-foundation",
+      "source_url": "https://www.iit.ac.lk/foundation/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "icbt-bsc-se",
+      "provider": "ICBT Campus",
+      "provider_kind": "private",
+      "name": "BSc (Hons) in Software Engineering",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "4 years",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "May",
+      "areas": [
+        "it"
+      ],
+      "districts": [
+        "Colombo",
+        "Kandy"
+      ],
+      "districts_page": 1,
+      "entry": [
+        {
+          "streams": [
+            "physical_science",
+            "engineering_technology"
+          ],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "At least three simple passes (S) in the Physical Science or Engineering Technology stream in one sitting at G.C.E. A/L (or any stream with O/L Maths C and bridging).",
+      "also": [
+        "Check non-STEM bridging exemption for A/L ICT + O/L Maths C with ICBT."
+      ],
+      "recognition": "Awarded by International College of Business and Technology (ICBT)",
+      "source_id": "icbt-bsc-se",
+      "source_url": "https://icbt.lk/courses/bachelor-of-science-honours-in-software-engineering-4-years/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "icbt-bbm-hons",
+      "provider": "ICBT Campus",
+      "provider_kind": "private",
+      "name": "Bachelor of Business Management (Hons)",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "4 years",
+      "mode": "Full time or part time",
+      "modes": [
+        "full_time",
+        "part_time"
+      ],
+      "intake": "March",
+      "areas": [
+        "business"
+      ],
+      "districts": [
+        "Colombo",
+        "Kandy"
+      ],
+      "districts_page": 1,
+      "entry": [
+        {
+          "streams": [],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Minimum three S passes at the G.C.E. A/L examination.",
+      "also": [
+        "Confirm O/L English requirement with ICBT admissions."
+      ],
+      "recognition": "Awarded by International College of Business and Technology (ICBT)",
+      "source_id": "icbt-bbm-hons",
+      "source_url": "https://icbt.lk/courses/bachelor-of-business-management-hons/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "icbt-bsc-civil-topup",
+      "provider": "ICBT Campus",
+      "provider_kind": "private",
+      "name": "BSc (Hons) Civil Engineering (Top-up)",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "1 year",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "2026 intake",
+      "areas": [
+        "engineering",
+        "construction"
+      ],
+      "districts": [
+        "Colombo",
+        "Kandy",
+        "Matara"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "Higher Diploma in Civil Engineering (or approved mapped qualification).",
+      "entry_text": "Higher Diploma in Civil Engineering or an equivalent qualification mapped and approved by the awarding university.",
+      "ol": {
+        "english": "C"
+      },
+      "also": [
+        "English requirement: Grade C or above at O/L or approved equivalent."
+      ],
+      "fee_summary": "University fee GBP 1,100 listed; local ICBT tuition fee not published online",
+      "recognition": "Awarded by Liverpool John Moores University, UK",
+      "source_id": "icbt-bsc-civil-topup",
+      "source_url": "https://icbt.lk/courses/bsc-hons-civil-engineering/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "apiit-beng-se",
+      "provider": "APIIT Sri Lanka",
+      "provider_kind": "private",
+      "name": "BEng (Hons) Software Engineering",
+      "award": "Bachelor of Engineering (Honours)",
+      "duration": "3 to 4 years (4 years with placement)",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "January - February",
+      "areas": [
+        "it"
+      ],
+      "districts": [
+        "Colombo",
+        "Kandy"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "Local/London A/Ls or APIIT Computing Foundation (full tab rules on APIIT portal).",
+      "entry_text": "3 A/L passes (or equivalent) or APIIT Computing Foundation; exact subject/O/L threshold confirmed via APIIT admissions.",
+      "also": [
+        "Includes optional 1-year industry placement (3 years without placement)."
+      ],
+      "recognition": "Awarded by University of Staffordshire, UK; UGC-approved partner pathway",
+      "source_id": "apiit-beng-se",
+      "source_url": "https://apiit.lk/programmes/undergraduate-programmes/computing-undergraduate-programmes/beng-hons-software-engineering",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "apiit-bsc-cs",
+      "provider": "APIIT Sri Lanka",
+      "provider_kind": "private",
+      "name": "BSc (Hons) Computer Science",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "4 years",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "January - February",
+      "areas": [
+        "it"
+      ],
+      "districts": [
+        "Colombo",
+        "Kandy"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "Local/London A/Ls or APIIT Computing Foundation (full tab rules on APIIT portal).",
+      "entry_text": "3 A/L passes (or equivalent) or APIIT Computing Foundation; confirm exact O/L Maths/English credits with APIIT.",
+      "also": [
+        "Offered at Colombo and Kandy campuses."
+      ],
+      "recognition": "Awarded by University of Staffordshire, UK; UGC-approved partner pathway",
+      "source_id": "apiit-bsc-cs",
+      "source_url": "https://apiit.lk/programmes/undergraduate-programmes/computing-undergraduate-programmes/bsc-hons-computer-science",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "apiit-bsc-business",
+      "provider": "APIIT Sri Lanka",
+      "provider_kind": "private",
+      "name": "BSc (Hons) Business Management",
+      "award": "Bachelor's degree (Honours)",
+      "duration": "3 years (or 2 years accelerated)",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "2026 intake",
+      "areas": [
+        "business"
+      ],
+      "districts": [
+        "Colombo",
+        "Kandy"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "Local/London A/Ls or APIIT Business Foundation.",
+      "entry_text": "3 A/L passes or APIIT Business Foundation; confirm exact O/L English/Maths rules with APIIT.",
+      "also": [
+        "Available as 3-year full-time or 2-year accelerated."
+      ],
+      "recognition": "Awarded by University of Staffordshire, UK",
+      "source_id": "apiit-bsc-business",
+      "source_url": "https://apiit.lk/programmes/undergraduate-programmes/business-undergraduate-programmes/bsc-hons-business-management",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "apiit-llb-law",
+      "provider": "APIIT Sri Lanka",
+      "provider_kind": "private",
+      "name": "LLB (Hons) Law",
+      "award": "Bachelor of Laws (Honours)",
+      "duration": "3 years",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "Jan-Feb / Jun-Jul / Sep-Oct",
+      "areas": [
+        "law"
+      ],
+      "districts": [
+        "Colombo",
+        "Kandy"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "Local/London A/Ls or APIIT Law Foundation.",
+      "entry_text": "A/L or APIIT Law Foundation entry; Sri Lanka Law College requires separate A/L 2C+1S and O/L language credits.",
+      "also": [
+        "Confirm O/L English and Law College rules separately."
+      ],
+      "recognition": "Awarded by University of Staffordshire, UK",
+      "source_id": "apiit-llb-law",
+      "source_url": "https://apiit.lk/programmes/undergraduate-programmes/law-undergraduate-programmes/llb-hons-law",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "apiit-computing-foundation",
+      "provider": "APIIT Sri Lanka",
+      "provider_kind": "private",
+      "name": "APIIT Computing Foundation Programme",
+      "award": "Foundation certificate",
+      "duration": "8 months",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "Jan-Feb / Jun-Jul",
+      "areas": [
+        "it"
+      ],
+      "districts": [
+        "Colombo",
+        "Kandy"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "G.C.E. O/L entry route (A/L results not required).",
+      "entry_text": "Designed for students with G.C.E. O/L qualifications; serves as recognised entry for University of Staffordshire Computing degrees at APIIT.",
+      "also": [
+        "Confirm O/L Maths and English credits with APIIT admissions."
+      ],
+      "recognition": "APIIT award approved by University of Staffordshire, UK",
+      "source_id": "apiit-computing-foundation",
+      "source_url": "https://apiit.lk/programmes/foundation-programmes/computing-foundation-programmes/computing-foundation",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "cinec-engineering",
+      "provider": "CINEC Campus",
+      "provider_kind": "private",
+      "name": "BSc (Hons) Engineering (Civil, Mechanical, Mechatronics, EEE)",
+      "award": "Bachelor of Science (Honours)",
+      "duration": "4 years (with 6 months training)",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "2026 intake",
+      "areas": [
+        "engineering"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry": [
+        {
+          "streams": [
+            "physical_science"
+          ],
+          "subjects": [],
+          "grades": [
+            "S",
+            "S",
+            "S"
+          ]
+        }
+      ],
+      "entry_text": "Minimum three passes in G.C.E. A/L examination in the Physical Science stream.",
+      "also": [
+        "Includes 6-month compulsory industrial training component."
+      ],
+      "recognition": "Approved by Ministry of Higher Education (MoHE) / UGC Sri Lanka",
+      "source_id": "cinec-engineering",
+      "source_url": "https://www.cinec.edu/faculties/faculty-of-engineering/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "cinec-management",
+      "provider": "CINEC Campus",
+      "provider_kind": "private",
+      "name": "Undergraduate Management & Logistics Programmes",
+      "award": "Bachelor's degree / Diploma",
+      "duration": "3 to 4 years (varies by degree)",
+      "mode": "Full time",
+      "modes": [
+        "full_time"
+      ],
+      "intake": "2026 intake",
+      "areas": [
+        "business"
+      ],
+      "districts": [
+        "Colombo"
+      ],
+      "districts_page": 1,
+      "entry_unencoded": "Individual degree rules listed on specific CINEC department pages.",
+      "entry_text": "Covers Management, Logistics, and Transport programmes; verify specific degree entry criteria on CINEC department pages.",
+      "also": [
+        "Offered at Malabe and regional centres."
+      ],
+      "recognition": "CINEC Campus (UGC/MoHE recognised non-state degree-awarding institute)",
+      "source_id": "cinec-management",
+      "source_url": "https://www.cinec.edu/faculties/faculty-of-business-and-management-sciences/",
+      "checked_on": "2026-12-08"
     }
   ],
   "progressions": [
@@ -1706,6 +2475,69 @@
       "source_id": "ousl-acs",
       "source_url": "https://ou.ac.lk/?p=1086",
       "checked_on": "2026-12-05"
+    },
+    {
+      "from": "nsbm-foundation",
+      "to": "nsbm-bsc-se",
+      "statement": "NSBM: completion of the NSBM foundation programme is an entry option for BSc (Hons) in Software Engineering.",
+      "conditions": [],
+      "source_id": "nsbm-bsc-se",
+      "source_url": "https://www.nsbm.ac.lk/course/bsc-hons-software-engineering/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "from": "nsbm-foundation",
+      "to": "nsbm-bachelor-business",
+      "statement": "NSBM: completion of the NSBM foundation programme is an entry option for Bachelor of Business.",
+      "conditions": [],
+      "source_id": "nsbm-bachelor-business",
+      "source_url": "https://www.nsbm.ac.lk/course/bachelor-of-business/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "from": "nsbm-foundation",
+      "to": "nsbm-llb-law",
+      "statement": "NSBM: completion of the NSBM foundation programme is an entry option for LLB (Hons) Law.",
+      "conditions": [],
+      "source_id": "nsbm-llb-law",
+      "source_url": "https://www.nsbm.ac.lk/course/llb-hons-law-university-of-plymouth-uk/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "from": "iit-foundation",
+      "to": "iit-beng-se",
+      "statement": "IIT: completing the IIT Foundation Certificate in Higher Education provides progression to BEng (Hons) Software Engineering.",
+      "conditions": [],
+      "source_id": "iit-foundation",
+      "source_url": "https://www.iit.ac.lk/foundation/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "from": "iit-foundation",
+      "to": "iit-bsc-cs",
+      "statement": "IIT: completing the IIT Foundation Certificate in Higher Education provides progression to BSc (Hons) Computer Science.",
+      "conditions": [],
+      "source_id": "iit-foundation",
+      "source_url": "https://www.iit.ac.lk/foundation/",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "from": "apiit-computing-foundation",
+      "to": "apiit-beng-se",
+      "statement": "APIIT: the APIIT Computing Foundation is a recognised entry qualification for University of Staffordshire Computing degrees at APIIT.",
+      "conditions": [],
+      "source_id": "apiit-computing-foundation",
+      "source_url": "https://apiit.lk/programmes/foundation-programmes/computing-foundation-programmes/computing-foundation",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "from": "apiit-computing-foundation",
+      "to": "apiit-bsc-cs",
+      "statement": "APIIT: the APIIT Computing Foundation is a recognised entry qualification for University of Staffordshire Computing degrees at APIIT.",
+      "conditions": [],
+      "source_id": "apiit-computing-foundation",
+      "source_url": "https://apiit.lk/programmes/foundation-programmes/computing-foundation-programmes/computing-foundation",
+      "checked_on": "2026-12-08"
     }
   ]
 }

@@ -1,91 +1,103 @@
 /*
- * UniPath LK design tokens: the "Passbook" world.
+ * UniPath LK design tokens: upgraded editorial Passbook system.
  *
- * Every colour, size, duration and easing used by the app lives here.
- * Component styles reference these custom properties only.
+ * Every colour, size, duration and easing used by the app and static pages
+ * lives here. Component styles reference these custom properties only
+ * (enforced by scripts/token_lint.py).
  *
  * Themes: light is the default. Dark follows the system preference unless
- * the page sets <html data-theme="light|dark"> (manual toggle). The dark
- * values appear twice on purpose: once for the system preference and once
- * for the manual override, so it works without `light-dark()` on older
- * phone browsers.
+ * the page sets <html data-theme="light|dark">. The dark values appear twice
+ * on purpose so older browsers work without `light-dark()`.
  *
- * Contrast for every text and status pair is checked by
+ * Contrast for every text and status pair is verified by
  * scripts/contrast_check.py (report: docs/design/contrast.md).
  */
 
 :root {
   color-scheme: light;
 
-  /* Colour: ground and surfaces (pale security-tint pages) */
-  --color-ground: #eef3ef;
-  --color-surface: #f8fbf9;
-  --color-surface-sunken: #e4ebe6;
+  /* Colour: warm paper ground and elevated card surfaces */
+  --color-ground: #f5f6ef;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #edf1e8;
 
   /* Colour: ink (never pure black) */
-  --color-ink: #17201c;
-  --color-ink-muted: #46534c;
-  --color-ink-faint: #5c6a63;
+  --color-ink: #17251e;
+  --color-ink-muted: #4e6056;
+  --color-ink-faint: #4e6056;
 
   /* Colour: structure */
-  --color-rule: #c5cfc9; /* decorative hairlines only, never the only boundary of a control */
-  --color-border-control: #6f7f76; /* input and button outlines, >= 3:1 */
+  --color-rule: #d6ded3; /* decorative hairlines only */
+  --color-border-control: #718377; /* >= 3:1 against surface & ground */
 
-  /* Colour: cover band (the passbook cover) */
-  --color-shell: #0f4d3a;
-  --color-on-shell: #eef3ef;
-  --color-on-shell-muted: #bcd3c7;
+  /* Colour: deep emerald cover band & hero */
+  --color-shell: #123f32;
+  --color-on-shell: #fffdf0;
+  --color-on-shell-muted: #d8e7de;
+  --color-hero-line: #739584;
+  --color-accent: #e0edac;
+  --color-accent-ink: #183528;
+  --color-accent-active: #c6df8d;
 
-  /* Colour: actions */
+  /* Colour: actions & focus */
   --color-action: #0f4d3a;
   --color-on-action: #ffffff;
   --color-action-hover: #0b3d2e;
-  --color-link: #0d5a42;
-  --color-focus: #5b3fa0;
+  --color-link: #13533e;
+  --color-focus: #256146;
 
-  /* Colour: the stamp (source and checked-date marks only) */
-  --color-stamp: #5b3fa0;
-  --color-stamp-bg: #efeaf9;
+  /* Colour: source & checked-date verification stamp */
+  --color-stamp: #563a91;
+  --color-stamp-bg: #ede6fa;
 
-  /* Colour: status. Always paired with an icon and words. */
-  --color-meets: #1c6a42;
-  --color-meets-bg: #e1f0e6;
-  --color-below: #8a3a12;
-  --color-below-bg: #f7e8df;
-  --color-conditional: #6e4c00;
-  --color-conditional-bg: #f5ecd3;
-  --color-nqc: #46534c;
-  --color-nqc-bg: #e4ebe6;
-  --color-sample: #6e4c00;
-  --color-sample-bg: #f5ecd3;
+  /* Colour: status (always paired with icon + text) */
+  --color-meets: #214d35;
+  --color-meets-bg: #e4f3e8;
+  --color-below: #862e2a;
+  --color-below-bg: #fce7e4;
+  --color-conditional: #614500;
+  --color-conditional-bg: #f8ecd1;
+  --color-nqc: #54338b;
+  --color-nqc-bg: #ede6fa;
+  --color-unknown: #40554a;
+  --color-unknown-bg: #e8eeeb;
+  --color-sample: #2c497a;
+  --color-sample-bg: #e8eefb;
 
-  /* Colour: cash-flow ledger */
-  --color-credit: #1c6a42;
-  --color-debit: #8a3a12;
-  --color-balance-negative: #8a3a12;
-  --color-balance-negative-bg: #f7e8df;
+  /* Colour: cash-flow ledger & chart */
+  --color-credit: #217654;
+  --color-debit: #862e2a;
+  --color-balance-negative: #862e2a;
+  --color-balance-negative-bg: #fce7e4;
+  --color-chart-grid: #86978c;
 
-  /* Type: system faces keep the first load small; figures are tabular */
+  /* Type: editorial serif display + zero-request system sans + tabular figures */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-figures: ui-monospace, "Cascadia Mono", "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
 
-  /* Few sizes on purpose: rank comes from weight, case and rules */
-  --text-sm: 0.8125rem;   /* 13px: labels, meta */
-  --text-base: 1rem;      /* 16px: body, inputs (no iOS zoom) */
-  --text-lg: 1.25rem;     /* 20px: section headings, key figures */
-  --text-xl: 1.75rem;     /* 28px: page title */
-  --leading-tight: 1.2;
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-section: clamp(1.75rem, 3.6vw, 2.5rem);
+  --text-display: clamp(2.25rem, 4.6vw, 3.9rem);
+  --text-number: 1.5rem;
+  --leading-tight: 1.08;
+  --leading-title: 1.2;
   --leading-body: 1.5;
   --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-bold: 650;
+  --weight-medium: 550;
+  --weight-bold: 700;
   --tracking-caps: 0.06em;
   --tracking-stamp: 0.08em;
+  --tracking-display: -0.035em;
   --measure: 68ch;
-  --field-narrow: 10rem; /* smallest width of a select in a row of fields */
-  --compare-min: 15rem; /* narrowest card in the shortlist comparison */
+  --field-narrow: 10rem;
+  --compare-min: 15rem;
 
-  /* Space: 4px steps */
+  /* Space */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -94,118 +106,147 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
+  --space-9: 3rem;
+  --space-10: 4rem;
 
   /* Layout */
-  --content-max: 72rem;
+  --content-max: 75rem;
+  --gutter: clamp(1rem, 3.5vw, 2.5rem);
   --sidebar-width: 22rem;
-  --tap-min: 2.75rem; /* 44px */
-  /* Layout switches at 48rem (768px). Media queries cannot read custom
-     properties, so that one value is written in the component CSS. */
+  --tap-min: 2.75rem;
+  --rail-height: 3.625rem;
+  --sticky-offset: 4.75rem;
+  --layer-sticky: 5;
+  --hero-height: 20rem;
+  --hero-art-height: 17.5rem;
+  --hero-art-phone: 12.5rem;
+  --max-chart-height: 14rem;
+  --thumb-width: 7.5rem;
+  --brand-size: 2rem;
 
   /* Shape */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.625rem;
+  --radius-sm: 0.45rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
   --radius-pill: 999px;
   --border-hairline: 1px;
   --border-strong: 2px;
-  --focus-ring-width: 3px;
+  --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
-  --icon-size: 1.25em;
+  --icon-size: 1.15rem;
   --underline-offset: 0.2em;
 
-  /* Depth: used sparingly; offset plus soft blur */
-  --shadow-raised: 0 1px 2px rgb(23 32 28 / 0.08), 0 4px 14px rgb(23 32 28 / 0.08);
-  --shadow-sticky: 0 2px 10px rgb(23 32 28 / 0.12);
+  /* Depth */
+  --shadow-raised: 0 2px 4px rgb(19 45 22 / 0.06), 0 12px 32px rgb(20 44 22 / 0.04);
+  --shadow-sticky: 0 2px 10px rgb(19 45 22 / 0.10);
 
-  /* The stamp */
+  /* Stamp & Art */
   --stamp-tilt: -2deg;
+  --art-grid-opacity: 0.28;
 
-  /* Motion */
+  /* Motion (composite-only transform/opacity) */
   --duration-fast: 120ms;
-  --duration-base: 200ms;
-  --duration-slow: 360ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-base: 180ms;
+  --duration-slow: 280ms;
+  --duration-press: 100ms;
+  --duration-panel: 175ms;
+  --duration-card: 160ms;
+  --duration-drawer: 170ms;
+  --duration-chart: 220ms;
+  --duration-pulse: 260ms;
+  --delay-step: 32ms;
+  --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ease-press: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --stamp-press-scale: 1.08;
+  --stamp-press-scale: 1.06;
+  --enter-y: 5px;
+  --press-scale: 0.975;
+  --pulse-scale: 1.045;
+  --chart-start: 0.78;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-ground: #0e1412;
-    --color-surface: #151d1a;
-    --color-surface-sunken: #0a0f0d;
-    --color-ink: #e3ece7;
-    --color-ink-muted: #a9b7af;
-    --color-ink-faint: #93a299;
-    --color-rule: #2b3732;
-    --color-border-control: #73847b;
-    --color-shell: #0b3328;
-    --color-on-shell: #dcebe3;
-    --color-on-shell-muted: #9fbdae;
-    --color-action: #8fd1b0;
-    --color-on-action: #0b2219;
-    --color-action-hover: #a9dfc3;
-    --color-link: #8fd1b0;
-    --color-focus: #c0aef3;
-    --color-stamp: #c0aef3;
-    --color-stamp-bg: #241d38;
-    --color-meets: #7fd3a1;
-    --color-meets-bg: #15322a;
-    --color-below: #f2a888;
-    --color-below-bg: #3a2219;
-    --color-conditional: #e8c464;
-    --color-conditional-bg: #34280c;
-    --color-nqc: #b0bdb5;
-    --color-nqc-bg: #222b27;
-    --color-sample: #e8c464;
-    --color-sample-bg: #34280c;
-    --color-credit: #7fd3a1;
-    --color-debit: #f2a888;
-    --color-balance-negative: #f2a888;
-    --color-balance-negative-bg: #3a2219;
-    --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.35);
-    --shadow-sticky: 0 2px 10px rgb(0 0 0 / 0.5);
+    --color-ground: #121a16;
+    --color-surface: #1a251e;
+    --color-surface-sunken: #23332a;
+    --color-ink: #edf4ec;
+    --color-ink-muted: #b2c4b8;
+    --color-ink-faint: #b2c4b8;
+    --color-rule: #394b40;
+    --color-border-control: #83998a;
+    --color-shell: #123f32;
+    --color-on-shell: #fffdf0;
+    --color-on-shell-muted: #d8e7de;
+    --color-action: #d2e7ab;
+    --color-on-action: #1d382a;
+    --color-action-hover: #c6df8d;
+    --color-link: #bee38e;
+    --color-focus: #cbe8a0;
+    --color-stamp: #dbcbff;
+    --color-stamp-bg: #382c52;
+    --color-meets: #c5f1d3;
+    --color-meets-bg: #233f30;
+    --color-below: #ffc1ba;
+    --color-below-bg: #4d2928;
+    --color-conditional: #ffdf94;
+    --color-conditional-bg: #44371e;
+    --color-nqc: #e2d4ff;
+    --color-nqc-bg: #382c52;
+    --color-unknown: #d0e3d7;
+    --color-unknown-bg: #2d3e36;
+    --color-sample: #ccdcff;
+    --color-sample-bg: #263650;
+    --color-credit: #85d5a9;
+    --color-debit: #ffaaa0;
+    --color-balance-negative: #ffaaa0;
+    --color-balance-negative-bg: #4d2928;
+    --color-chart-grid: #90a797;
+    --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.25), 0 12px 32px rgb(0 0 0 / 0.28);
+    --shadow-sticky: 0 2px 10px rgb(0 0 0 / 0.45);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-ground: #0e1412;
-  --color-surface: #151d1a;
-  --color-surface-sunken: #0a0f0d;
-  --color-ink: #e3ece7;
-  --color-ink-muted: #a9b7af;
-  --color-ink-faint: #93a299;
-  --color-rule: #2b3732;
-  --color-border-control: #73847b;
-  --color-shell: #0b3328;
-  --color-on-shell: #dcebe3;
-  --color-on-shell-muted: #9fbdae;
-  --color-action: #8fd1b0;
-  --color-on-action: #0b2219;
-  --color-action-hover: #a9dfc3;
-  --color-link: #8fd1b0;
-  --color-focus: #c0aef3;
-  --color-stamp: #c0aef3;
-  --color-stamp-bg: #241d38;
-  --color-meets: #7fd3a1;
-  --color-meets-bg: #15322a;
-  --color-below: #f2a888;
-  --color-below-bg: #3a2219;
-  --color-conditional: #e8c464;
-  --color-conditional-bg: #34280c;
-  --color-nqc: #b0bdb5;
-  --color-nqc-bg: #222b27;
-  --color-sample: #e8c464;
-  --color-sample-bg: #34280c;
-  --color-credit: #7fd3a1;
-  --color-debit: #f2a888;
-  --color-balance-negative: #f2a888;
-  --color-balance-negative-bg: #3a2219;
-  --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.35);
-  --shadow-sticky: 0 2px 10px rgb(0 0 0 / 0.5);
+  --color-ground: #121a16;
+  --color-surface: #1a251e;
+  --color-surface-sunken: #23332a;
+  --color-ink: #edf4ec;
+  --color-ink-muted: #b2c4b8;
+  --color-ink-faint: #b2c4b8;
+  --color-rule: #394b40;
+  --color-border-control: #83998a;
+  --color-shell: #123f32;
+  --color-on-shell: #fffdf0;
+  --color-on-shell-muted: #d8e7de;
+  --color-action: #d2e7ab;
+  --color-on-action: #1d382a;
+  --color-action-hover: #c6df8d;
+  --color-link: #bee38e;
+  --color-focus: #cbe8a0;
+  --color-stamp: #dbcbff;
+  --color-stamp-bg: #382c52;
+  --color-meets: #c5f1d3;
+  --color-meets-bg: #233f30;
+  --color-below: #ffc1ba;
+  --color-below-bg: #4d2928;
+  --color-conditional: #ffdf94;
+  --color-conditional-bg: #44371e;
+  --color-nqc: #e2d4ff;
+  --color-nqc-bg: #382c52;
+  --color-unknown: #d0e3d7;
+  --color-unknown-bg: #2d3e36;
+  --color-sample: #ccdcff;
+  --color-sample-bg: #263650;
+  --color-credit: #85d5a9;
+  --color-debit: #ffaaa0;
+  --color-balance-negative: #ffaaa0;
+  --color-balance-negative-bg: #4d2928;
+  --color-chart-grid: #90a797;
+  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.25), 0 12px 32px rgb(0 0 0 / 0.28);
+  --shadow-sticky: 0 2px 10px rgb(0 0 0 / 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,6 +254,17 @@
     --duration-fast: 0ms;
     --duration-base: 0ms;
     --duration-slow: 0ms;
+    --duration-press: 0ms;
+    --duration-panel: 0ms;
+    --duration-card: 0ms;
+    --duration-drawer: 0ms;
+    --duration-chart: 0ms;
+    --duration-pulse: 0ms;
+    --delay-step: 0ms;
     --stamp-press-scale: 1;
+    --enter-y: 0px;
+    --press-scale: 1;
+    --pulse-scale: 1;
+    --chart-start: 1;
   }
 }

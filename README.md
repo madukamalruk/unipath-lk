@@ -11,9 +11,11 @@ Find the post-A/L routes that fit a Sri Lankan student's Z-score, district and b
 ## What it does
 - **Z-score checker:** compares your Z-score with the 2025/26 minimum for every course in your district, checks A/L subject rules, and shows which intake each figure comes from.
 - **Course pages:** one static page per course (260), with every district's minimum, the subject rule and its source, plus past intakes back to 2016/17 ("Past intakes" on each result). Past figures live only on these pages, so the checker still loads one intake.
-- **Other routes:** direct entries and multi-step paths whose entry rules come from each provider's own page.
+- **Other routes:** direct entries and multi-step paths across SLIATE, NVQ providers, OUSL, BIT external, and private institutes (SLIIT 2026 fee schedule plus NSBM, IIT, ICBT, APIIT, and CINEC — unpublished fees stay unverified, never guessed), with provider and fee filters.
 - **Cost and cash flow:** your own fee and income figures, month by month. Unknown costs stay unknown, never zero.
 - **Shortlist and plan:** save up to three courses or routes, compare them, print, or share a link.
+- **Retake decision aid:** compare starting an alternative route now against waiting to retake G.C.E. A/L, with preparation expenses kept separate from monthly income forgone and official UGC 3-attempt rules linked to the handbook.
+- **Preference order helper:** rank up to 125 UGC Uni-Codes top-down with aptitude-test, all-island-merit, and subject-rule warnings ready for checking against your UGC application.
 - **Works offline** once opened, and installs as an app.
 - **[Data changelog](https://unipath-lk.madukz.workers.dev/changelog/)**, and a "Report an error" link on every page.
 
@@ -35,7 +37,7 @@ flowchart LR
 ```
 
 - `crates/core` has no I/O, clock or UI types, so every rule is unit-tested natively.
-- The app ships its data inside the WASM; the first load is about 286 KB gzip (budget 400 KB).
+- The app ships its data inside the WASM; the first load is under the 400 KB gzip budget (~371 KB gzip).
 - After `trunk build`, `unipath-tools pages` writes the static pages, hashes Trunk's inline loader into the `Content-Security-Policy` (no `unsafe-inline`), and writes `sw.js`. The worker's cache name comes from a hash of every file, so a new deploy replaces the old cache instead of mixing versions.
 
 ## Privacy

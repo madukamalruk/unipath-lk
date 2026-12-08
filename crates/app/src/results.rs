@@ -16,6 +16,7 @@ const CUTOFFS_JSON: &str = include_str!("../../../data/curated/cutoffs-2025-2026
 const STREAMS_JSON: &str = include_str!("../../../data/curated/course-streams.json");
 const REQUIREMENTS_JSON: &str =
     include_str!("../../../data/curated/requirements/requirements-2025-2026.json");
+const UNICODES_JSON: &str = include_str!("../../../data/curated/unicodes-2025-2026.json");
 
 /// Everything the checker needs, read from the curated data.
 pub struct Catalog {
@@ -29,6 +30,8 @@ pub struct Catalog {
     pub subjects: Vec<(String, String)>,
     /// The admission handbook the requirements come from.
     pub handbook_url: String,
+    /// Map from `course_slug(course, university)` to official UGC Uni-Code.
+    pub uni_codes: HashMap<String, String>,
 }
 
 impl Catalog {
@@ -67,6 +70,18 @@ struct StreamRow {
     streams: Vec<String>,
 }
 
+#[derive(Deserialize)]
+struct UniCodeFile {
+    courses: Vec<UniCodeRow>,
+}
+
+#[derive(Deserialize)]
+struct UniCodeRow {
+    course: String,
+    university: String,
+    uni_code: String,
+}
+
 impl Catalog {
     pub fn embedded() -> Result<Catalog, String> {
         let mut cat = Self::parse(CUTOFFS_JSON, STREAMS_JSON)?;
@@ -75,6 +90,18 @@ impl Catalog {
         cat.requirements = req.courses;
         cat.subjects = req.subjects;
         cat.handbook_url = req.source_url;
+        let codes: UniCodeFile =
+            serde_json::from_str(UNICODES_JSON).map_err(|e| format!("uni-codes: {e}"))?;
+        cat.uni_codes = codes
+            .courses
+            .into_iter()
+            .map(|r| {
+                (
+                    unipath_core::text::course_slug(&r.course, &r.university),
+                    r.uni_code,
+                )
+            })
+            .collect();
         Ok(cat)
     }
 
@@ -120,6 +147,7 @@ impl Catalog {
             requirements: HashMap::new(),
             subjects: Vec::new(),
             handbook_url: String::new(),
+            uni_codes: HashMap::new(),
         })
     }
 }
@@ -263,6 +291,7 @@ mod tests {
             requirements: HashMap::new(),
             subjects: vec![],
             handbook_url: String::new(),
+            uni_codes: HashMap::new(),
         }
     }
 
@@ -397,6 +426,7 @@ mod tests {
         assert_eq!(cat.streams.len(), 125);
         assert_eq!(cat.requirements.len(), 125);
         assert!(cat.subjects.len() > 30);
+        assert_eq!(cat.uni_codes.len(), 260);
         assert!(
             cat.courses
                 .iter()

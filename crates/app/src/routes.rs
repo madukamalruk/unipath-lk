@@ -16,6 +16,7 @@ use unipath_core::text::long_date;
 use crate::Icon;
 use crate::programmes_data::{self, ProgrammeCatalog};
 use crate::share::{SaveButton, Saved, State};
+use crate::workspace::Tab;
 
 const PROGRAMMES_JSON: &str = include_str!("../../../data/curated/programmes/programmes-2026.json");
 
@@ -272,6 +273,14 @@ pub fn focus(id: &str) {
     }
 }
 
+/// Switches to `tab` first if needed, then focuses `id` on the next microtask.
+pub fn focus_tab(tab: Tab, id: &str) {
+    if let Some(active) = use_context::<RwSignal<Tab>>() {
+        active.set(tab);
+    }
+    focus(id);
+}
+
 /// Whole-route badge: the worst step decides.
 fn route_badge(status: StepStatus) -> (&'static str, &'static str, &'static str) {
     match status {
@@ -312,6 +321,87 @@ fn source_href(url: &str, page: Option<u16>) -> String {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ProviderFilter {
+    All,
+    Private,
+    StateTechnical,
+    OpenExternal,
+}
+
+impl ProviderFilter {
+    pub const ALL: [ProviderFilter; 4] = [
+        ProviderFilter::All,
+        ProviderFilter::Private,
+        ProviderFilter::StateTechnical,
+        ProviderFilter::OpenExternal,
+    ];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            ProviderFilter::All => "All providers",
+            ProviderFilter::Private => "Private & non-state",
+            ProviderFilter::StateTechnical => "SLIATE & vocational",
+            ProviderFilter::OpenExternal => "OUSL & external",
+        }
+    }
+
+    pub fn matches_kind(self, kind: &str) -> bool {
+        match self {
+            ProviderFilter::All => true,
+            ProviderFilter::Private => kind == "private",
+            ProviderFilter::StateTechnical => kind == "sliate" || kind == "vocational",
+            ProviderFilter::OpenExternal => kind == "ousl" || kind == "external",
+        }
+    }
+}
+
+/// Filters routes by final-step provider kind, text words across any step, and fee availability.
+pub fn route_matches(
+    cat: &ProgrammeCatalog,
+    route: &Route,
+    provider: ProviderFilter,
+    query: &str,
+    fees_only: bool,
+) -> bool {
+    let Some(last) = route.steps.last() else {
+        return false;
+    };
+    let dest = &cat.info[last.programme];
+    if !provider.matches_kind(&dest.provider_kind) {
+        return false;
+    }
+    if fees_only
+        && !route
+            .steps
+            .iter()
+            .any(|s| cat.info[s.programme].fee_summary.is_some())
+    {
+        return false;
+    }
+    let q = query.trim().to_ascii_lowercase();
+    if q.is_empty() {
+        return true;
+    }
+    let haystack = route
+        .steps
+        .iter()
+        .map(|s| {
+            let i = &cat.info[s.programme];
+            format!(
+                "{} {} {} {}",
+                i.provider,
+                i.name,
+                i.award,
+                i.recognition.as_deref().unwrap_or("")
+            )
+            .to_ascii_lowercase()
+        })
+        .collect::<Vec<_>>()
+        .join(" ");
+    q.split_whitespace().all(|w| haystack.contains(w))
+}
+
 /// What the checker knows once the student has submitted it.
 pub type Known = (Option<Stream>, Option<AlResults>, Option<District>);
 
@@ -339,6 +429,9 @@ pub fn RoutesPanel(
         );
     }
     let (modes, reach) = (st.modes, st.reach);
+    let provider_filter = RwSignal::new(ProviderFilter::All);
+    let query = RwSignal::new(String::new());
+    let fees_only = RwSignal::new(false);
     let routes = move || {
         let known = student.get();
         with_student(&known, &st, |s| {
@@ -387,26 +480,66 @@ pub fn RoutesPanel(
             <p class="group__note">
                 "Diplomas, Open University, external and private degrees, with the next steps their providers state. Entry rules come from each provider's official page."
             </p>
-            <div class="field routes__area">
-                <label for="route-area">"Area of study"</label>
-                <select
-                    class="select"
-                    id="route-area"
-                    on:change:target=move |ev| area.set(ev.target().value())
-                >
-                    {catalog
-                        .areas
-                        .iter()
-                        .map(|(id, name)| {
-                            let mine = id.clone();
-                            view! {
-                                <option value=id.clone() selected=move || area.get() == mine>
-                                    {name.clone()}
-                                </option>
-                            }
+            <div class="routes__toolbar">
+                <div class="field routes__area">
+                    <label for="route-area">"Area of study"</label>
+                    <select
+                        class="select"
+                        id="route-area"
+                        on:change:target=move |ev| area.set(ev.target().value())
+                    >
+                        {catalog
+                            .areas
+                            .iter()
+                            .map(|(id, name)| {
+                                let mine = id.clone();
+                                view! {
+                                    <option value=id.clone() selected=move || area.get() == mine>
+                                        {name.clone()}
+                                    </option>
+                                }
+                            })
+                            .collect_view()}
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="route-search">"Filter by provider or programme"</label>
+                    <input
+                        class="input"
+                        id="route-search"
+                        type="search"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="e.g. SLIIT, NSBM, IIT, ICBT, APIIT, HND"
+                        prop:value=move || query.get()
+                        on:input:target=move |ev| query.set(ev.target().value())
+                    />
+                </div>
+            </div>
+            <div class="routes__filters">
+                <div class="segmented" role="group" aria-label="Provider type">
+                    {ProviderFilter::ALL
+                        .into_iter()
+                        .map(|pf| view! {
+                            <button
+                                type="button"
+                                class="button button--quiet"
+                                aria-pressed=move || (provider_filter.get() == pf).to_string()
+                                on:click=move |_| provider_filter.set(pf)
+                            >
+                                {pf.label()}
+                            </button>
                         })
                         .collect_view()}
-                </select>
+                </div>
+                <label class="check">
+                    <input
+                        type="checkbox"
+                        prop:checked=move || fees_only.get()
+                        on:change=move |ev| fees_only.set(event_target_checked(&ev))
+                    />
+                    " Fees listed only"
+                </label>
             </div>
             <fieldset class="leaf prefs">
                 <legend>"Narrow the routes "<span class="optional">"(optional)"</span></legend>
@@ -465,14 +598,42 @@ pub fn RoutesPanel(
             </fieldset>
             <div aria-live="polite">
                 {move || {
-                    let found = routes();
+                    let all_found = routes();
+                    let pf = provider_filter.get();
+                    let q = query.get();
+                    let fo = fees_only.get();
+                    let filtered_active = pf != ProviderFilter::All || !q.trim().is_empty() || fo;
+                    let found: Vec<(Route, RouteFix)> = all_found
+                        .iter()
+                        .filter(|(r, _)| route_matches(catalog, r, pf, &q, fo))
+                        .cloned()
+                        .collect();
                     let plain: Vec<Route> = found.iter().map(|(r, _)| r.clone()).collect();
                     let prompts = missing_inputs(&plain);
                     view! {
-                        <p class="summary-line">
-                            <strong>{format!("{} routes", found.len())}</strong>
-                            {format!(" · {}", tally(&plain))}
-                        </p>
+                        <div class="summary">
+                            <p class="summary-line">
+                                <strong>{format!("{} routes", found.len())}</strong>
+                                {if filtered_active {
+                                    format!(" (filtered from {}) · {}", all_found.len(), tally(&plain))
+                                } else {
+                                    format!(" · {}", tally(&plain))
+                                }}
+                            </p>
+                            {filtered_active.then(|| view! {
+                                <button
+                                    type="button"
+                                    class="button button--quiet"
+                                    on:click=move |_| {
+                                        provider_filter.set(ProviderFilter::All);
+                                        query.set(String::new());
+                                        fees_only.set(false);
+                                    }
+                                >
+                                    "Reset filters"
+                                </button>
+                            })}
+                        </div>
                         <p class="hint">{context()}</p>
                         {(!prompts.is_empty()).then(|| view! {
                             <ul class="prompts">
@@ -480,11 +641,16 @@ pub fn RoutesPanel(
                                     .into_iter()
                                     .map(|(m, n)| {
                                         let (text, target, button) = prompt(m, n);
+                                        let dest_tab = if target == "ol-maths" {
+                                            Tab::Routes
+                                        } else {
+                                            Tab::Checker
+                                        };
                                         view! {
                                             <li>
                                                 <Icon name="i-info" />
                                                 <span>{text}</span>
-                                                <button type="button" class="button button--quiet" on:click=move |_| focus(target)>
+                                                <button type="button" class="button button--quiet" on:click=move |_| focus_tab(dest_tab, target)>
                                                     {button}
                                                 </button>
                                             </li>
@@ -492,6 +658,11 @@ pub fn RoutesPanel(
                                     })
                                     .collect_view()}
                             </ul>
+                        })}
+                        {(found.is_empty()).then(|| view! {
+                            <div class="leaf empty-panel">
+                                <p class="empty">"No routes match those provider or fee filters in this study area."</p>
+                            </div>
                         })}
                         <div class="routes__list">
                             {found
@@ -506,9 +677,27 @@ pub fn RoutesPanel(
             <div class="notice notice--spaced" role="note">
                 <Icon name="i-info" />
                 <p>
-                    <strong>"Entry rules only."</strong>
-                    " Fees and application dates are not collected yet. O/L Mathematics and English are checked where the provider states a grade; other O/L conditions, tests and interviews are not. A next step is shown only where the provider states it. Check with the provider before you apply."
+                    <strong>"Entry rules and published fees."</strong>
+                    " Tuition fees are shown only where published in an official fee schedule; unlisted fees stay unverified. O/L Mathematics and English are checked where the provider states a grade; other O/L conditions, tests and interviews are not. A next step is shown only where the provider states it. Check with the provider before you apply."
                 </p>
+            </div>
+            <div class="photo-strip">
+                <figure class="leaf photo-card">
+                    <img class="card-photo" src="/assets/state-campus.webp" width="816" height="500" loading="lazy" decoding="async" alt="University of Peradeniya campus grounds at sunset" />
+                    <figcaption class="photo-card__body">
+                        <strong>"State & open pathways"</strong>
+                        <span class="hint">"University of Peradeniya campus grounds. "</span>
+                        <a href="/photography/">"Photography credits"</a>
+                    </figcaption>
+                </figure>
+                <figure class="leaf photo-card">
+                    <img class="card-photo" src="/assets/private-campus.webp" width="816" height="500" loading="lazy" decoding="async" alt="Aerial view of the NSBM Green University campus in Sri Lanka" />
+                    <figcaption class="photo-card__body">
+                        <strong>"Non-state & technical pathways"</strong>
+                        <span class="hint">"NSBM Green University campus. "</span>
+                        <a href="/photography/">"Photography credits"</a>
+                    </figcaption>
+                </figure>
             </div>
         </section>
     }
@@ -554,6 +743,16 @@ fn RouteCard(
                         let info = &catalog.info[step.programme];
                         let prog = &catalog.programmes[step.programme];
                         let (class, icon, words) = step_badge(&step);
+                        let fee_badge = match &info.fee_summary {
+                            Some(_) => ("badge badge--meets", "icon-wallet", "Fees listed"),
+                            None => ("badge badge--unknown", "icon-unknown", "Fees unverified"),
+                        };
+                        let fee_line = info
+                            .fee_summary
+                            .as_deref()
+                            .unwrap_or("Tuition fees not published in our data; check with provider.")
+                            .to_string();
+                        let recognition_line = info.recognition.clone();
                         let facts = {
                             let ol = match step.via {
                                 Via::Direct => ol_rule_text(&prog.ol),
@@ -563,6 +762,8 @@ fn RouteCard(
                                 {ol.map(|t| view! { <p>{t}</p> })}
                                 <p>{modes_text(&prog.modes)}</p>
                                 <p>{place_text(prog, info.districts_page)}</p>
+                                <p><strong>"Fees: "</strong>{fee_line}</p>
+                                {recognition_line.map(|r| view! { <p><strong>"Award & recognition: "</strong>{r}</p> })}
                             }
                         };
                         let how = match step.via {
@@ -619,6 +820,10 @@ fn RouteCard(
                                         <span class=class>
                                             <Icon name=icon />
                                             {words}
+                                        </span>
+                                        <span class=fee_badge.0>
+                                            <Icon name=fee_badge.1 />
+                                            {fee_badge.2}
                                         </span>
                                         <span>{meta}</span>
                                     </p>
@@ -792,5 +997,38 @@ mod tests {
             source_href("https://x.lk/a.pdf", None),
             "https://x.lk/a.pdf"
         );
+    }
+
+    #[test]
+    fn provider_and_fee_filters_narrow_it_routes() {
+        let cat = embedded().expect("programmes");
+        let s = Student {
+            stream: None,
+            results: None,
+            ol: OlResults::default(),
+            modes: &[],
+            home: None,
+            reach: None,
+        };
+        let it_routes = find_routes(&cat.programmes, &cat.progressions, &s, "it");
+        let private_only: Vec<&Route> = it_routes
+            .iter()
+            .filter(|r| route_matches(&cat, r, ProviderFilter::Private, "", false))
+            .collect();
+        assert!(
+            private_only.len() >= 10,
+            "private IT routes: {}",
+            private_only.len()
+        );
+        let nsbm_hits: Vec<&Route> = it_routes
+            .iter()
+            .filter(|r| route_matches(&cat, r, ProviderFilter::Private, "nsbm software", false))
+            .collect();
+        assert!(!nsbm_hits.is_empty());
+        let fee_only: Vec<&Route> = it_routes
+            .iter()
+            .filter(|r| route_matches(&cat, r, ProviderFilter::Private, "", true))
+            .collect();
+        assert!(fee_only.len() < private_only.len() && !fee_only.is_empty());
     }
 }

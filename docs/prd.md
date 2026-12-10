@@ -63,7 +63,7 @@ UniPath LK is a from-scratch Rust rebuild of a one-day hackathon prototype writt
 - Deadline: no fixed date. Wanted soon: A/L 2026 results are not yet released and are targeted before the end of 2026, so the first release (F1, F2, stream filter) comes first.
 - Budget: zero. Cloudflare free plan, `*.workers.dev` address.
 - Stack: Rust end to end (Leptos in the browser).
-- Performance targets (to be measured, not assumed): checker first load at most 400 KB compressed including data; results update without a network call.
+- Performance targets (to be measured, not assumed): first load at most 450 KB (460,800 B) gzip including data (raised from 400 KB on 2026-12-10, see decisions); results update without a network call.
 - Accessibility: WCAG 2.2 AA.
 
 ## 8. Data, auth & security

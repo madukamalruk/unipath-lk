@@ -190,7 +190,7 @@ The tab is `Tab::Guide` ("AI Study Guide", `icon-spark`). The panel opens as a d
   <div class="guide__head">
     <div class="guide__title-row">
       <div class="section-head__meta"><span class="section-num">"07"</span><h2 id="guide-title" class="guide__title">"AI Study Guide"</h2></div>
-      <button class="menu-toggle" type="button" aria-label="Close study guide" on:click=close><Icon name="icon-close" /></button>
+      <button class="menu-toggle guide__close" type="button" aria-label="Close study guide" on:click=close><Icon name="icon-close" /></button>
     </div>
     /* same status-pill as the header, with .status-pill__long always shown here */
     <p class="guide__mode-note">/* online: "Answers use the live guide. Only the question you type is sent — never your Z-score, district or subjects." offline: "No connection. Answers come from rules and the data saved on this device, so they are the same every time." */</p>

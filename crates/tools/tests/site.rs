@@ -115,6 +115,19 @@ fn service_worker_names_its_cache_by_version() {
 }
 
 #[test]
+fn service_worker_never_answers_api_requests() {
+    let sw = service_worker("v", &["/".to_string()]);
+    // The study guide's POST /api/guide must always reach the network: a cached
+    // or offline-page answer would look like a real reply.
+    let bypass = "if (url.pathname.startsWith(\"/api/\")) return;";
+    let at = sw.find(bypass).expect("sw.js skips /api/");
+    let respond = sw
+        .find("e.respondWith")
+        .expect("sw.js answers other requests");
+    assert!(at < respond, "the /api/ check runs before any respondWith");
+}
+
+#[test]
 fn changelog_entries_are_dated_newest_first_and_render() {
     let entries = parse_changelog(&read("data/changelog.json")).expect("valid changelog");
     assert!(!entries.is_empty());

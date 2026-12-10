@@ -63,14 +63,14 @@ jobs:
         working-directory: crates/app
         run: trunk build --release
 
-      - name: First-load size (gzip, budget 400 KB)
+      - name: First-load size (gzip, budget 450 KB)
         run: |
           total=0
           for f in crates/app/dist/*; do
             n=$(gzip -9c "$f" | wc -c); echo "$(basename "$f") $n"; total=$((total + n))
           done
           echo "total $total bytes"
-          test "$total" -le 409600
+          test "$total" -le 460800
 
       # After the budget check: the course pages are separate documents, not
       # part of the checker's first load.

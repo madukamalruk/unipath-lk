@@ -63,7 +63,8 @@ svg { display: block; }
   display: flex; align-items: center; gap: var(--space-2) var(--space-3); flex-wrap: wrap;
 }
 .shell__brand {
-  flex: 1 1 auto; min-width: 0;
+  /* Basis 0: the brand shares its row with the menu button and clips its pills. */
+  flex: 1 1 0; min-width: 0;
   display: flex; flex-wrap: wrap; align-items: center;
   column-gap: var(--space-3); row-gap: var(--space-4);
   height: var(--header-height);
@@ -102,6 +103,7 @@ svg { display: block; }
 .status-pill--offline { color: var(--color-offline); background: var(--color-offline-bg); }
 .status-pill .icon { width: var(--text-base); height: var(--text-base); }
 .status-pill__long { display: none; }
+.status-pill--full .status-pill__long { display: inline; }
 .menu-toggle, .theme-toggle {
   font: inherit; font-size: var(--text-sm); font-weight: var(--weight-medium);
   color: var(--color-ink);
@@ -123,8 +125,6 @@ svg { display: block; }
   display: grid; gap: var(--space-2);
   padding-bottom: var(--space-2);
 }
-.shell__inner > .wordmark { margin-right: auto; } /* pre-migration markup */
-.shell__inner > .nav { order: 3; width: 100%; }
 .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); }
 .nav a {
   color: var(--color-ink-muted);
@@ -263,6 +263,7 @@ svg { display: block; }
 .workspace-tab:hover { background: var(--color-surface-sunken); color: var(--color-ink); }
 .workspace-tab:active { transform: scale(var(--press-scale)); }
 .workspace-tab__num { font-family: var(--font-figures); font-size: var(--text-xs); color: var(--color-ink-muted); }
+.workspace-tab--guide { flex: none; }
 .workspace-tab--guide .status-dot { margin-left: var(--space-1); }
 .workspace-tab[aria-selected="true"] {
   background: var(--color-surface-sunken);
@@ -274,6 +275,10 @@ svg { display: block; }
   flex: 0 1 auto; font-size: var(--text-xs); margin-bottom: var(--space-2);
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+/* Phone: the guide tab and the pill share the rail's second row. */
+.profile-pill { justify-content: flex-start; flex: 1 1 0; min-width: 0; margin-top: var(--space-2); }
+.profile-pill .icon { flex: none; }
+.profile-pill > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* Page frame & panels */
 .page {
@@ -523,7 +528,6 @@ details.explain ol { margin: var(--space-2) 0 0; padding-left: var(--space-5); c
 }
 .footer a { color: var(--color-on-shell); }
 .footer :focus-visible { outline-color: var(--color-on-shell); }
-.footer > p { max-width: var(--content-max); margin: 0 auto; padding: var(--space-2) var(--gutter); } /* pre-migration markup */
 .footer__inner {
   max-width: var(--content-max); margin: 0 auto;
   padding: var(--space-7) var(--gutter) var(--space-6);
@@ -546,6 +550,8 @@ details.explain ol { margin: var(--space-2) 0 0; padding-left: var(--space-5); c
   text-decoration: none;
 }
 .footer li a:hover { text-decoration: underline; }
+.footer li .link-button { color: var(--color-on-shell); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); }
+.footer li .link-button:hover { text-decoration: underline; }
 .footer .icon { color: var(--color-brand-on-shell); }
 .footer__legal {
   max-width: var(--content-max); margin: 0 auto;
@@ -832,6 +838,7 @@ details.why--fail summary { color: var(--color-below); }
   padding: var(--space-4);
   display: grid; gap: var(--space-3); align-content: start;
 }
+.guide-item { display: contents; }
 .guide-msg { padding: var(--space-3); border-radius: var(--radius-md); font-size: var(--text-sm); display: grid; gap: var(--space-2); max-width: var(--measure); }
 .guide-msg--user { justify-self: end; background: var(--color-surface-sunken); }
 .guide-msg--guide { background: var(--color-surface); border: var(--border-hairline) solid var(--color-rule); }
@@ -866,6 +873,17 @@ details.why--fail summary { color: var(--color-below); }
 }
 .bottom-bar__summary { flex: 1; min-width: 0; display: grid; font-size: var(--text-xs); color: var(--color-ink-muted); }
 .bottom-bar__summary strong { color: var(--color-ink); font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bottom-bar > .button, .bottom-bar__jump { flex: none; }
+/* Anchored to the fixed bar, inset by the gutter, so it never leaves the screen. */
+.jump-list {
+  position: absolute; bottom: calc(100% + var(--space-2)); inset-inline: var(--gutter);
+  max-height: var(--drawer-max-height); overflow-y: auto;
+  margin: 0; padding: var(--space-2); list-style: none;
+  background: var(--color-surface); border: var(--border-hairline) solid var(--color-rule);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-raised);
+}
+.jump-list .link-button { display: flex; align-items: center; width: 100%; min-height: var(--tap-min); text-align: start; }
+.guide__ids { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); font-size: var(--text-sm); color: var(--color-ink-muted); }
 body:has(.bottom-bar) .page { padding-bottom: calc(var(--space-7) + var(--bottom-bar-height)); }
 
 /* Wider screens */
@@ -873,7 +891,7 @@ body:has(.bottom-bar) .page { padding-bottom: calc(var(--space-7) + var(--bottom
   :root { --sticky-offset: var(--sticky-offset-wide); }
   .shell { position: sticky; top: 0; }
   .shell__inner { flex-wrap: nowrap; }
-  .menu-toggle { display: none; }
+  .menu-toggle:not(.guide__close) { display: none; }
   .menu-toggle[aria-expanded="false"] + .shell__menu, .shell__menu {
     order: 0; width: auto; padding: 0;
     display: flex; align-items: center; gap: var(--space-3); flex: none;
@@ -897,8 +915,11 @@ body:has(.bottom-bar) .page { padding-bottom: calc(var(--space-7) + var(--bottom
   }
   .route-art { max-height: var(--hero-art-height); }
   .tabrail__inner { flex-wrap: nowrap; }
-  .workspace-tabs { width: auto; }
-  .profile-pill { margin-bottom: 0; }
+  /* Seven tabs plus the pill fit one row at 1280: tab padding alone spaces them. */
+  .workspace-tabs { width: auto; flex-shrink: 1; gap: 0; }
+  /* The pill ellipsizes, so it gives way before any tab is clipped. */
+  .profile-pill { margin: 0; flex: 0 999 auto; }
+  .profile-pill .icon { display: none; }
   .page { padding-top: var(--space-6); }
   .layout-split {
     display: grid;

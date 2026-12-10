@@ -6,6 +6,7 @@ mod requirements_data;
 // Same sharing as above, for the programmes and progressions file.
 mod artwork;
 mod cashflow;
+mod guide;
 mod plan;
 mod preferences;
 #[allow(dead_code)]
@@ -57,6 +58,8 @@ fn App() -> impl IntoView {
     provide_context(state);
     let active_tab = RwSignal::new(Tab::from_hash(&hash).unwrap_or(Tab::Checker));
     provide_context(active_tab);
+    provide_context(guide::GuideState::new());
+    provide_context(guide::Online::watch());
     let body = match Catalog::embedded() {
         // The catalogue lives as long as the page; leaking gives the
         // closures below a plain `&'static` to read from.
@@ -77,10 +80,11 @@ fn App() -> impl IntoView {
     view! {
         <a class="skip-link" href="#main">"Skip to planning tools"</a>
         <Shell />
-        <Hero />
         <TabRail />
+        <Hero />
         {body}
         <Footer />
+        <BottomBar />
     }
 }
 
@@ -119,24 +123,41 @@ fn Shell() -> impl IntoView {
         "dark" => "Dark",
         _ => "System",
     };
+    let menu = RwSignal::new(false);
     view! {
         <header class="shell">
             <div class="shell__inner">
-                <a class="wordmark" href="/">
-                    <img src="/assets/mark.svg" width="32" height="32" alt="" />
-                    <span>"UniPath "<em>"LK"</em></span>
-                </a>
-                <nav class="nav" aria-label="Main">
-                    <a href="/" aria-current="page">"Planner"</a>
-                    <a href="/courses/">"Course pages"</a>
-                    <a href="/photography/">"Photography"</a>
-                    <a href="/changelog/">"Changelog"</a>
-                </nav>
-                <button class="theme-toggle" type="button" on:click=next>
-                    <svg class="icon" aria-hidden="true"><use href="#icon-theme"></use></svg>
-                    <span class="visually-hidden">"Colour theme: "</span>
-                    {label}
+                <div class="shell__brand">
+                    <a class="wordmark" href="/">
+                        <img src="/assets/mark.svg" width="36" height="36" alt="" />
+                        <span>"UniPath "<em>"LK"</em></span>
+                    </a>
+                    <guide::StatusPill />
+                    <span class="tagline-pill">"Post-A/L planner · Sri Lanka"</span>
+                </div>
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-controls="site-menu"
+                    aria-expanded=move || menu.get().to_string()
+                    on:click=move |_| menu.update(|m| *m = !*m)
+                >
+                    <Icon name="icon-menu" />
+                    <span class="visually-hidden">"Menu"</span>
                 </button>
+                <div class="shell__menu" id="site-menu">
+                    <nav class="nav" aria-label="Main">
+                        <a href="/" aria-current="page">"Planner"</a>
+                        <a href="/courses/">"Course pages"</a>
+                        <a href="/photography/">"Photography"</a>
+                        <a href="/changelog/">"Changelog"</a>
+                    </nav>
+                    <button class="theme-toggle" type="button" on:click=next>
+                        <svg class="icon" aria-hidden="true"><use href="#icon-theme"></use></svg>
+                        <span class="visually-hidden">"Colour theme: "</span>
+                        {label}
+                    </button>
+                </div>
             </div>
         </header>
     }
@@ -144,27 +165,57 @@ fn Shell() -> impl IntoView {
 
 #[component]
 fn Hero() -> impl IntoView {
+    let gs = expect_context::<guide::GuideState>();
     view! {
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero__inner">
                 <div class="hero__copy">
-                    <h1 id="hero-title">"Plan your next step after A/L."</h1>
+                    <div class="hero__eyebrow">
+                        <span class="badge badge--sample">
+                            <Icon name="icon-info" />
+                            "Historical 2025/26 facts — not a prediction"
+                        </span>
+                    </div>
+                    <h1 id="hero-title">"Plan your next step "<em>"after A/L."</em></h1>
                     <p class="hero__lede">
-                        "Compare your Z-score against last intake's minimums across 260 university choices, check alternative routes, and map out your monthly costs."
+                        "Compare your Z-score with last intake's minimum for 260 university choices, see private, HND and vocational routes, and map the monthly cost — with a source on every number."
                     </p>
                     <div class="hero__actions">
                         <button
                             type="button"
-                            class="button hero__cta"
+                            class="button button--lg hero__cta"
                             on:click=move |_| routes::focus_tab(Tab::Checker, "stream")
                         >
                             <Icon name="icon-zscore" />
-                            <span>"Check my Z-score"</span>
+                            <span>"Check Z-score"</span>
                         </button>
-                        <a class="hero__link" href="/courses/">"Browse 260 course pages"</a>
+                        <button
+                            type="button"
+                            class="button button--secondary button--lg"
+                            on:click=move |_| routes::focus_tab(Tab::Routes, "routes-title")
+                        >
+                            <Icon name="icon-private" />
+                            <span>"Explore Private & HND Routes"</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="button button--ghost button--lg"
+                            id="hero-guide"
+                            aria-haspopup="dialog"
+                            on:click=move |_| gs.show("hero-guide")
+                        >
+                            <Icon name="icon-spark" />
+                            <span>"Ask AI Guide"</span>
+                        </button>
                     </div>
+                    <ul class="hero__trust">
+                        <li><Icon name="icon-verified" />"Every figure links to its source"</li>
+                        <li><Icon name="icon-shield" />"Nothing you enter leaves this device"</li>
+                        <li><Icon name="icon-info" />"Historical, never a prediction"</li>
+                    </ul>
                 </div>
                 <div class="hero__visual">
+                    <div class="hero__visual-head"><span>"Your passbook of routes"</span></div>
                     <artwork::PathwaysArt />
                     <figure class="hero__photo">
                         <img
@@ -189,6 +240,7 @@ fn Hero() -> impl IntoView {
 fn TabRail() -> impl IntoView {
     let active_tab = expect_context::<RwSignal<Tab>>();
     let st = expect_context::<share::State>();
+    let gs = expect_context::<guide::GuideState>();
     let pill = move || {
         let stream = Stream::from_id(&st.stream.get()).map(|s| s.name());
         let district = st.district.get();
@@ -196,7 +248,7 @@ fn TabRail() -> impl IntoView {
         match (stream, district.is_empty(), z.trim().is_empty()) {
             (Some(s), false, false) => format!("{s} · {district} · Z {}", minus(z.trim())),
             (Some(s), false, true) => format!("{s} · {district}"),
-            _ => "Set up your A/L profile".to_string(),
+            _ => "Set up profile".to_string(),
         }
     };
     let on_key = move |ev: KeyboardEvent, idx: usize| {
@@ -240,6 +292,18 @@ fn TabRail() -> impl IntoView {
                         })
                         .collect_view()}
                 </div>
+                <button
+                    type="button"
+                    class="workspace-tab workspace-tab--guide"
+                    id="guide-tab"
+                    aria-haspopup="dialog"
+                    aria-expanded=move || gs.open.get().to_string()
+                    on:click=move |_| gs.show("guide-tab")
+                >
+                    <Icon name="icon-spark" />
+                    <span>"AI Study Guide"</span>
+                    <guide::ModeIcon />
+                </button>
                 <button
                     type="button"
                     class="button button--quiet profile-pill"
@@ -381,6 +445,12 @@ fn Checker(
                 aria-labelledby="tab-checker"
                 hidden=move || active_tab.get() != Tab::Checker
             >
+                <SectionHead
+                    num="01"
+                    crumb="Z-score checker"
+                    title="Your options against last intake"
+                    id="checker-head"
+                />
                 <div class="layout-split">
                     <div class="sticky">
                         <h2 class="page-title" id="checker-title">"Check your Z-score"</h2>
@@ -580,8 +650,167 @@ fn Checker(
             >
                 <preferences::PreferencesPanel catalog profile=profile.into() />
             </div>
+            <guide::Guide catalog programmes=progs profile />
         </main>
     }
+}
+
+/// Number box, breadcrumb and serif title above every panel.
+#[component]
+pub(crate) fn SectionHead(
+    num: &'static str,
+    crumb: &'static str,
+    title: &'static str,
+    id: &'static str,
+) -> impl IntoView {
+    view! {
+        <div class="section-head">
+            <div class="section-head__meta">
+                <span class="section-num">{num}</span>
+                <ol class="breadcrumb">
+                    <li>"Workspace"</li>
+                    <li aria-current="page">{crumb}</li>
+                </ol>
+            </div>
+            <h2 class="section-title" id=id tabindex="-1">{title}</h2>
+        </div>
+    }
+}
+
+/// One KPI tile. `value` is `None` when the count depends on something unknown:
+/// it then reads "Unknown", never 0.
+#[component]
+fn Kpi(
+    kind: &'static str,
+    icon: &'static str,
+    label: &'static str,
+    value: Option<usize>,
+    note: &'static str,
+) -> impl IntoView {
+    view! {
+        <div class=format!("kpi kpi--{kind}")>
+            <span class="kpi__label"><Icon name=icon />{label}</span>
+            {match value {
+                Some(v) => view! { <span class="kpi__value">{v}</span> }.into_any(),
+                None => view! { <span class="kpi__value value-unknown">"Unknown"</span> }.into_any(),
+            }}
+            <span class="kpi__note">{note}</span>
+        </div>
+    }
+}
+
+/// Phone only (CSS hides it at 48rem and up), once a profile is entered:
+/// the profile, a jump list of the open panel's headings, and the next step.
+#[component]
+fn BottomBar() -> impl IntoView {
+    let st = expect_context::<share::State>();
+    let active_tab = expect_context::<RwSignal<Tab>>();
+    let gs = expect_context::<guide::GuideState>();
+    let jump = RwSignal::new(false);
+    let has_profile = move || {
+        !st.stream.get().is_empty()
+            && !st.district.get().is_empty()
+            && !st.z.get().trim().is_empty()
+    };
+    let summary = move || {
+        let stream = Stream::from_id(&st.stream.get())
+            .map(|s| s.name())
+            .unwrap_or_default();
+        format!(
+            "{stream} · {} · Z {}",
+            st.district.get(),
+            minus(st.z.get().trim())
+        )
+    };
+    // Headings of the open panel, read when the list opens.
+    let headings = move || {
+        let mut out = Vec::new();
+        let sel = format!(
+            "#panel-{} h2[id], #panel-{} h3[id]",
+            active_tab.get().id(),
+            active_tab.get().id()
+        );
+        if let Ok(list) = document().query_selector_all(&sel) {
+            for i in 0..list.length() {
+                if let Some(el) = list.item(i).and_then(|n| {
+                    use leptos::wasm_bindgen::JsCast;
+                    n.dyn_into::<web_sys::Element>().ok()
+                }) {
+                    let text = el.text_content().unwrap_or_default();
+                    if !text.trim().is_empty() {
+                        out.push((el.id(), text));
+                    }
+                }
+            }
+        }
+        out
+    };
+    let next = move || {
+        let i = Tab::ALL
+            .iter()
+            .position(|t| *t == active_tab.get())
+            .unwrap_or(0);
+        Tab::ALL.get(i + 1).copied()
+    };
+    view! {
+        <Show when=has_profile>
+            <div class="bottom-bar no-print">
+                <div class="bottom-bar__summary">
+                    <span>"Your profile"</span>
+                    <strong>{summary}</strong>
+                </div>
+                <div class="bottom-bar__jump">
+                    <button
+                        class="button button--secondary"
+                        type="button"
+                        aria-expanded=move || jump.get().to_string()
+                        aria-controls="jump-list"
+                        on:click=move |_| jump.update(|j| *j = !*j)
+                    >
+                        <Icon name="icon-chevron" />
+                        "Jump"
+                    </button>
+                    <Show when=move || jump.get()>
+                        <ul class="jump-list" id="jump-list">
+                            {move || headings()
+                                .into_iter()
+                                .map(|(id, text)| view! {
+                                    <li>
+                                        <button
+                                            type="button"
+                                            class="link-button"
+                                            on:click=move |_| {
+                                                jump.set(false);
+                                                routes::focus(&id);
+                                            }
+                                        >
+                                            {text}
+                                        </button>
+                                    </li>
+                                })
+                                .collect_view()}
+                        </ul>
+                    </Show>
+                </div>
+                {move || match next() {
+                    Some(tab) => view! {
+                        <button class="button" type="button" on:click=move |_| routes::focus_tab(tab, head_id(tab))>
+                            <span>{format!("Next: {}", tab.short())}</span>
+                        </button>
+                    }
+                    .into_any(),
+                    None => view! {
+                        <button class="button" type="button" id="bar-guide" on:click=move |_| gs.show("bar-guide")>
+                            <Icon name="icon-spark" />
+                            "Ask AI Guide"
+                        </button>
+                    }
+                    .into_any(),
+                }}
+            </div>
+        </Show>
+    }
+    .into_any()
 }
 
 #[component]
@@ -590,7 +819,7 @@ fn FieldError(id: &'static str, error: RwSignal<Option<&'static str>>) -> impl I
 }
 
 #[component]
-fn Icon(name: &'static str) -> impl IntoView {
+pub(crate) fn Icon(name: &'static str) -> impl IntoView {
     view! {
         <svg class="icon" aria-hidden="true">
             <use href=format!("#{name}")></use>
@@ -612,6 +841,12 @@ fn Results(
     let entered = subjects.is_some();
     let (stream, district, z) = (p.stream, p.district, p.z);
     let (mine_n, all_n) = (mine.total(), all.total());
+    let (k_meets, k_below, k_apt, k_nqc) = (
+        mine.meets.len(),
+        mine.below.len(),
+        mine.conditional.len(),
+        mine.nqc.len(),
+    );
     let stamp = format!(
         "UGC PDF {UGC_PUBLISHED} · checked {}",
         long_date(&catalog.checked_on)
@@ -636,6 +871,16 @@ fn Results(
     };
 
     view! {
+        <div class="kpi-strip">
+            <Kpi kind="meets" icon="icon-check" label="Meets" value=Some(k_meets) note="≥ last intake's minimum" />
+            <Kpi kind="below" icon="icon-below" label="Below" value=Some(k_below) note="Gap shown per course" />
+            <Kpi kind="conditional" icon="icon-aptitude" label="Aptitude" value=Some(k_apt) note="Conditional on a test" />
+            <Kpi kind="nqc" icon="icon-nqc" label="NQC" value=Some(k_nqc) note="No cut-off published" />
+        </div>
+        <p class="kpi-strip__caption">
+            <span class="badge badge--sample">"Historical 2025/26 facts — not a prediction"</span>
+            {format!("Courses open to {}.", stream.name())}
+        </p>
         <div class="summary">
             <p>{summary}</p>
             <a class="stamp" href=catalog.source_url.clone() rel="noopener">
@@ -1093,43 +1338,118 @@ fn SubjectsWhy(
     }
 }
 
+/// The section-head title of each panel, for links that land on it.
+fn head_id(tab: Tab) -> &'static str {
+    match tab {
+        Tab::Checker => "checker-head",
+        Tab::Routes => "routes-title",
+        Tab::Budget => "cashflow-title",
+        Tab::Plan => "plan-title",
+        Tab::Retake => "retake-title",
+        Tab::Preferences => "preferences-title",
+    }
+}
+
 #[component]
 fn Footer() -> impl IntoView {
+    let active_tab = expect_context::<RwSignal<Tab>>();
+    let gs = expect_context::<guide::GuideState>();
+    let panel_link = move |tab: Tab| {
+        view! {
+            <li>
+                <a
+                    href=format!("#{}", tab.id())
+                    on:click=move |ev| {
+                        ev.prevent_default();
+                        routes::focus_tab(tab, head_id(tab));
+                        active_tab.set(tab);
+                    }
+                >
+                    <Icon name=tab.icon() />
+                    {tab.label()}
+                </a>
+            </li>
+        }
+    };
     view! {
         <footer class="footer">
-            <p>
-                "Cut-off data: "
-                <a href=DATASET_URL rel="noopener">"Sri Lanka university cut-off marks"</a>
-                " by Hirantha Sandaruwan Lakshan, licensed under "
-                <a href=LICENCE_URL rel="noopener">"CC BY 4.0"</a>
-                ". Changes: converted to exact figures, checked cell by cell against the "
-                <a href="https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf" rel="noopener">
-                    "official UGC PDF"
-                </a>
-                ", aptitude-test marks corrected on 4 courses. Which streams may apply and A/L subject rules: "
-                <a href="https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf" rel="noopener">
-                    "UGC Student Handbook 2025/26"
-                </a>
-                "."
-            </p>
-            <p>
-                "Past intakes (2016/17 to 2024/25, on each course page): "
-                <a href="https://github.com/madukamalruk/sri-lanka-ugc-cutoffs-dataset" rel="noopener">
-                    "Sri Lanka UGC cut-offs dataset"
-                </a>
-                " (MIT), extracted from the official UGC PDFs and spot-checked, not checked cell by cell."
-            </p>
-            <p>"Other routes: entry rules and next steps from each provider's official page or document, linked on every step with the date it was checked."</p>
-            <p>"UniPath LK shows historical cut-offs. It does not predict or guarantee selection."</p>
-            <p class="no-print">
-                <a href=unipath_core::text::report_url("Z-score checker") rel="noopener">"Report an error"</a>
-                " (opens GitHub; do not include your results) · "
-                <a href="/changelog/">"Data changelog"</a>
-                " · "
-                <a href="/photography/">"Photography credits"</a>
-            </p>
+            <div class="footer__inner">
+                <div class="footer__col">
+                    <a class="wordmark" href="/">
+                        <img src="/assets/mark.svg" width="40" height="40" alt="" />
+                        <span>"UniPath "<em>"LK"</em></span>
+                    </a>
+                    <p>
+                        "A calm, sourced planner for Sri Lankan students after A/L: every university course against last intake's minimum, other routes, and what each costs month by month."
+                    </p>
+                    <p>"Your profile never leaves this device."</p>
+                </div>
+                <div class="footer__col no-print">
+                    <h2>"Workspace"</h2>
+                    <ul>
+                        {Tab::ALL.into_iter().map(panel_link).collect_view()}
+                        <li>
+                            <button
+                                type="button"
+                                class="link-button"
+                                id="footer-guide"
+                                on:click=move |_| gs.show("footer-guide")
+                            >
+                                <Icon name="icon-spark" />
+                                "AI Study Guide"
+                            </button>
+                        </li>
+                    </ul>
+                    <h2>"Resources"</h2>
+                    <ul>
+                        <li><a href="/courses/">"Course pages"</a></li>
+                        <li><a href="/changelog/">"Data changelog"</a></li>
+                        <li><a href="/photography/">"Photography credits"</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h2>"Data & licences"</h2>
+                    <p>
+                        "Cut-off data: "
+                        <a href=DATASET_URL rel="noopener">"Sri Lanka university cut-off marks"</a>
+                        " by Hirantha Sandaruwan Lakshan, licensed under "
+                        <a href=LICENCE_URL rel="noopener">"CC BY 4.0"</a>
+                        ". Changes: converted to exact figures, checked cell by cell against the "
+                        <a href="https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf" rel="noopener">
+                            "official UGC PDF"
+                        </a>
+                        ", aptitude-test marks corrected on 4 courses. Which streams may apply and A/L subject rules: "
+                        <a href="https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf" rel="noopener">
+                            "UGC Student Handbook 2025/26"
+                        </a>
+                        "."
+                    </p>
+                    <p>
+                        "Past intakes (2016/17 to 2024/25, on each course page): "
+                        <a href="https://github.com/madukamalruk/sri-lanka-ugc-cutoffs-dataset" rel="noopener">
+                            "Sri Lanka UGC cut-offs dataset"
+                        </a>
+                        " (MIT), extracted from the official UGC PDFs and spot-checked, not checked cell by cell."
+                    </p>
+                    <p>"Other routes: entry rules and next steps from each provider's official page or document, linked on every step with the date it was checked."</p>
+                    <a
+                        class="button button--on-shell no-print"
+                        href=unipath_core::text::report_url("Z-score checker")
+                        rel="noopener"
+                    >
+                        <Icon name="icon-flag" />
+                        "Report an error"
+                    </a>
+                    <p class="no-print">"Opens GitHub. Do not include your results."</p>
+                </div>
+            </div>
+            <div class="footer__legal">
+                <span>"UniPath LK shows historical cut-offs. It does not predict or guarantee selection."</span>
+                <span>"Code Apache-2.0 · Data CC BY 4.0 and MIT, credited above"</span>
+            </div>
         </footer>
     }
+    .into_any()
 }
 
 #[cfg(test)]

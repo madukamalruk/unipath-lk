@@ -16,10 +16,11 @@ Find the post-A/L routes that fit a Sri Lankan student's Z-score, district and b
 - **Shortlist and plan:** save up to three courses or routes, compare them, print, or share a link.
 - **Retake decision aid:** compare starting an alternative route now against waiting to retake G.C.E. A/L, with preparation expenses kept separate from monthly income forgone and official UGC 3-attempt rules linked to the handbook.
 - **Preference order helper:** rank up to 125 UGC Uni-Codes top-down with aptitude-test, all-island-merit, and subject-rule warnings ready for checking against your UGC application.
+- **Study guide (Panel 07):** four ready questions (what NQC means, your smallest gaps, retake rules, private fees) answered on your device from the same sourced data. When you are online you can also type a question: only that text, plus course or programme IDs you tick, goes to a small Worker that answers with Cloudflare Workers AI (built with Llama) from our curated facts, strips any link or ID it did not supply, and always adds "Historical 2025/26 facts — not a prediction. Verify official sources."
 - **Works offline** once opened, and installs as an app.
 - **[Data changelog](https://unipath-lk.madukz.workers.dev/changelog/)**, and a "Report an error" link on every page.
 
-There is no AI and no server code: everything is worked out by deterministic Rust in your browser.
+Everything about you is worked out by deterministic Rust in your browser. The only server code is the optional `/api/guide` Worker for typed questions.
 
 ## Architecture
 
@@ -34,14 +35,18 @@ flowchart LR
   app --> dist["dist/"]
   pages --> dist
   dist --> cf["Cloudflare Workers<br/>static assets"]
+  curated --> worker["worker/<br/>POST /api/guide<br/>retrieve · Workers AI · verify"]
+  worker --> cf
 ```
 
 - `crates/core` has no I/O, clock or UI types, so every rule is unit-tested natively.
-- The app ships its data inside the WASM; the first load is under the 400 KB gzip budget (~371 KB gzip).
+- The app ships its data inside the WASM; the first load is under the 450 KB gzip budget (432 KB gzip).
+- `worker/` is a plain JS module with no npm dependencies. Only `/api/*` runs it (`run_worker_first`); it accepts `{question, course_slugs?, programme_ids?}` and nothing else (≤ 500 characters, ≤ 4 KB, same origin, 5 a minute), and returns 503 when Workers AI is unavailable so the app falls back to its ready answers. The service worker never caches `/api/`.
 - After `trunk build`, `unipath-tools pages` writes the static pages, hashes Trunk's inline loader into the `Content-Security-Policy` (no `unsafe-inline`), and writes `sw.js`. The worker's cache name comes from a hash of every file, so a new deploy replaces the old cache instead of mixing versions.
 
 ## Privacy
-- Your stream, district, Z-score and subjects never leave your browser. There are no cookies, analytics or third-party requests; the CSP allows only this site.
+- Your stream, district, Z-score, grades and money figures never leave your browser and are never stored on a server. The study guide sends only the question you type, plus course or programme IDs you choose to tick; nothing is logged or kept.
+- There are no cookies, analytics or third-party requests; the CSP allows only this site.
 - Stored on your device: the colour theme, and your shortlist only if you tick "Keep my shortlist on this device". "Clear my data" empties both.
 - A share link carries your details after the `#`, which browsers never send to a server. Anyone you give it to can see them.
 - "Report an error" opens a GitHub issue with only the page name filled in.
@@ -49,6 +54,7 @@ flowchart LR
 ## Develop
 ```sh
 cargo test --workspace
+node --test worker/
 cargo run -p unipath-tools -- validate
 cd crates/app && trunk serve
 ```

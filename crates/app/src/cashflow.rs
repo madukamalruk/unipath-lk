@@ -281,7 +281,7 @@ pub fn CashFlowPanel() -> impl IntoView {
             </figcaption>
         </figure>
         <section class="cashflow" aria-labelledby="cashflow-title">
-            <h2 class="section-title" id="cashflow-title">"Can you afford it?"</h2>
+            <crate::SectionHead num="03" crumb="Cash flow" title="Can you afford it?" id="cashflow-title" />
             <p class="group__note">
                 "Fees are not in our data yet, so every figure here is yours. Leave a cost blank if you do not know it: it stays unknown, never zero. Nothing you type leaves this device."
             </p>

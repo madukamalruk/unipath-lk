@@ -189,7 +189,7 @@ pub fn PlanPanel(
     };
     view! {
         <section class="plan" aria-labelledby="plan-title">
-            <h2 class="section-title" id="plan-title">"Your shortlist and plan"</h2>
+            <crate::SectionHead num="04" crumb="Shortlist & plan" title="Your shortlist and plan" id="plan-title" />
             <p class="group__note">
                 {format!(
                     "Save up to {} courses or routes with the Save buttons to compare them here.",

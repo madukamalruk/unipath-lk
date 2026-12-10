@@ -1,14 +1,25 @@
-// Cloudflare Workers static assets: serves the Trunk release build.
+// Cloudflare Workers: static assets (the Trunk release build) plus a small
+// Worker for the study guide API.
 // Build first: `trunk build --release --offline` in crates/app, then
 // `cargo run -p unipath-tools -- pages crates/app/dist` from the repo root.
 // Deploy (owner only, ask first): `npx wrangler deploy`.
 {
   "name": "unipath-lk",
   "compatibility_date": "2026-12-05",
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./crates/app/dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Only the API runs the Worker; every other path is a static asset first.
+    "run_worker_first": ["/api/*"]
   },
-  // No Worker script: v1 has no AI or server code (decided at plan step 10).
+  // Workers AI for POST /api/guide (free tier: 10,000 neurons a day). When it
+  // is unavailable the API answers 503 and the app keeps its offline answers.
+  "ai": { "binding": "AI" },
+  // 5 questions a minute per client; nothing is stored.
+  "ratelimits": [
+    { "name": "GUIDE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
   "observability": { "enabled": false }
 }

@@ -3,6 +3,7 @@
 pub mod cashflow;
 pub mod change;
 pub mod eligibility;
+pub mod guide;
 pub mod history;
 pub mod places;
 pub mod preferences;

@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "UniPath LK Worker (/api/guide). No dependencies: tests run with `node --test worker/`."
+}

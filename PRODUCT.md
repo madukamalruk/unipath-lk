@@ -21,7 +21,7 @@ Used on a phone on mobile data, often right after results day, sometimes togethe
 ## Capabilities and Constraints
 - Runs fully in the browser (Rust/WASM, Leptos); no accounts; profile data never leaves the device; share links use the URL fragment.
 - Study guide (Panel 07): offline answers are deterministic, built from `core` rules and the curated data. Online, only the typed question and any course or programme IDs the student picks go to `POST /api/guide`; never the Z-score, grades, district, money figures or a name.
-- English UI in v1. First-load budget 400 KB compressed including data.
+- English UI in v1. First-load budget 450 KB gzip including data.
 - Status labels: meets last intake's minimum, below by an exact gap, conditional on an aptitude test, no cut-off published (NQC). NQC can mean: district quota filled; places taken by higher Z-scores from other districts; no candidate met the minimum requirements. Some courses are not taught in all three languages.
 - A/L subject rules come from the UGC handbook 2025/26: meets, does not meet, or unknown (rule not encoded, or subjects not entered). Unknown never hides a course. O/L, language and test conditions are shown, never checked.
 

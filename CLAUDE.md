@@ -14,7 +14,7 @@ Requirements: `docs/prd.md`. Plan and progress: `docs/plan.md`. Decisions: `docs
 
 ## Stack
 - Language: Rust stable (pinned in `rust-toolchain.toml`), host `x86_64-pc-windows-gnu`, targets native and `wasm32-unknown-unknown`
-- Release profile is size-first (`opt-level = "z"`, LTO, one codegen unit, strip). Budget: checker first load ≤ 400 KB compressed.
+- Release profile is size-first (`opt-level = "z"`, LTO, one codegen unit, strip). Budget: first load ≤ 450 KB (460,800 B) gzip.
 - UI: Leptos 0.8 (CSR), leptos_router 0.8, built with Trunk 0.22
 - Data: versioned JSON in the repo; no database
 - Testing: `cargo test`; browser checks for UI flows

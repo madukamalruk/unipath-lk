@@ -86,7 +86,7 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Minimum change finder: for a blocked or short route, the smallest single change that fixes it (budget rounded up to LKR 500, one more study mode, one wider travel range), found by re-running the core checks; never grades or Z-score.
   - Verify: browser flow; "clear my data" empties storage; share link restores state; change-finder tests (budget step, mode, travel, "no single change is enough").
 
-- [x] **10. AI explain (optional, decision gate)** (M) — decided 2026-12-08: **no AI for v1** (see `docs/decisions.md`). Nothing built; no Worker, no secret, no provider account.
+- [x] **10. AI explain (optional, decision gate)** (M) — decided 2026-12-08: **no AI for v1** (see `docs/decisions.md`). Nothing built; no Worker, no secret, no provider account. Reopened 2026-12-10 as steps 17–18.
   - First decide the provider (see PRD open questions) after reading its current terms. "No AI" is a valid result.
   - If built: `crates/worker`, input limits, rate limiting, ID-only structured output, secret entered by you.
   - Verify: app works with the Worker off; tests for rejected IDs and over-limit requests.
@@ -131,6 +131,15 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Measured: `data/curated/unicodes-2025-2026.json` maps all 255 official UGC Uni-Codes from Student Handbook 2025/26 pp. 142–148 across all 260 cut-off rows (`validate_unicodes` verified); `crates/core/src/preferences.rs` (5 unit tests `p1`–`p5` red then green: move up/down bounds clamping, 125-choice UGC limit, duplicate course/Uni-Code warnings, non-blocking aptitude/all-island/below-cutoff/subject warnings); `crates/app/src/preferences.rs` (semantic `<ol>`, focus-retaining Up/Down/Remove controls, `aria-live="polite"`, shortlist import, printable & copyable Uni-Code draft box, `prefs` formatting test). Verified `token_lint.py` (0 raw values), `contrast_check.py` (33 pairs × 2 themes, 0 failures), `fmt`, `clippy -D warnings` (native + wasm32), `cargo test --workspace` (188 tests, 0 failed), `validate`, `trunk build --release` (< 400 KB gzip), `pages` (281 offline files, `/changelog/` updated), and `wrangler dev` full 6-tab browser check at 1280×800 and 375×812 (light & dark, 0 console/CSP/network errors, 0 horizontal overflow).
   - Live (steps 13–16): merged to main as 92af748 (PR #1), CI green. Re-checked from main before deploy: fmt, clippy `-D warnings` (native + wasm32), `cargo test --workspace` (188 passed), `validate`, `token_lint` (0 raw values), contrast (exit 0); release first load 374.5 KB gzip (WASM 356.3 KB), `sw.js` `unipath-a8df5d49ead5` with 281 files. Deployed 2026-12-09, version c96c092a. On the live site: every security header and the hashed CSP, `/courses/`, `/changelog/`, `/sitemap.xml` 200; a fresh worker install cached all 281 files; the checker (Physical Science, Colombo, 1.8) shows 91 "Past intakes" links, 44 px high; all six panels render; a course page `#history` table is served; 0 console errors.
 
+## Steps 17–18: polish migration and study guide (approved 2026-12-10)
+
+- [ ] **17. UI polish migration + offline study guide** (L)
+  - Goal: move the Leptos views to `docs/design/DESIGN_POLISH.md` (Shell with status pill and menu, Hero, section heads and KPI strips, phone bottom bar, three-column footer), drop the two `pre-migration markup` CSS rules, and add Panel 07 with deterministic answers (`crates/core/src/guide.rs`, TDD first).
+  - Verify: token lint, contrast (46 pairs), fmt, clippy (native + wasm32), tests, validate, release build ≤ 400 KB gzip first load, browser at 1280 and 375, light and dark, including static pages.
+- [ ] **18. Online study guide: `POST /api/guide` on a Worker** (M)
+  - Goal: JS Worker (`worker/`) with input limits, same-origin check, rate limit, retrieve → Workers AI → validate; `sw.js` bypasses `/api/`; Panel 07 calls it when online and falls back to the offline guide.
+  - Verify: `node --test worker/` (schema, rejected IDs and links, 503 without `env.AI`), `site.rs` test for the `/api/` bypass, browser online and offline paths with 0 console errors.
+
 ## Later ideas
 IFSLS loan calculator, Sinhala and Tamil UI.
 
@@ -152,4 +161,4 @@ IFSLS loan calculator, Sinhala and Tamil UI.
 - **Open:** none at the moment.
 
 ## Next up
-Steps 13–16 are live (version c96c092a). Next step: not chosen yet. First load is 374.5 KB of the 400 KB budget: check size before adding to the checker.
+Steps 13–16 are live (version c96c092a). Steps 17–18 in progress on `feat/steps-17-18-polish-guide`. First load was 374.5 KB of the 400 KB budget before step 17.

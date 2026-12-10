@@ -6,6 +6,7 @@ import {
   MAX_BODY,
   buildIndex,
   buildMessages,
+  courseFact,
   courseSlug,
   formatZ,
   handleGuide,
@@ -115,8 +116,8 @@ test("retrieval keeps known picked IDs, drops unknown ones, and matches words", 
   assert.ok(!ids.includes("nope"));
 
   const med = facts.find((f) => f.id === "medicine-university-of-colombo");
-  assert.match(med.text, /2\.0500 to 2\.2721/);
-  assert.match(med.text, /NQC in 1 district/);
+  assert.match(med.text, /Lowest: 2\.0500 \(Kandy\)\. Highest: 2\.2721 \(Colombo\)/);
+  assert.match(med.text, /NQC \(no qualified candidates\) in 1 district/);
   assert.equal(med.url, "/courses/medicine-university-of-colombo/");
   assert.match(med.text, /Selection by district/);
   assert.match(med.text, /No aptitude test/);
@@ -139,10 +140,64 @@ test("the prompt carries the question and facts, and forbids guessing", () => {
   const facts = retrieve(index, { question: "medicine", course_slugs: [], programme_ids: [] });
   const [sys, user] = buildMessages("medicine?", facts);
   assert.equal(sys.role, "system");
-  assert.match(sys.content, /only from the FACTS/i);
+  assert.match(sys.content, /only from the records/i);
   assert.match(sys.content, /never predict/i);
   assert.match(user.content, /medicine\?/);
   assert.match(user.content, /medicine-university-of-colombo/);
+});
+
+test("course facts name the lowest and highest districts and list every district", () => {
+  const f = courseFact(cutoffs.courses[0], cutoffs);
+  assert.match(f.text, /Lowest: 2\.0500 \(Kandy\)/);
+  assert.match(f.text, /Highest: 2\.2721 \(Colombo\)/);
+  assert.match(f.text, /By district: Colombo 2\.2721, Gampaha NQC, Kandy 2\.0500\./);
+  // NQC is its own value, never a zero.
+  assert.doesNotMatch(f.text, /Gampaha 0/);
+
+  const tie = courseFact({ ...cutoffs.courses[0], minimum_z: [20500, 20500, 21000] }, cutoffs);
+  assert.match(tie.text, /Lowest: 2\.0500 \(Colombo, Gampaha\)/);
+  assert.match(tie.text, /Highest: 2\.1000 \(Kandy\)/);
+});
+
+test("all-island courses state one cut-off, and NQC everywhere stays NQC", () => {
+  const merit = courseFact({ ...cutoffs.courses[1], minimum_z: [16989, 16989, 16989] }, cutoffs);
+  assert.match(merit.text, /All-island merit: one cut-off for every district, Z 1\.6989\./);
+  assert.doesNotMatch(merit.text, /By district|Lowest/);
+
+  const none = courseFact(cutoffs.courses[1], cutoffs);
+  assert.match(none.text, /NQC/);
+  assert.doesNotMatch(none.text, /\d\.\d{4}/);
+});
+
+test("the prompt uses student words and asks for every relevant ID", () => {
+  const facts = retrieve(index, { question: "medicine", course_slugs: [], programme_ids: [] });
+  const [sys, user] = buildMessages("medicine?", facts);
+  assert.match(sys.content, /our 2025\/26 records/);
+  assert.match(sys.content, /not listed in our data/);
+  assert.match(sys.content, /every relevant/i);
+  assert.match(sys.content, /even when/i);
+  // The records block itself carries no schema words for the model to echo.
+  assert.doesNotMatch(user.content, /FACTS|JSON/);
+});
+
+test("verify removes prompt words the model echoed and keeps a cited course link", () => {
+  const facts = retrieve(index, { question: "", course_slugs: ["medicine-university-of-colombo"], programme_ids: [] });
+  const out = verify(
+    {
+      answer: "The FACTS do not specify the fee. `missing`: published fee. See cited_ids.",
+      checklist: ["Check the `checklist` item: confirm with the UGC"],
+      missing: ["`missing`: district values in the FACTS (JSON)"],
+      cited_ids: ["medicine-university-of-colombo", "medicine-university-of-colombo"],
+    },
+    facts,
+  );
+  for (const s of [out.answer, ...out.checklist, ...out.missing]) {
+    assert.doesNotMatch(s, /FACTS|JSON|cited_ids|`/);
+  }
+  assert.match(out.answer, /our records/i);
+  assert.deepEqual(out.sources, [
+    { label: "MEDICINE · University of Colombo", url: "/courses/medicine-university-of-colombo/" },
+  ]);
 });
 
 test("verify strips URLs and unknown IDs and always adds the disclaimer", () => {

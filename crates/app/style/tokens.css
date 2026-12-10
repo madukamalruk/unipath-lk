@@ -1,5 +1,6 @@
 /*
- * UniPath LK design tokens: upgraded editorial Passbook system.
+ * UniPath LK design tokens: editorial Passbook system, v1 brand restored
+ * (teal-emerald mark, dot-grid paper ground; see docs/design/DESIGN_POLISH.md).
  *
  * Every colour, size, duration and easing used by the app and static pages
  * lives here. Component styles reference these custom properties only
@@ -71,6 +72,27 @@
   --color-balance-negative-bg: #fce7e4;
   --color-chart-grid: #86978c;
 
+  /* Colour: restored UniPath LK brand (v1 teal-emerald, #0f766e) */
+  --color-brand: #0f766e;            /* wordmark "LK", section numbers, KPI rules */
+  --color-brand-soft: #e3f1ec;       /* tagline pill, brand tint */
+  --color-brand-on-shell: #8fd9cc;   /* "LK" and numbers on emerald bands */
+  --color-mark-ring: #0d544c;        /* logo tile edge; matches tile in light */
+  --color-header: #ffffff;
+
+  /* Colour: AI study guide connection state (always icon + words) */
+  --color-online: #0b5c55;
+  --color-online-bg: #dcf1ec;
+  --color-offline: #3d4a63;
+  --color-offline-bg: #e6e9f1;
+
+  /* Texture: v1 paper dot-grid and hero grid (decorative, behind text only) */
+  --texture-dots: radial-gradient(circle at center, rgb(18 63 50 / 0.13) 0.07rem, transparent 0.09rem);
+  --texture-dots-size: 1.25rem 1.25rem;
+  --texture-grid: linear-gradient(rgb(18 63 50 / 0.055) 1px, transparent 1px), linear-gradient(90deg, rgb(18 63 50 / 0.055) 1px, transparent 1px);
+  --texture-grid-size: 2.5rem 2.5rem;
+  --texture-shell: radial-gradient(circle at center, rgb(224 237 172 / 0.16) 0.07rem, transparent 0.09rem);
+  --scrim: rgb(10 22 17 / 0.5);
+
   /* Type: editorial serif display + zero-request system sans + tabular figures */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
@@ -82,8 +104,10 @@
   --text-lg: 1.25rem;
   --text-xl: 1.75rem;
   --text-section: clamp(1.75rem, 3.6vw, 2.5rem);
-  --text-display: clamp(2.25rem, 4.6vw, 3.9rem);
+  --text-display: clamp(2.375rem, 5.2vw, 4.25rem);
   --text-number: 1.5rem;
+  --text-kpi: clamp(1.625rem, 2.6vw, 2.125rem);
+  --text-wordmark: 1.3125rem;
   --leading-tight: 1.08;
   --leading-title: 1.2;
   --leading-body: 1.5;
@@ -93,6 +117,7 @@
   --tracking-caps: 0.06em;
   --tracking-stamp: 0.08em;
   --tracking-display: -0.035em;
+  --tracking-wordmark: -0.02em;
   --measure: 68ch;
   --field-narrow: 10rem;
   --compare-min: 15rem;
@@ -122,7 +147,20 @@
   --hero-art-phone: 12.5rem;
   --max-chart-height: 14rem;
   --thumb-width: 7.5rem;
-  --brand-size: 2rem;
+  --brand-size: 2.25rem;
+  --header-height: 4rem;
+  --sticky-offset-wide: 8.75rem;    /* header + tab rail + breathing room, >= 48rem */
+  --layer-header: 6;
+  --layer-bottom-bar: 7;
+  --layer-scrim: 19;
+  --layer-drawer: 20;
+  --drawer-width: 26rem;
+  --drawer-max-height: 88dvh;
+  --bottom-bar-height: 4.5rem;
+  --kpi-min: 9.5rem;
+  --footer-col-min: 15rem;
+  --dot-size: 0.5rem;
+  --section-num-size: 2.25rem;
 
   /* Shape */
   --radius-sm: 0.45rem;
@@ -154,6 +192,7 @@
   --duration-drawer: 170ms;
   --duration-chart: 220ms;
   --duration-pulse: 260ms;
+  --duration-drawer-slide: 220ms;
   --delay-step: 32ms;
   --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
   --ease-press: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -163,6 +202,7 @@
   --press-scale: 0.975;
   --pulse-scale: 1.045;
   --chart-start: 0.78;
+  --drawer-enter-x: 1.5rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -203,6 +243,18 @@
     --color-balance-negative: #ffaaa0;
     --color-balance-negative-bg: #4d2928;
     --color-chart-grid: #90a797;
+    --color-brand: #79d4c7;
+    --color-brand-soft: #1f3d37;
+    --color-brand-on-shell: #8fd9cc;
+    --color-mark-ring: #4f7d72;
+    --color-header: #16211b;
+    --color-online: #9fe6d8;
+    --color-online-bg: #1d3d37;
+    --color-offline: #c9d3ea;
+    --color-offline-bg: #2a3142;
+    --texture-dots: radial-gradient(circle at center, rgb(237 244 236 / 0.07) 0.07rem, transparent 0.09rem);
+    --texture-grid: linear-gradient(rgb(237 244 236 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(237 244 236 / 0.035) 1px, transparent 1px);
+    --scrim: rgb(0 0 0 / 0.6);
     --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.25), 0 12px 32px rgb(0 0 0 / 0.28);
     --shadow-sticky: 0 2px 10px rgb(0 0 0 / 0.45);
   }
@@ -245,6 +297,18 @@
   --color-balance-negative: #ffaaa0;
   --color-balance-negative-bg: #4d2928;
   --color-chart-grid: #90a797;
+  --color-brand: #79d4c7;
+  --color-brand-soft: #1f3d37;
+  --color-brand-on-shell: #8fd9cc;
+  --color-mark-ring: #4f7d72;
+  --color-header: #16211b;
+  --color-online: #9fe6d8;
+  --color-online-bg: #1d3d37;
+  --color-offline: #c9d3ea;
+  --color-offline-bg: #2a3142;
+  --texture-dots: radial-gradient(circle at center, rgb(237 244 236 / 0.07) 0.07rem, transparent 0.09rem);
+  --texture-grid: linear-gradient(rgb(237 244 236 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(237 244 236 / 0.035) 1px, transparent 1px);
+  --scrim: rgb(0 0 0 / 0.6);
   --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.25), 0 12px 32px rgb(0 0 0 / 0.28);
   --shadow-sticky: 0 2px 10px rgb(0 0 0 / 0.45);
 }
@@ -260,11 +324,13 @@
     --duration-drawer: 0ms;
     --duration-chart: 0ms;
     --duration-pulse: 0ms;
+    --duration-drawer-slide: 0ms;
     --delay-step: 0ms;
     --stamp-press-scale: 1;
     --enter-y: 0px;
     --press-scale: 1;
     --pulse-scale: 1;
     --chart-start: 1;
+    --drawer-enter-x: 0px;
   }
 }

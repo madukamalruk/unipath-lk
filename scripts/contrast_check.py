@@ -47,6 +47,20 @@ PAIRS = [
     ("focus", "surface", 3.0, "Focus ring on leaves"),
     ("focus", "ground", 3.0, "Focus ring on ground"),
     ("on-shell", "shell", 3.0, "Focus ring on cover band (uses on-shell)"),
+    # Brand polish (DESIGN_POLISH.md): restored mark, header, buttons, AI guide
+    ("ink", "header", 4.5, "Wordmark and nav on sticky header"),
+    ("ink-muted", "header", 4.5, "Inactive nav links on header"),
+    ("brand", "header", 4.5, "Wordmark \"LK\" on header"),
+    ("brand", "surface", 4.5, "Section numbers and KPI labels on leaves"),
+    ("brand", "ground", 4.5, "Breadcrumbs and eyebrows on ground"),
+    ("brand", "brand-soft", 4.5, "Tagline pill text"),
+    ("brand-on-shell", "shell", 4.5, "Wordmark \"LK\" and numbers in footer band"),
+    ("action", "surface", 4.5, "Secondary (outlined) button label on leaves"),
+    ("action", "ground", 4.5, "Secondary button label on ground"),
+    ("online", "online-bg", 4.5, "Status pill: Online (agentic ready)"),
+    ("offline", "offline-bg", 4.5, "Status pill: Offline (deterministic ready)"),
+    ("border-control", "header", 3.0, "Theme toggle and menu outline on header"),
+    ("focus", "header", 3.0, "Focus ring on header"),
 ]
 
 

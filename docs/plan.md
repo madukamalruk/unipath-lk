@@ -142,6 +142,9 @@ Each step is a vertical slice that can be run and checked. Sizes: S (an hour or 
   - Verify: `node --test worker/` (schema, rejected IDs and links, 503 without `env.AI`), `site.rs` test for the `/api/` bypass, browser online and offline paths with 0 console errors.
   - Measured (2026-12-10): `node --test worker/` 12 passed; `service_worker_never_answers_api_requests` passes. Browser via `wrangler dev` (remote Workers AI binding): the drawer opens with focus on Close, Tab and Shift+Tab wrap inside it, Esc closes and returns focus to the opener; a typed question about Medicine at Colombo came back with 2.2624–2.4753 (matches our data) and only a `/courses/…` link; with the window offline the pill reads "Offline · Deterministic ready", the composer is replaced and ready answers still work.
 
+- Live (steps 17–18): merged to main as 6caae93 (PR #2); CI run 48565911461 green (now also runs `node --test worker/` on Node 22). Deployed 2026-12-10 from main, version 665d592f-4c95-421e-b310-01c9dfa0ba03, bindings `AI`, `GUIDE_LIMIT` (5/60 s) and `ASSETS`. On the live site: security headers and the hashed CSP present; `/courses/`, `/changelog/`, `/sitemap.xml`, `/sw.js` 200; `/api/guide` answers 405 to GET, 403 to a cross-origin POST, 400 to an unknown key; `/api/other` 404. A fresh service worker (`unipath-24216e9d88d0`) cached all 286 files; first load 432,344 B gzip. Panel 07: focus moves to Close on open and back to the opener on close; a typed question got a live reply that kept to our records; offline, the pill reads "Offline · Deterministic ready" and ready answers still work. 1280 light and 375 dark: no horizontal overflow, three-column footer; `/courses/medicine-university-of-peradeniya/` renders under the service worker; 0 console or CSP errors.
+  - Known gap: the live guide gets each course's cut-off range, not per-district minimums, so it says it cannot answer "which district was lowest" questions, and it sometimes quotes prompt words ("FACTS", `missing`). Safe (nothing invented), but worth a follow-up.
+
 ## Later ideas
 IFSLS loan calculator, Sinhala and Tamil UI.
 
@@ -163,4 +166,4 @@ IFSLS loan calculator, Sinhala and Tamil UI.
 - **Open:** none at the moment.
 
 ## Next up
-Steps 17–18 are done and committed on `feat/steps-17-18-polish-guide`, not pushed or deployed. Next: owner review, push and PR, CI, then `npx wrangler deploy` (ask first). First load 432.3 KB of the 450 KB budget.
+Steps 17–18 are live (version 665d592f). First load 432.3 KB of the 450 KB budget. Next: give the live guide per-district minimums and tidy its wording (see the known gap under step 18).

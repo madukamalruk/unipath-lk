@@ -70,20 +70,40 @@ export function parseRequest(text) {
   return { ok: true, value: { question, course_slugs, programme_ids } };
 }
 
-function courseFact(c, cutoffs) {
+/**
+ * One course as plain sentences. District minimums follow `cutoffs.districts`
+ * (UGC order), and a missing minimum is written as NQC, never as a number.
+ */
+export function courseFact(c, cutoffs) {
   const slug = courseSlug(c.course, c.university);
+  const names = cutoffs.districts || [];
+  const name = (i) => names[i] || `District ${i + 1}`;
   const known = c.minimum_z.filter((z) => z !== null);
   const nqc = c.minimum_z.length - known.length;
+  const plural = (n) => `${n} district${n === 1 ? "" : "s"}`;
   const parts = [];
   if (known.length === 0) {
     parts.push(`${cutoffs.academic_year} intake: No cut-off published in any district (NQC everywhere).`);
+  } else if (c.all_island_merit && new Set(known).size === 1) {
+    parts.push(
+      `${cutoffs.academic_year} intake. All-island merit: one cut-off for every district, Z ${formatZ(known[0])}.` +
+        (nqc ? ` NQC in ${plural(nqc)}.` : ""),
+    );
   } else {
     const lo = Math.min(...known);
     const hi = Math.max(...known);
+    const at = (v) =>
+      c.minimum_z
+        .map((z, i) => (z === v ? name(i) : null))
+        .filter(Boolean)
+        .join(", ");
     parts.push(
-      `${cutoffs.academic_year} intake: minimum Z ranged ${formatZ(lo)} to ${formatZ(hi)} across ${known.length} district${known.length === 1 ? "" : "s"}` +
-        (nqc ? `; NQC in ${nqc} district${nqc === 1 ? "" : "s"}.` : "."),
+      `${cutoffs.academic_year} intake minimum Z-scores. Lowest: ${formatZ(lo)} (${at(lo)}). Highest: ${formatZ(hi)} (${at(hi)}).`,
     );
+    parts.push(
+      `By district: ${c.minimum_z.map((z, i) => `${name(i)} ${z === null ? "NQC" : formatZ(z)}`).join(", ")}.`,
+    );
+    if (nqc) parts.push(`NQC (no qualified candidates) in ${plural(nqc)}: no minimum to compare with there.`);
   }
   // Say the negatives too, so the model has no gap to fill with a guess.
   parts.push(c.all_island_merit ? "Selection on all-island merit, not by district." : "Selection by district, not all-island merit.");
@@ -180,23 +200,41 @@ export const REPLY_SCHEMA = {
 export function buildMessages(question, facts) {
   const system = [
     "You are the UniPath LK study guide for Sri Lankan students after the G.C.E. (A/L).",
-    "Answer only from the FACTS given. If they do not answer the question, say so plainly and put what is needed in `missing`.",
-    "Never predict or promise selection. Cut-offs are the 2025/26 intake's minimums, historical facts only.",
+    "Answer only from the records given with the question: our 2025/26 records of UGC cut-offs and sourced programmes.",
+    "If the records do not answer the question, say so plainly (for example: this is not listed in our data) and put what the student should check in `missing`.",
+    "Never predict or promise selection. Cut-offs are the 2025/26 intake's minimums, historical facts only. NQC means no qualified candidates, never a zero.",
     "Never invent fees, dates, cut-offs, requirements or institutions. Do not write any URL or web address.",
-    "Put the IDs of the facts you used in `cited_ids`. `checklist` holds up to 5 short next steps the student can take; every step must follow from the FACTS, and never mention a rule the FACTS do not state.",
-    "Plain English, short sentences, at most 150 words in `answer`.",
+    "Put the id of every relevant course or programme record you checked in `cited_ids`, even when the answer is that a fee, rule or date is not published.",
+    "`checklist` holds up to 5 short next steps the student can take; every step must follow from the records, and never mention a rule they do not state.",
+    "Write for the student in calm, plain English, short sentences, at most 150 words in `answer`. Say \"our 2025/26 records\" or \"not listed in our data\"; never write field or format names such as cited_ids, checklist, missing, answer, JSON or FACTS in the text.",
   ].join("\n");
-  const user = `QUESTION:\n${question}\n\nFACTS (JSON):\n${JSON.stringify(
-    facts.map(({ id, kind, label, text }) => ({ id, kind, label, text })),
-  )}`;
+  const records = facts.map(({ id, kind, label, text }) => ({ id, kind, label, text }));
+  const user = `Question:\n${question}\n\nOur 2025/26 records:\n${JSON.stringify(records)}`;
   return [
     { role: "system", content: system },
     { role: "user", content: user },
   ];
 }
 
+/**
+ * Removes prompt and schema words a model sometimes echoes ("The FACTS say",
+ * "`missing`: ..."), so the student reads plain English.
+ */
+function tidy(s) {
+  return s
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => !/cited_ids/i.test(sentence))
+    .join(" ")
+    .replace(/`?\b(?:checklist|missing|answer)\b`?\s*:\s*/gi, "")
+    .replace(/\s*\(?\bJSON\b\)?/g, "")
+    .replace(/\b(?:[Tt]he )?FACTS\b/g, "our records")
+    .replace(/`/g, "")
+    .replace(/(^|[.!?]\s+)our records/g, "$1Our records");
+}
+
 function clean(s, max) {
-  return s.replace(URL_RE, "[link removed]").replace(/\s+/g, " ").trim().slice(0, max);
+  return tidy(s)
+    .replace(URL_RE, "[link removed]").replace(/\s+/g, " ").trim().slice(0, max);
 }
 
 function cleanList(v, max) {

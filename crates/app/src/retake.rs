@@ -219,7 +219,7 @@ pub fn RetakePanel(handbook_url: String) -> impl IntoView {
 
     view! {
         <section aria-labelledby="retake-title">
-            <h2 class="section-title" id="retake-title">"Retake decision aid"</h2>
+            <crate::SectionHead num="05" crumb="Retake aid" title="Retake decision aid" id="retake-title" />
             <p class="group__note">
                 "Compare starting an alternative route now against waiting to retake G.C.E. (A/L). Preparation expenses and monthly income forgone stay on separate lines so nothing is double-counted, and blank fields stay unknown."
             </p>

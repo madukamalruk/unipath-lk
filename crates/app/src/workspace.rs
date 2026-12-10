@@ -42,6 +42,18 @@ impl Tab {
         }
     }
 
+    /// Short name for tight spaces such as the phone bottom bar.
+    pub fn short(self) -> &'static str {
+        match self {
+            Tab::Checker => "Checker",
+            Tab::Routes => "Routes",
+            Tab::Budget => "Cash flow",
+            Tab::Plan => "Plan",
+            Tab::Retake => "Retake",
+            Tab::Preferences => "Preferences",
+        }
+    }
+
     pub fn icon(self) -> &'static str {
         match self {
             Tab::Checker => "icon-zscore",

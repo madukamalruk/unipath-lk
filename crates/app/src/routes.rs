@@ -273,12 +273,15 @@ pub fn focus(id: &str) {
     }
 }
 
-/// Switches to `tab` first if needed, then focuses `id` on the next microtask.
+/// Switches to `tab` first if needed, then focuses `id` on the next frame.
 pub fn focus_tab(tab: Tab, id: &str) {
     if let Some(active) = use_context::<RwSignal<Tab>>() {
         active.set(tab);
     }
-    focus(id);
+    // The panel's `hidden` attribute updates after this handler returns, and a
+    // hidden element cannot take focus, so wait one frame.
+    let id = id.to_string();
+    request_animation_frame(move || focus(&id));
 }
 
 /// Whole-route badge: the worst step decides.
@@ -476,7 +479,7 @@ pub fn RoutesPanel(
     };
     view! {
         <section class="routes" aria-labelledby="routes-title">
-            <h2 class="section-title" id="routes-title" tabindex="-1">"Other routes"</h2>
+            <crate::SectionHead num="02" crumb="Alternative routes" title="Other routes" id="routes-title" />
             <p class="group__note">
                 "Diplomas, Open University, external and private degrees, with the next steps their providers state. Entry rules come from each provider's official page."
             </p>

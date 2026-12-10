@@ -261,7 +261,7 @@ pub fn PreferencesPanel(
 
     view! {
         <section aria-labelledby="preferences-title">
-            <h2 class="section-title" id="preferences-title">"Preference order helper"</h2>
+            <crate::SectionHead num="06" crumb="Preference order" title="Preference order helper" id="preferences-title" />
             <p class="group__note">
                 "Arrange up to 125 UGC Uni-Codes in decreasing order of preference. Selection runs from #1 downwards: once assigned to a Uni-Code, lower choices are dropped and omitted choices are never allocated."
             </p>

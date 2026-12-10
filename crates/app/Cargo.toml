@@ -15,4 +15,4 @@ leptos.workspace = true
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # localStorage for the theme choice (only the theme is stored, never profile data).
-web-sys = { version = "0.3", features = ["HtmlElement", "Location", "Storage"] }
+web-sys = { version = "0.3", features = ["Element", "Headers", "HtmlElement", "Location", "Navigator", "NodeList", "Request", "RequestInit", "Response", "Storage"] }

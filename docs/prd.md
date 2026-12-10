@@ -29,7 +29,7 @@ UniPath LK is a from-scratch Rust rebuild of a one-day hackathon prototype writt
 - Native mobile app.
 - Applying to UGC or any provider on the student's behalf.
 - Converting the old Jac code.
-- A server-side planning API or an AI agent loop that plans routes. All route, cost and change-finding logic runs in the browser (Rust WASM) on curated data.
+- A server-side planning API. All route, cost and change-finding logic runs in the browser (Rust WASM) on curated data. The online study guide (F11, step 18) only explains: it answers a typed question from our data and never receives the profile.
 - Activity logs, clocks or other "agent at work" displays.
 - Synthetic or sample data in the public app, including a toggle to switch it on. Unknown stays unknown.
 
@@ -48,7 +48,7 @@ UniPath LK is a from-scratch Rust rebuild of a one-day hackathon prototype writt
 | F8 | Gap view | Should | For courses below cut-off, shows the difference and lists other routes open with the current profile. |
 | F9 | Retake decision aid | Could | Shows time, cost and sitting-limit facts with sources. Never predicts a grade. Monthly income forgone while preparing is an optional student-entered figure, shown as its own line and never mixed into course costs. |
 | F10 | Preference order helper | Could | Only after the handbook's preference rules are verified. |
-| F11 | AI explain | Could | Not in v1 (decided 2026-12-08, see `docs/decisions.md`). If ever reopened: only with a provider whose terms allow this audience. The app passes all Must criteria with AI switched off. AI output may only select from known IDs; facts and links come from our data. |
+| F11 | Study guide (Panel 07) | Could | Reopened 2026-12-10 (see `docs/decisions.md`). **Offline (deterministic):** ready questions answered from `core` rules and the curated data, the same every time, each answer with its source. **Online (agentic):** `POST /api/guide` on our Worker, Cloudflare Workers AI. The request carries only the typed question (≤ 500 characters) and optional public course slugs / programme ids the student picked; unknown fields are rejected. The Worker retrieves our records, asks the model to explain and cite only their IDs, then drops every ID or link not in our data and always adds "Historical 2025/26 facts — not a prediction. Verify official sources." No answer or question is stored. If the model is unavailable the endpoint returns 503 and the app falls back to offline answers. The app passes all Must criteria with the guide off. |
 | F12 | Offline (PWA) | Could | After one visit, the checker works with the network off. |
 | F13 | Multi-year cut-offs | Should | Each course page shows past intakes (2016/17, 2018/19, 2019/20 New and Old, 2020/21 New, 2021/22–2024/25) beside 2025/26, per district, with no change to the checker's first load. A course is matched to a past intake only by the exact UGC course name and university; otherwise the cell reads "Not listed", never 0, NQC or a guess. NQC stays "NQC". The page names each intake as the UGC printed it (syllabus, before or after re-scrutiny), says 2017/18 and 2020/21 Old are not available, and says the figures are historical, not a prediction. Past years are labelled "extracted from the official UGC PDF, spot-checked" with 20 cells per year checked by hand. Results and compare cards link to the course page's history. |
 
@@ -63,7 +63,7 @@ UniPath LK is a from-scratch Rust rebuild of a one-day hackathon prototype writt
 - Deadline: no fixed date. Wanted soon: A/L 2026 results are not yet released and are targeted before the end of 2026, so the first release (F1, F2, stream filter) comes first.
 - Budget: zero. Cloudflare free plan, `*.workers.dev` address.
 - Stack: Rust end to end (Leptos in the browser).
-- Performance targets (to be measured, not assumed): checker first load at most 400 KB compressed including data; results update without a network call.
+- Performance targets (to be measured, not assumed): first load at most 450 KB (460,800 B) gzip including data (raised from 400 KB on 2026-12-10, see decisions); results update without a network call.
 - Accessibility: WCAG 2.2 AA.
 
 ## 8. Data, auth & security
@@ -89,7 +89,7 @@ UniPath LK is a from-scratch Rust rebuild of a one-day hackathon prototype writt
 
 ## 11. Open questions
 
-- [x] AI: decided 2026-12-08, no AI for v1. Background: the Gemini API terms (effective 2026-03-23, read 2026-12-05) require users to be 18+ and forbid apps likely to be accessed by under-18s. Choose later: Cloudflare Workers AI (age terms not yet checked), no-LLM search, or no AI.
+- [x] AI: decided 2026-12-08, no AI for v1. Reopened 2026-12-10 by the owner: Cloudflare Workers AI for the online study guide (F11). Terms read 2026-12-10: the Workers AI service-specific terms (updated 2026-09-28) and the Workers AI data-usage page set no age limit, do not train on customer content, and keep no data for plain inference; model terms apply (Llama 3.3 licence and acceptable use policy: no minimum user age; "Built with Llama" is shown in the guide). Gemini stays out (18+ terms).
 - [x] unipath.lk: not owned, no domain purchase planned. Use `*.workers.dev`. (2026-12-05)
 - [x] Repository: `unipath-lk`, public at first release. (2026-12-05)
 - [x] Code licence: Apache-2.0. (2026-12-05)

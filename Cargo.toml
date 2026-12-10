@@ -13,7 +13,7 @@ license = "Apache-2.0"
 unipath-core = { path = "crates/core" }
 leptos = { version = "0.8.23", features = ["csr"] }
 
-# Size first: the WASM bundle must stay within 400 KB compressed (PRD §7).
+# Size first: the first load must stay within 450 KB (460,800 B) gzip (PRD §7).
 [profile.release]
 opt-level = "z"
 lto = true

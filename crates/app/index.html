@@ -9,14 +9,18 @@
       content="Compare your A/L Z-score with last intake's minimum for every university course open to your stream, explore alternative routes, and plan your monthly budget. Historical UGC data, not a prediction."
     />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#123f32" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16211b" media="(prefers-color-scheme: dark)" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <!-- Theme before first paint and the offline worker; external for the CSP. -->
     <script src="/boot.js"></script>
     <link data-trunk rel="copy-file" href="boot.js" />
     <link data-trunk rel="copy-file" href="manifest.webmanifest" />
     <link data-trunk rel="copy-file" href="icon.svg" />
+    <link data-trunk rel="copy-file" href="favicon-32.png" />
     <link data-trunk rel="copy-dir" href="assets" />
     <link data-trunk rel="css" href="style/tokens.css" />
     <link data-trunk rel="css" href="style/app.css" />
@@ -82,6 +86,13 @@
       <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
       <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
       <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></symbol>
+
+      <!-- Design polish: status, privacy, guide, report -->
+      <symbol id="icon-online" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01" /></symbol>
+      <symbol id="icon-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M5 12.5a10 10 0 0 1 4.2-2.5M19 12.5a10 10 0 0 0-2.6-1.8M2 9a15 15 0 0 1 4.5-2.9M22 9a15 15 0 0 0-11.3-4.8" /></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="icon-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z" /></symbol>
+      <symbol id="icon-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5" /></symbol>
     </svg>
     <noscript>
       <p>UniPath LK needs JavaScript to compare your Z-score. Nothing you enter leaves your device.</p>

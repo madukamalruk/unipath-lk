@@ -14,17 +14,17 @@ Requirements: `docs/prd.md`. Plan and progress: `docs/plan.md`. Decisions: `docs
 
 ## Stack
 - Language: Rust stable (pinned in `rust-toolchain.toml`), host `x86_64-pc-windows-gnu`, targets native and `wasm32-unknown-unknown`
-- Release profile is size-first (`opt-level = "z"`, LTO, one codegen unit, strip). Budget: checker first load ≤ 400 KB compressed.
+- Release profile is size-first (`opt-level = "z"`, LTO, one codegen unit, strip). Budget: first load ≤ 450 KB (460,800 B) gzip.
 - UI: Leptos 0.8 (CSR), leptos_router 0.8, built with Trunk 0.22
 - Data: versioned JSON in the repo; no database
 - Testing: `cargo test`; browser checks for UI flows
 - Hosting: Cloudflare Workers static assets, deployed with Wrangler
-- Later and optional: Rust Worker (`worker` 0.9) for AI. Do not add before plan step 10.
+- Worker: plain JS module in `worker/` (study guide `POST /api/guide`, Workers AI binding `AI`); static assets stay asset-first. Tests: `node --test worker/`. No npm dependencies.
 - Check Context7 before writing library code or config.
 
 ## Commands (valid once plan step 1 is done)
 - Dev: `trunk serve` in `crates/app`
-- Test (all): `cargo test --workspace`
+- Test (all): `cargo test --workspace` and `node --test worker/`
 - Test (single): `cargo test -p unipath-core <name>`
 - Lint / format: `cargo fmt --all --check` and `cargo clippy --workspace --all-targets -- -D warnings`
 - Build: `trunk build --release --offline` in `crates/app` (`--offline` stops Trunk downloading tools to `C:`), then `cargo run -p unipath-tools -- pages crates/app/dist` from the root (course pages, sitemap; Trunk empties `dist`)
@@ -37,6 +37,7 @@ Requirements: `docs/prd.md`. Plan and progress: `docs/plan.md`. Decisions: `docs
 crates/core/    # pure rules: eligibility, routes, cash flow
 crates/app/     # Leptos UI; style/tokens.css holds all design tokens
 crates/tools/   # data import, validation, static course pages
+worker/         # /api/guide Worker (JS): retrieve, Workers AI, validate
 data/raw/       # official source files as downloaded, never edited
 data/curated/   # reviewed JSON the app ships
 docs/           # prd.md, plan.md, decisions.md, overview.md
@@ -51,7 +52,7 @@ docs/           # prd.md, plan.md, decisions.md, overview.md
 - `core` has no I/O, no clock, no UI types. Inputs in, results out.
 - Unknown is its own value. Never turn a missing cost, cut-off or rule into zero, pass or fail.
 - Every curated record carries `source_url` and `checked_on`. Validation fails without them.
-- Student profile data never leaves the browser. Share links use the URL fragment.
+- Student profile data never leaves the browser. Share links use the URL fragment. `/api/guide` takes only the typed question and picked public IDs.
 - Cut-offs are historical facts, never predictions or guarantees. UI text must say which intake.
 - Status is shown with icon and text, not colour alone.
 - Styles use the custom properties in `tokens.css`; no raw colour, size or duration values elsewhere.

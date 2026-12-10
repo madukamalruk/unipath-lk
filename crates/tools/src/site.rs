@@ -138,7 +138,10 @@ self.addEventListener("activate", (e) => {{
 }});
 self.addEventListener("fetch", (e) => {{
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  // The study guide API always goes to the network, never to the cache.
+  if (url.pathname.startsWith("/api/")) return;
+  if (req.method !== "GET" || url.origin !== location.origin) return;
   if (req.mode === "navigate") {{
     e.respondWith(
       fetch(req).catch(() =>

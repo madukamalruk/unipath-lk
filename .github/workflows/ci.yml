@@ -32,6 +32,15 @@ jobs:
       - name: Tests
         run: cargo test --workspace
 
+      # The /api/guide Worker: plain JS, Node's built-in test runner, no npm install.
+      # JSON import attributes need Node 20.10+.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Worker tests
+        run: node --test worker/
+
       # The official PDFs are not committed; validate skips their hash check.
       - name: Data validation
         run: cargo run -p unipath-tools -- validate
